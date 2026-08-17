@@ -1,0 +1,298 @@
+{
+  "repository": "curvefi/curve-contract",
+  "url": "https://github.com/curvefi/curve-contract",
+  "role": "contracts",
+  "protocols": [
+    "Curve Finance"
+  ],
+  "scannedAt": "2026-08-10T14:20:08.763Z",
+  "directPackages": [
+    "pypi:black",
+    "pypi:brownie-token-tester",
+    "pypi:eth-brownie",
+    "pypi:exclude",
+    "pypi:flake8",
+    "pypi:include",
+    "pypi:isort",
+    "pypi:line-length",
+    "pypi:target-version"
+  ],
+  "sbomPackages": [
+    "actions/cache",
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/setup-python",
+    "black",
+    "brownie-token-tester",
+    "curvefi/curve-contract",
+    "eth-brownie",
+    "flake8",
+    "isort"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/3pool.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: 3pool\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/3pool/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/3pool/**.vy'\n\n\nenv:\n  pool: '3pool'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/aave.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: aave\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/aave/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/aave/**.vy'\n\n\nenv:\n  pool: 'aave'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/aeth.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: aeth\n\non:\n  pull_request:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pools/aeth/**.vy\"\n  push:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pools/aeth/**.vy\"\n\nenv:\n  pool: \"aeth\"\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Cache Compiler Installations\n        uses: actions/cache@v2\n        with:\n          path: |\n            ~/.solcx\n            ~/.vvm\n          key: compiler-cache\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v1\n\n      - name: Install Ganache\n        run: npm install\n\n      - name: Setup Python 3.8\n        uses: actions/setup-python@v2\n        with:\n          python-version: 3.8\n\n      - name: Install Requirements\n        run: |\n          pip install wheel\n          pip install -r requirements.txt\n\n      - name: Run Tests\n        run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/bbtc.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: bbtc\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/bbtc/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/bbtc/**.vy'\n\n\nenv:\n  pool: 'bbtc'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/busd.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: busd\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/busd/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/busd/**.vy'\n\n\nenv:\n  pool: 'busd'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/compound.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: compound\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/compound/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/compound/**.vy'\n\n\nenv:\n  pool: 'compound'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/dusd.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: dusd\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/dusd/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/dusd/**.vy'\n\n\nenv:\n  pool: 'dusd'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/eurs.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: eurs\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/eurs/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/eurs/**.vy'\n\n\nenv:\n  pool: 'eurs'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/gusd.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: gusd\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/gusd/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/gusd/**.vy'\n\n\nenv:\n  pool: 'gusd'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/hbtc.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: hbtc\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/hbtc/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/hbtc/**.vy'\n\n\nenv:\n  pool: 'hbtc'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/husd.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: husd\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/husd/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/husd/**.vy'\n\n\nenv:\n  pool: 'husd'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/link.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: link\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/link/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/link/**.vy'\n\n\nenv:\n  pool: 'link'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/linkusd.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: linkusd\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/linkusd/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/linkusd/**.vy'\n\n\nenv:\n  pool: 'linkusd'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/lint.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "on: [\"push\", \"pull_request\"]\n\nname: linting\n\njobs:\n\n  lint:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: pip install -r requirements.txt\n\n    - name: Run black\n      run: black --check scripts tests\n\n    - name: Run flake8\n      run: flake8 scripts tests\n\n    - name: Run isort\n      run: isort --check-only --diff --recursive scripts tests\n"
+    },
+    {
+      "path": ".github/workflows/musd.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: musd\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/musd/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/musd/**.vy'\n\n\nenv:\n  pool: 'musd'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/obtc.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: obtc\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/obtc/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/obtc/**.vy'\n\n\nenv:\n  pool: 'obtc'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/pax.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: pax\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/pax/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/pax/**.vy'\n\n\nenv:\n  pool: 'pax'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/pbtc.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: pbtc\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/pbtc/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/pbtc/**.vy'\n\n\nenv:\n  pool: 'pbtc'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/ren.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: ren\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/ren/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/ren/**.vy'\n\n\nenv:\n  pool: 'ren'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/reth.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: reth\n\non:\n  pull_request:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pools/reth/**.vy\"\n  push:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pools/reth/**.vy\"\n\nenv:\n  pool: \"reth\"\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Cache Compiler Installations\n        uses: actions/cache@v2\n        with:\n          path: |\n            ~/.solcx\n            ~/.vvm\n          key: compiler-cache\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v1\n\n      - name: Install Ganache\n        run: npm install\n\n      - name: Setup Python 3.8\n        uses: actions/setup-python@v2\n        with:\n          python-version: 3.8\n\n      - name: Install Requirements\n        run: |\n          pip install wheel\n          pip install -r requirements.txt\n\n      - name: Run Tests\n        run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/rsv.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: rsv\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/rsv/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/rsv/**.vy'\n\n\nenv:\n  pool: 'rsv'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/saave.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: saave\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/saave/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/saave/**.vy'\n\n\nenv:\n  pool: 'saave'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/sbtc.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: sbtc\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/sbtc/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/sbtc/**.vy'\n\n\nenv:\n  pool: 'sbtc'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/seth.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: seth\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/seth/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/seth/**.vy'\n\n\nenv:\n  pool: 'seth'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  unitary-pool:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/pools/common/unitary --pool ${{ env.pool }}\n\n  integration:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: pytest tests/pools/common/integration --pool ${{ env.pool }}\n\n  unitary-zap:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/zaps/common --pool ${{ env.pool }}\n"
+    },
+    {
+      "path": ".github/workflows/steth.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: steth\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/steth/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/steth/**.vy'\n\n\nenv:\n  pool: 'steth'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  unitary-pool:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/pools/common/unitary --pool ${{ env.pool }}\n\n  integration:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: pytest tests/pools/common/integration --pool ${{ env.pool }}\n\n  unitary-zap:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/zaps/common --pool ${{ env.pool }}\n"
+    },
+    {
+      "path": ".github/workflows/susd.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: susd\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/susd/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/susd/**.vy'\n\n\nenv:\n  pool: 'susd'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/tbtc.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: tbtc\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/tbtc/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/tbtc/**.vy'\n\n\nenv:\n  pool: 'tbtc'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/template-a.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: template-a\n\non:\n  pull_request:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pool-templates/a/**.vy\"\n  push:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pool-templates/a/**.vy\"\n\nenv:\n  pool: \"template-a\"\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Cache Compiler Installations\n        uses: actions/cache@v2\n        with:\n          path: |\n            ~/.solcx\n            ~/.vvm\n          key: compiler-cache\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v1\n\n      - name: Install Ganache\n        run: npm install\n\n      - name: Setup Python 3.8\n        uses: actions/setup-python@v2\n        with:\n          python-version: 3.8\n\n      - name: Install Requirements\n        run: |\n          pip install wheel\n          pip install -r requirements.txt\n\n      - name: Run Tests\n        run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/template-base.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: template-base\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pool-templates/base/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pool-templates/base/**.vy'\n\n\nenv:\n  pool: 'template-base'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/template-eth.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: template-eth\n\non:\n  pull_request:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pool-templates/eth/**.vy\"\n  push:\n    paths:\n      - \"tests/**/*.py\"\n      - \"contracts/pool-templates/eth/**.vy\"\n\nenv:\n  pool: \"template-eth\"\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Cache Compiler Installations\n        uses: actions/cache@v2\n        with:\n          path: |\n            ~/.solcx\n            ~/.vvm\n          key: compiler-cache\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v1\n\n      - name: Install Ganache\n        run: npm install\n\n      - name: Setup Python 3.8\n        uses: actions/setup-python@v2\n        with:\n          python-version: 3.8\n\n      - name: Install Requirements\n        run: |\n          pip install wheel\n          pip install -r requirements.txt\n\n      - name: Run Tests\n        run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/template-meta.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: template-meta\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pool-templates/meta/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pool-templates/meta/**.vy'\n\n\nenv:\n  pool: 'template-meta'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/template-y.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: template-y\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pool-templates/y/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pool-templates/y/**.vy'\n\n\nenv:\n  pool: 'template-y'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/token.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: token\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/tokens/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/tokens/**.vy'\n\n\nenv:\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  token:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/token\n"
+    },
+    {
+      "path": ".github/workflows/usdk.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: usdk\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdk/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdk/**.vy'\n\n\nenv:\n  pool: 'usdk'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/usdn.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: usdn\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdn/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdn/**.vy'\n\n\nenv:\n  pool: 'usdn'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/usdp.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: usdp\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdp/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdp/**.vy'\n\n\nenv:\n  pool: 'usdp'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/usdt.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: usdt\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdt/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/usdt/**.vy'\n\n\nenv:\n  pool: 'usdt'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/ust.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: ust\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/ust/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/ust/**.vy'\n\n\nenv:\n  pool: 'ust'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": ".github/workflows/y.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: y\n\non:\n  pull_request:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/y/**.vy'\n  push:\n    paths:\n    - 'tests/**/*.py'\n    - 'contracts/pools/y/**.vy'\n\n\nenv:\n  pool: 'y'\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n  NODE_OPTIONS: --max_old_space_size=4096\n\n\njobs:\n\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      fail-fast: false\n      matrix:\n        target: [pools, zaps]\n        type: [unitary, integration]\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Cache Compiler Installations\n      uses: actions/cache@v2\n      with:\n        path: |\n          ~/.solcx\n          ~/.vvm\n        key: compiler-cache\n\n    - name: Setup Node.js\n      uses: actions/setup-node@v1\n\n    - name: Install Ganache\n      run: npm install\n\n    - name: Setup Python 3.8\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.8\n\n    - name: Install Requirements\n      run: |\n        pip install wheel\n        pip install -r requirements.txt\n\n    - name: Run Tests\n      run: brownie test tests/${{ matrix.target }} --pool ${{ env.pool }} --${{ matrix.type }}\n"
+    },
+    {
+      "path": "brownie-config.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "# default balance of 10,000 ether to simplify testing of ETH pools\nnetworks:\n  development:\n    cmd_settings:\n      default_balance: 10000\n\n# exclude non-core contracts from coverage analysis\nreports:\n  exclude_paths:\n    - contracts/testing/*.*\n    - contracts/gauges/*.*\n\ndependencies:\n  - curvefi/curve-dao-contracts@1.2.0\n\nhypothesis:\n  phases:\n    explicit: true\n    reuse: false\n    generate: true\n    target: false\n    shrink: false\n\nautofetch_sources: true\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n    \"scripts\": {\n      \"preinstall\": \"npm i -g ganache-cli@6.12.1\"\n    }\n  }\n"
+    },
+    {
+      "path": "pyproject.toml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[tool.black]\nline-length = 100\ntarget-version = ['py36', 'py37', 'py38']\ninclude = '\\.pyi?$'\nexclude = '''\n/(\n    \\.eggs\n  | \\.git\n  | \\.hg\n  | \\.mypy_cache\n  | \\.tox\n  | \\.venv\n  | _build\n  | buck-out\n  | build\n  | dist\n  | env\n  | venv\n)/\n'''\n"
+    },
+    {
+      "path": "requirements.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "black==19.10b0\neth-brownie>=1.13.2,<2.0.0\nflake8==3.8.4\nisort==5.7.0\nbrownie-token-tester>=0.1.0\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "574f44027d089de0eac765f5a74ea5ae96aba968",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 43,
+  "fileLimitReached": false
+}

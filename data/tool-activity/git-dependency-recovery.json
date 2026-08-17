@@ -1,0 +1,2512 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-08-07T14:45:43.445Z",
+  "completedRanks": [
+    16,
+    17,
+    55,
+    60,
+    62,
+    65,
+    66,
+    82,
+    84,
+    86,
+    101,
+    106,
+    118,
+    119,
+    120,
+    121,
+    124,
+    125,
+    126,
+    127,
+    129,
+    131,
+    134,
+    135,
+    138,
+    139,
+    141,
+    142,
+    143,
+    147,
+    151,
+    152,
+    154,
+    156,
+    157,
+    158,
+    160,
+    161,
+    167,
+    168,
+    170,
+    173,
+    176,
+    177,
+    178,
+    179,
+    181,
+    184,
+    187,
+    188,
+    190,
+    193,
+    194,
+    195,
+    196,
+    204,
+    212,
+    215,
+    217,
+    218,
+    219,
+    220,
+    225,
+    227,
+    228,
+    232,
+    233,
+    234,
+    235,
+    236,
+    238,
+    239,
+    240,
+    241,
+    242,
+    246,
+    247,
+    249,
+    251,
+    253,
+    257,
+    258,
+    265,
+    267,
+    269,
+    270,
+    272,
+    275,
+    280,
+    281,
+    282,
+    283,
+    284,
+    286,
+    287,
+    288,
+    289,
+    290,
+    292,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    302,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    316,
+    317,
+    323,
+    325,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    339,
+    340,
+    341,
+    342,
+    343,
+    345,
+    346,
+    348,
+    351,
+    352,
+    353,
+    354,
+    355,
+    357,
+    358,
+    360,
+    363,
+    364,
+    365,
+    367,
+    368,
+    371,
+    372,
+    375,
+    376,
+    379,
+    380,
+    381,
+    382,
+    383,
+    386,
+    389,
+    390,
+    391,
+    392,
+    393,
+    395,
+    396,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    413,
+    414,
+    419,
+    421,
+    422,
+    425,
+    428,
+    429,
+    437,
+    438,
+    444,
+    445,
+    446,
+    453,
+    455,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    465,
+    468,
+    470,
+    472,
+    473,
+    475,
+    477,
+    478,
+    481,
+    485,
+    487,
+    490,
+    491,
+    492,
+    494,
+    495,
+    496,
+    497,
+    498,
+    502,
+    503,
+    504,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    515,
+    516,
+    525,
+    526,
+    527,
+    528,
+    529,
+    532,
+    533,
+    534,
+    536,
+    538,
+    539,
+    540,
+    542,
+    543,
+    546,
+    547,
+    548,
+    549,
+    551,
+    555,
+    557,
+    558,
+    561,
+    562,
+    572,
+    573,
+    576,
+    577,
+    580,
+    582,
+    586,
+    587,
+    595,
+    596,
+    597,
+    607,
+    610,
+    612,
+    618,
+    620,
+    621,
+    622,
+    629,
+    631,
+    632,
+    635,
+    638
+  ],
+  "results": [
+    {
+      "rank": 16,
+      "tool": "Huff",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 17,
+      "tool": "Fe",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 55,
+      "tool": "Nethermind",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 60,
+      "tool": "Lighthouse",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 8,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 25
+    },
+    {
+      "rank": 62,
+      "tool": "Teku",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 65,
+      "tool": "Grandine",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 6,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 66,
+      "tool": "Ream",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 6,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 82,
+      "tool": "Blockscout",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 84,
+      "tool": "Ethernal",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 86,
+      "tool": "beaconcha.in",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 101,
+      "tool": "Firehose (firehose-ethereum)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 106,
+      "tool": "TrueBlocks (chifra)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 118,
+      "tool": "Echidna",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 119,
+      "tool": "Medusa",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 120,
+      "tool": "ItyFuzz",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 121,
+      "tool": "Foundry (forge fuzz/invariant)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 124,
+      "tool": "hevm",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 125,
+      "tool": "Kontrol",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 126,
+      "tool": "KEVM (evm-semantics)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 127,
+      "tool": "Certora Prover",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 129,
+      "tool": "Securify2",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 131,
+      "tool": "4naly3er",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 134,
+      "tool": "SMTChecker",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 135,
+      "tool": "Chimera",
+      "status": "publishable",
+      "verifiedRepositoryCount": 31,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 6.45
+    },
+    {
+      "rank": 138,
+      "tool": "ERCx",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 139,
+      "tool": "ERC-4337 EntryPoint",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 100
+    },
+    {
+      "rank": 141,
+      "tool": "eth-infinitism bundler (reference)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 142,
+      "tool": "Rundler (Alchemy)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 3,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 143,
+      "tool": "Silius",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 147,
+      "tool": "Stackup bundler",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 151,
+      "tool": "Kernel (ZeroDev)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 152,
+      "tool": "Nexus (Biconomy)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 154,
+      "tool": "safe7579 (Rhinestone)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 156,
+      "tool": "Light Account (Alchemy)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 6,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 157,
+      "tool": "Modular Account (Alchemy)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 158,
+      "tool": "Coinbase Smart Wallet",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 160,
+      "tool": "Arka (Etherspot paymaster)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 161,
+      "tool": "Pimlico Singleton Paymaster",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 3,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 66.67
+    },
+    {
+      "rank": 167,
+      "tool": "Foundry (forge script / forge verify)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 168,
+      "tool": "Arachnid Deterministic Deployment Proxy",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 170,
+      "tool": "CreateX",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 173,
+      "tool": "Forta",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 176,
+      "tool": "Safe Transaction Service",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 177,
+      "tool": "Web3Signer",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 178,
+      "tool": "clef",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 179,
+      "tool": "Frame",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 181,
+      "tool": "Chainlink Automation",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 184,
+      "tool": "Seaport",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 187,
+      "tool": "ERC-2470 Singleton Factory",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 188,
+      "tool": "0xSplits (SplitMain)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 190,
+      "tool": "Disperse",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 193,
+      "tool": "web3j",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 194,
+      "tool": "Nethereum",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 195,
+      "tool": "web3.swift (Argent)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 196,
+      "tool": "KEthereum",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 204,
+      "tool": "Lit Protocol",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 212,
+      "tool": "chisel",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 215,
+      "tool": "evmone",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 217,
+      "tool": "execution-spec-tests (EEST)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 100
+    },
+    {
+      "rank": 218,
+      "tool": "Hive",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 219,
+      "tool": "ethereum/tests",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 220,
+      "tool": "Kurtosis ethereum-package",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 225,
+      "tool": "heimdall-rs",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 5,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 40
+    },
+    {
+      "rank": 227,
+      "tool": "MEV-Boost",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 228,
+      "tool": "bloXroute",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 232,
+      "tool": "staking-deposit-cli",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 233,
+      "tool": "ethdo",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 234,
+      "tool": "eth-docker",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 235,
+      "tool": "Sentio",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 236,
+      "tool": "calldata decoder",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 238,
+      "tool": "evm codes",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 239,
+      "tool": "L2BEAT",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 240,
+      "tool": "pashov audit skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 241,
+      "tool": "Cyphrin Solidit",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 242,
+      "tool": "Certora AutoProver",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 246,
+      "tool": "flashbots protect",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 247,
+      "tool": "gwei names",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 249,
+      "tool": "4byte",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 251,
+      "tool": "libethc",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 253,
+      "tool": "etherml",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 257,
+      "tool": "Bloctopus",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 258,
+      "tool": "Enso Build",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 265,
+      "tool": "go-ethereum-hdwallet",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 8,
+      "activeRepositoryCount": 4,
+      "observedRatePercent": 50
+    },
+    {
+      "rank": 267,
+      "tool": "miniapp starters",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 269,
+      "tool": "Crytic-Properties",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 7,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 14.29
+    },
+    {
+      "rank": 270,
+      "tool": "SolidityGuard",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 272,
+      "tool": "Stereum",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 275,
+      "tool": "Surl",
+      "status": "publishable",
+      "verifiedRepositoryCount": 44,
+      "activeRepositoryCount": 5,
+      "observedRatePercent": 11.36
+    },
+    {
+      "rank": 280,
+      "tool": "foundry-gas-diff",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 281,
+      "tool": "foundry-storage-check",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 282,
+      "tool": "VSCode Solidity Inspector",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 283,
+      "tool": "Derive Exchange SDK and Vault Executors",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 284,
+      "tool": "Black Scholes library/compiler - go and rust",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 286,
+      "tool": "Updraft",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 287,
+      "tool": "UTP Java Library",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 288,
+      "tool": "Mobile Wallet Protocol in Unity",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 289,
+      "tool": "Tachyon",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 290,
+      "tool": "CodeTracer",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 292,
+      "tool": "EIP.Tools",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 294,
+      "tool": "Swiss-Knife.xyz",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 295,
+      "tool": "Impersonator.xyz",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 296,
+      "tool": "Diffuse Data Feeds",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 297,
+      "tool": "Abi Ninja",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 298,
+      "tool": "Crawling the Ethereum P2P network with Nebula",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 299,
+      "tool": "IPFS",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 100
+    },
+    {
+      "rank": 302,
+      "tool": "Variance_dart",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 304,
+      "tool": "The Ethernaut",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 305,
+      "tool": "DexKit",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 306,
+      "tool": "foundry-devops",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 307,
+      "tool": "SuperUI",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 308,
+      "tool": "Solodit",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 309,
+      "tool": "Verifereum",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 310,
+      "tool": "Titan Layer",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 311,
+      "tool": "RainbowKit Theme Generator",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 312,
+      "tool": "Create2Deployer",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 4,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 316,
+      "tool": "Callthis",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 317,
+      "tool": "Candide's Smart Account Contracts",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 323,
+      "tool": "EvmTools",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 325,
+      "tool": "Simbolik - Solidity Debugger",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 328,
+      "tool": "Zabi",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 329,
+      "tool": "Privacy Builder Pack",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 330,
+      "tool": "Academy",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 331,
+      "tool": "Explorer",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 332,
+      "tool": "GDWeb3",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 333,
+      "tool": "solizard",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 334,
+      "tool": "Web3GPT",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 335,
+      "tool": "JiffyScan",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 336,
+      "tool": "growthepie Ethereum Analytics",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 339,
+      "tool": "Ackee",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 340,
+      "tool": "Snapshot",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 341,
+      "tool": "AWS KMS and YubiHSM signer for OP Stack",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 342,
+      "tool": "Hermes - a GossipSub listener and tracer for libp2p-based networks.",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 3,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 343,
+      "tool": "Curvegrid MultiBaas",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 345,
+      "tool": "Node Guardians",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 346,
+      "tool": "Blockhead",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 348,
+      "tool": "Blobscan",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 351,
+      "tool": "go-libp2p",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 352,
+      "tool": "Unruggable",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 353,
+      "tool": "Act",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 354,
+      "tool": "Blockflow",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 355,
+      "tool": "Bonadocs",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 357,
+      "tool": "Mint Club",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 358,
+      "tool": "LlamaPay",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 360,
+      "tool": "zkTLS/ TLSNotary",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 3,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 33.33
+    },
+    {
+      "rank": 363,
+      "tool": "Decent.xyz",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 364,
+      "tool": "Passport XYZ | Gitcoin Passport",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 365,
+      "tool": "Seamless Protocol",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 367,
+      "tool": "Hats Protocol",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 368,
+      "tool": "OpenOcean",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 371,
+      "tool": "Party.app + Party Protocol",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 372,
+      "tool": "Velodrome Finance",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 375,
+      "tool": "Aragon OSx",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 376,
+      "tool": "Etherspot",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 379,
+      "tool": "SpeedrunEthereum",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 380,
+      "tool": "ethPM",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 381,
+      "tool": "Governance Onchain Paymaster",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 382,
+      "tool": "FeAlloc",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 383,
+      "tool": "solide",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 386,
+      "tool": "Walnut",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 389,
+      "tool": "Ethereum EIPs Ontology",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 390,
+      "tool": "ethereum.rb",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 391,
+      "tool": "hax",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 392,
+      "tool": "ERC-4337 Documentation",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 393,
+      "tool": "IntelliJ Solidity",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 395,
+      "tool": "Solidity Testing Handbook",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 396,
+      "tool": "Ethereum RPC MCP Server",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 398,
+      "tool": "Trail of Bits Skills Marketplace",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 399,
+      "tool": "OpenZeppelin Skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 400,
+      "tool": "Cyfrin solskill",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 401,
+      "tool": "SCV Scan",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 402,
+      "tool": "QuillShield Security Skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 403,
+      "tool": "sc-auditor",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 404,
+      "tool": "HackenProof Triage Skill",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 405,
+      "tool": "Slither MCP Server",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 100
+    },
+    {
+      "rank": 406,
+      "tool": "ETHSkills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 407,
+      "tool": "eth-protocol-expert",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 408,
+      "tool": "uniswap-ai",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 413,
+      "tool": "Ethereum MCP",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 414,
+      "tool": "Blockscout MCP Server",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 419,
+      "tool": "Ethereum MCP (ETHCF)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 421,
+      "tool": "Chronicle",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 422,
+      "tool": "Witnet",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 425,
+      "tool": "Band Protocol",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 428,
+      "tool": "Gas Network",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 429,
+      "tool": "Circom",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 437,
+      "tool": "Coordinape",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 438,
+      "tool": "Tally",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 444,
+      "tool": "BuidlGuidl CTF",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 445,
+      "tool": "RareSkills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 446,
+      "tool": "Damn Vulnerable DeFi",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 453,
+      "tool": "POD2",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 9,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 11.11
+    },
+    {
+      "rank": 455,
+      "tool": "Perpetual Powers of Tau",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 457,
+      "tool": "Web2-ID Nullifiers (vOPRF)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 458,
+      "tool": "mpz",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 4,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 25
+    },
+    {
+      "rank": 459,
+      "tool": "Circom-MPC",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 460,
+      "tool": "tor-js",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 100
+    },
+    {
+      "rank": 461,
+      "tool": "Verifiable UBT",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 462,
+      "tool": "Halo2",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 463,
+      "tool": "EthUX Design",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 465,
+      "tool": "solx",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 468,
+      "tool": "Base MCP",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 470,
+      "tool": "Morpho Agents",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 472,
+      "tool": "Pendle AI",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 473,
+      "tool": "Sablier Agent Skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 475,
+      "tool": "Across Skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 477,
+      "tool": "Bitrefill Skill",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 478,
+      "tool": "Bankr Skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 481,
+      "tool": "DefiLlama Skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 485,
+      "tool": "Helios (a16z)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 487,
+      "tool": "w3 (Golang JSON-RPC client)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 3,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 66.67
+    },
+    {
+      "rank": 490,
+      "tool": "DAppNode",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 491,
+      "tool": "ethereum-helm-charts",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 492,
+      "tool": "Recon (create-chimera-app)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 494,
+      "tool": "Commit-Boost",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 4,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 495,
+      "tool": "contender (Flashbots)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 496,
+      "tool": "mev-boost-relay (Flashbots)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 497,
+      "tool": "rbuilder",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 498,
+      "tool": "Checkpointz",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 502,
+      "tool": "Ithaca Account (Porto)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 3,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 503,
+      "tool": "Ithaca Relay",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 504,
+      "tool": "Transeptor",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 506,
+      "tool": "MetaMask Delegation Framework (Gator)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 507,
+      "tool": "Crypto Skills (kukapay)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 100
+    },
+    {
+      "rank": 508,
+      "tool": "Nemesis Auditor",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 509,
+      "tool": "web3-bug-bounty-hunting-ai-skills",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 510,
+      "tool": "Contributoor",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 511,
+      "tool": "ethereum-metrics-exporter",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 512,
+      "tool": "relayscan",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 513,
+      "tool": "Elixir Ethers",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 515,
+      "tool": "ethers-kt",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 516,
+      "tool": "ethkit (Sequence)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 525,
+      "tool": "WTF Solidity",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 526,
+      "tool": "Etherface",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 527,
+      "tool": "evm-storage",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 528,
+      "tool": "forky",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 529,
+      "tool": "geas (Good Ethereum Assembler)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 5,
+      "activeRepositoryCount": 5,
+      "observedRatePercent": 100
+    },
+    {
+      "rank": 532,
+      "tool": "storage-layout-extractor",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 533,
+      "tool": "tracoor",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 534,
+      "tool": "EthPillar",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 536,
+      "tool": "simple-optimism-node",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 538,
+      "tool": "foundry-toolchain (GitHub Action)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 539,
+      "tool": "Rocket Pool Smart Node",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 540,
+      "tool": "Sedge",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 542,
+      "tool": "Lambda Ethereum Consensus",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 543,
+      "tool": "nimbus-eth1",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 546,
+      "tool": "builder-playground",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 547,
+      "tool": "ethereum-genesis-generator",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 548,
+      "tool": "Foundry zkSync",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 549,
+      "tool": "PoWFaucet",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 551,
+      "tool": "spamoor",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 555,
+      "tool": "Assertoor",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 557,
+      "tool": "goevmlab",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 4,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 50
+    },
+    {
+      "rank": 558,
+      "tool": "Agora",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 561,
+      "tool": "mempool-dumpster",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 562,
+      "tool": "xatu",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 572,
+      "tool": "keypo CLI",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 573,
+      "tool": "mcl (herumi)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 576,
+      "tool": "Trezor Connect",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 577,
+      "tool": "1inch AI (MCP + Agent Skills)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 580,
+      "tool": "ethereum-mcp (gskril)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 582,
+      "tool": "op-rbuilder",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 6,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 33.33
+    },
+    {
+      "rank": 586,
+      "tool": "DIA Oracles",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 587,
+      "tool": "Circle CCTP (Cross-Chain Transfer Protocol)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 595,
+      "tool": "Chainlist",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 596,
+      "tool": "Dora the Explorer",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 597,
+      "tool": "ethereum-lists/chains",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 607,
+      "tool": "Building Secure Contracts",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 610,
+      "tool": "Radar (Auditware)",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 612,
+      "tool": "Vandal",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 618,
+      "tool": "weiroll",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 620,
+      "tool": "Celestia Node",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 621,
+      "tool": "EigenDA",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 622,
+      "tool": "eth.limo",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 629,
+      "tool": "Aligned Layer",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 50
+    },
+    {
+      "rank": 631,
+      "tool": "gnark-crypto",
+      "status": "not_applicable",
+      "verifiedRepositoryCount": 0,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": null
+    },
+    {
+      "rank": 632,
+      "tool": "Jellyfish (Espresso Systems)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 2,
+      "activeRepositoryCount": 1,
+      "observedRatePercent": 50
+    },
+    {
+      "rank": 635,
+      "tool": "op-succinct",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 1,
+      "activeRepositoryCount": 0,
+      "observedRatePercent": 0
+    },
+    {
+      "rank": 638,
+      "tool": "rsp (Succinct)",
+      "status": "insufficient_evidence",
+      "verifiedRepositoryCount": 16,
+      "activeRepositoryCount": 2,
+      "observedRatePercent": 12.5
+    }
+  ],
+  "updatedAt": "2026-08-07T15:19:06.225Z",
+  "completedAt": "2026-08-07T15:19:06.264Z"
+}

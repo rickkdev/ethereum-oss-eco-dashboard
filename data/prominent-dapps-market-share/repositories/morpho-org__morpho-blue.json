@@ -1,0 +1,50 @@
+{
+  "repository": "morpho-org/morpho-blue",
+  "url": "https://github.com/morpho-org/morpho-blue",
+  "role": "contracts",
+  "protocols": [
+    "Morpho"
+  ],
+  "scannedAt": "2026-08-10T14:20:04.132Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "actions/setup-python",
+    "foundry-rs/foundry-toolchain",
+    "morpho-org/morpho-blue"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/certora.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Certora\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n  workflow_dispatch:\n\njobs:\n  verify:\n    runs-on: ubuntu-latest\n\n    strategy:\n      matrix:\n        conf:\n          - AccrueInterest\n          - AssetsAccounting\n          - ConsistentState\n          - ExactMath\n          - ExchangeRate\n          - Health\n          - LibSummary\n          - LiquidateBuffer\n          - Liveness\n          - Reachability\n          - Reentrancy\n          - Reverts\n          - StayHealthy\n          - Transfer\n\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6\n\n      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6\n        with:\n          python-version: \">=3.9\"\n\n      - run: pip install certora-cli\n\n      - name: Install solc\n        run: |\n          wget https://github.com/ethereum/solidity/releases/download/v0.8.19/solc-static-linux\n          chmod +x solc-static-linux\n          sudo mv solc-static-linux /usr/local/bin/solc-0.8.19\n\n      - run: certoraRun certora/confs/${{ matrix.conf }}.conf\n        env:\n          CERTORAKEY: ${{ secrets.CERTORAKEY }}\n"
+    },
+    {
+      "path": ".github/workflows/foundry.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Foundry\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n  workflow_dispatch:\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}\n  cancel-in-progress: true\n\njobs:\n  fmt:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6\n      - uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10 # v1\n      - run: forge fmt --check\n\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6\n      - uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10 # v1\n      - run: forge test -vvv\n        env:\n          FOUNDRY_FUZZ_RUNS: 10000\n          FOUNDRY_FUZZ_MAX_TEST_REJECTS: 500000\n          FOUNDRY_INVARIANT_RUNS: 10000\n          FOUNDRY_INVARIANT_DEPTH: 32\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nlibs = [\"lib\"]\nnames = true\nsizes = true\nvia_ir = true\noptimizer = true\noptimizer_runs = 999999\nbytecode_hash = \"none\"\nevm_version = \"paris\"\n\n[profile.default.invariant]\nruns = 1024\ndepth = 32\nfail_on_revert = true\n\n[profile.default.fmt]\nwrap_comments = true\n\n[lint]\nexclude_lints = [\n    \"unaliased-plain-import\",\n    \"asm-keccak256\",\n    \"unwrapped-modifier-logic\",\n    \"unsafe-typecast\",\n    \"block-timestamp\",\n]\nignore = ['test/**/*.sol']\n\n[profile.no_via_ir]\nvia_ir = false\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "d09dd1c4b9c7d9d05f976faa7ebfdc424dae5e8c",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/forge-std"
+  ],
+  "matchedFileCount": 4,
+  "fileLimitReached": false
+}

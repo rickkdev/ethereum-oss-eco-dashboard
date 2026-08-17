@@ -71,10 +71,10 @@ const DashboardCard = ({
     : PersonIcon;
 
   return (
-    <Card className="flex-1 gap-3">
+    <Card className="group flex-1 gap-3 overflow-hidden border-0 bg-gradient-to-br from-white to-emerald-50/70 ring-1 ring-emerald-100">
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div className="flex items-center">
-          <CardTitle className="text-sm font-medium">{metricName}</CardTitle>
+          <CardTitle className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-800">{metricName}</CardTitle>
           {tooltipText && (
             <div className="group flex ml-2 relative">
               <InfoIcon className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors cursor-help" />
@@ -92,11 +92,13 @@ const DashboardCard = ({
             </div>
           )}
         </div>
-        <IconComponent className="h-4 w-4 text-muted-foreground" />
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-100 text-emerald-700">
+          <IconComponent className="h-4 w-4" />
+        </span>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">{formatNumber(leads)}</div>
-        <p className="text-xs text-muted-foreground">
+        <div className="text-3xl font-semibold tracking-tight text-emerald-950">{formatNumber(leads)}</div>
+        <p className="mt-1 text-xs text-emerald-700/70">
           {percentage || leadText}
         </p>
         {show && (

@@ -1,0 +1,53 @@
+{
+  "repository": "manifoldxyz/creator-core-solidity",
+  "url": "https://github.com/manifoldxyz/creator-core-solidity",
+  "role": "contracts",
+  "protocols": [
+    "Manifold"
+  ],
+  "scannedAt": "2026-08-10T14:21:09.042Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "foundry-rs/foundry-toolchain",
+    "manifoldxyz/creator-core-solidity"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/test.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: test\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\nenv:\n  FOUNDRY_PROFILE: ci\n\njobs:\n  check:\n    strategy:\n      fail-fast: true\n\n    name: Foundry project\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Run Forge build\n        run: |\n          forge --version\n          forge build --sizes\n        id: build\n\n      - name: Run Forge tests\n        run: |\n          forge test -vvv\n        id: test\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n\tbranch = v1.5.5\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n[submodule \"lib/openzeppelin-contracts-upgradeable\"]\n\tpath = lib/openzeppelin-contracts-upgradeable\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable\n[submodule \"lib/libraries-solidity\"]\n\tpath = lib/libraries-solidity\n\turl = https://github.com/manifoldxyz/libraries-solidity\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsolc = \"0.8.17\"\nsrc = 'contracts'\nout = 'out'\nlibs = [\"lib\"]\n\n# See more config options https://github.com/foundry-rs/foundry/tree/master/config"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "creator-core/=contracts/\nforge-std/=lib/forge-std/src/\n@openzeppelin/=lib/openzeppelin-contracts/\nopenzeppelin/=lib/openzeppelin-contracts/contracts/\nopenzeppelin-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/\nmanifoldxyz/libraries-solidity=lib/libraries-solidity/contracts/\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "95a7f95e7fa432f9fff9f302f4b58d2303dd111a",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/forge-std",
+    "lib/libraries-solidity",
+    "lib/openzeppelin-contracts",
+    "lib/openzeppelin-contracts-upgradeable",
+    "test/proxy/lib/YulDeployer.sol"
+  ],
+  "matchedFileCount": 4,
+  "fileLimitReached": false
+}

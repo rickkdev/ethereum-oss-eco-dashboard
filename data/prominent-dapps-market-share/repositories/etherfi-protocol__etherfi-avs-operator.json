@@ -1,0 +1,20 @@
+{
+  "repository": "etherfi-protocol/etherfi-avs-operator",
+  "url": "https://github.com/etherfi-protocol/etherfi-avs-operator",
+  "role": "backend",
+  "protocols": [
+    "ether.fi"
+  ],
+  "scannedAt": "2026-08-10T14:20:06.115Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "etherfi-protocol/etherfi-avs-operator"
+  ],
+  "evidenceFiles": [],
+  "errors": [],
+  "commitSha": "2f88eda5b0a5daab40e26723425e7a897fe3205f",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 0,
+  "fileLimitReached": false
+}

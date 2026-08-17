@@ -1,0 +1,151 @@
+{
+  "repository": "manifoldxyz/client-sdk",
+  "url": "https://github.com/manifoldxyz/client-sdk",
+  "role": "sdk",
+  "protocols": [
+    "Manifold"
+  ],
+  "scannedAt": "2026-08-10T14:21:09.609Z",
+  "directPackages": [
+    "npm:@coinbase/x402",
+    "npm:@eslint/js",
+    "npm:@manifoldxyz/client-sdk",
+    "npm:@manifoldxyz/js-ts-utils",
+    "npm:@manifoldxyz/studio-apps-client-public",
+    "npm:@rainbow-me/rainbowkit",
+    "npm:@reservoir0x/relay-sdk",
+    "npm:@tanstack/react-query",
+    "npm:@types/cors",
+    "npm:@types/express",
+    "npm:@types/node",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:@typescript-eslint/eslint-plugin",
+    "npm:@typescript-eslint/parser",
+    "npm:@vitejs/plugin-react",
+    "npm:@vitest/coverage-v8",
+    "npm:@wagmi/core",
+    "npm:autoprefixer",
+    "npm:axios",
+    "npm:cors",
+    "npm:dotenv",
+    "npm:eslint",
+    "npm:eslint-config-next",
+    "npm:eslint-config-prettier",
+    "npm:eslint-plugin-prettier",
+    "npm:ethers",
+    "npm:express",
+    "npm:fake-indexeddb",
+    "npm:next",
+    "npm:postcss",
+    "npm:prettier",
+    "npm:react",
+    "npm:react-dom",
+    "npm:rimraf",
+    "npm:tailwindcss",
+    "npm:tslib",
+    "npm:tsx",
+    "npm:turbo",
+    "npm:typescript",
+    "npm:typescript-eslint",
+    "npm:viem",
+    "npm:vite",
+    "npm:vite-plugin-dts",
+    "npm:vitest",
+    "npm:wagmi",
+    "npm:x402",
+    "npm:x402-axios"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/release-client-sdk.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Release Client SDK\non:\n  workflow_dispatch: {}\n\npermissions:\n  id-token: write  # Required for OIDC\n  contents: read\n\njobs:\n  ci:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        \n      - uses: pnpm/action-setup@v4\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n          registry-url: 'https://registry.npmjs.org'\n          cache: 'pnpm'\n\n      # Ensure npm 11.5.1 or later for trusted publishing\n      - run: npm install -g npm@11.5.1\n\n      - name: Install monorepo dependencies\n        run: pnpm install\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}\n\n      - name: lint\n        run: pnpm run lint\n        working-directory: ./packages/client-sdk\n\n      - name: typecheck\n        run: pnpm run typecheck\n        working-directory: ./packages/client-sdk\n\n      - name: test\n        run: pnpm run test\n        working-directory: ./packages/client-sdk\n\n      - name: build\n        run: pnpm run build\n        working-directory: ./packages/client-sdk\n\n      - name: publish to npm\n        id: publish\n        if: ${{ success() && github.event_name != 'pull_request' }}\n        run: |\n          VERSION=$(node -p \"require('./package.json').version\")\n          echo \"Version: $VERSION\"\n\n          if [[ \"$VERSION\" == *\"beta\"* ]]; then\n            echo \"Publishing with tag 'beta'\"\n            npm publish --tag beta\n          else\n            echo \"Publishing with default tag (latest)\"\n            npm publish\n          fi\n        working-directory: ./packages/client-sdk\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/monorepo\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.15.0\",\n  \"scripts\": {\n    \"build\": \"turbo run build\",\n    \"dev\": \"turbo run dev --parallel\",\n    \"lint\": \"turbo run lint\",\n    \"lint:fix\": \"turbo run lint -- --fix\",\n    \"publish:sdk\": \"pnpm --filter @manifoldxyz/client-sdk publish --access public\",\n    \"test\": \"turbo run test\",\n    \"typecheck\": \"turbo run typecheck\",\n    \"clean\": \"turbo run clean\",\n    \"x402:start\": \"pnpm --filter x402-express run start\",\n    \"x402:dev\": \"pnpm --filter x402-express run dev\"\n  },\n  \"devDependencies\": {\n    \"turbo\": \"^2.5.8\"\n  },\n  \"engines\": {\n    \"node\": \">=20\"\n  }\n}"
+    },
+    {
+      "path": "packages/client-sdk/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/client-sdk\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Manifold Client SDK for headless purchasing and display of Manifold products\",\n  \"main\": \"./dist/index.cjs\",\n  \"module\": \"./dist/index.mjs\",\n  \"types\": \"./dist/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/index.mjs\",\n      \"require\": \"./dist/index.cjs\",\n      \"types\": \"./dist/index.d.ts\"\n    }\n  },\n  \"files\": [\n    \"dist\"\n  ],\n  \"scripts\": {\n    \"build\": \"vite build\",\n    \"dev\": \"vite build --watch\",\n    \"test\": \"vitest run\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"lint\": \"eslint . --ext .ts,.tsx\",\n    \"lint:fix\": \"eslint . --ext .ts,.tsx --fix\",\n    \"typecheck\": \"tsc --noEmit\",\n    \"clean\": \"rimraf dist\",\n    \"prepublishOnly\": \"pnpm run clean && pnpm run build\",\n    \"playground\": \"cd playground && pnpm install && pnpm run dev\"\n  },\n  \"keywords\": [\n    \"manifold\",\n    \"web3\",\n    \"nft\",\n    \"ethereum\",\n    \"sdk\",\n    \"typescript\"\n  ],\n  \"author\": \"Manifold\",\n  \"license\": \"MIT\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/manifoldxyz/client-sdk\"\n  },\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"@manifoldxyz/js-ts-utils\": \"^9.0.0\",\n    \"@manifoldxyz/studio-apps-client-public\": \"^1.0.0-beta.0\",\n    \"ethers\": \"^5.7.2\"\n  },\n  \"peerDependencies\": {\n    \"@wagmi/core\": \">=2.0.0\",\n    \"viem\": \">=2.0.0\"\n  },\n  \"peerDependenciesMeta\": {\n    \"viem\": {\n      \"optional\": true\n    },\n    \"ethers\": {\n      \"optional\": true\n    },\n    \"@wagmi/core\": {\n      \"optional\": true\n    }\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^20.11.30\",\n    \"@typescript-eslint/eslint-plugin\": \"^7.3.1\",\n    \"@typescript-eslint/parser\": \"^7.3.1\",\n    \"@vitest/coverage-v8\": \"^1.4.0\",\n    \"@wagmi/core\": \"^2.22.1\",\n    \"eslint\": \"^8.57.0\",\n    \"eslint-config-prettier\": \"^9.1.0\",\n    \"eslint-plugin-prettier\": \"^5.1.3\",\n    \"prettier\": \"^3.2.5\",\n    \"rimraf\": \"^5.0.5\",\n    \"tslib\": \"^2.6.2\",\n    \"typescript\": \"^5.4.3\",\n    \"viem\": \"^2.37.9\",\n    \"vite\": \"^5.4.20\",\n    \"vite-plugin-dts\": \"^4.5.4\",\n    \"vitest\": \"^1.4.0\"\n  },\n  \"engines\": {\n    \"node\": \">=18\"\n  }\n}"
+    },
+    {
+      "path": "packages/client-sdk/playground/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/client-sdk-playground\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Playground for testing the Manifold Client SDK\",\n  \"main\": \"index.ts\",\n  \"scripts\": {\n    \"dev\": \"tsx index.ts\",\n    \"start\": \"tsx index.ts\",\n    \"create-wallet\": \"tsx create-wallet.ts\"\n  },\n  \"dependencies\": {\n    \"tsx\": \"^4.7.1\",\n    \"dotenv\": \"^16.4.5\",\n    \"ethers\": \"^5.7.2\"\n  }\n}"
+    },
+    {
+      "path": "packages/examples/blindmint/minting-bot/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/example-blindmint-minting-bot\",\n  \"version\": \"0.0.1\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"tsx src/index.ts\",\n    \"build\": \"tsc --project tsconfig.json\"\n  },\n  \"dependencies\": {\n    \"@manifoldxyz/client-sdk\": \"workspace:*\",\n    \"dotenv\": \"^16.4.5\",\n    \"ethers\": \"^5.7.2\"\n  },\n  \"devDependencies\": {\n    \"tsx\": \"^4.6.2\",\n    \"typescript\": \"^5.4.3\",\n    \"@types/node\": \"^20.17.9\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/examples/blindmint/rainbowkit-mint/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/example-blindmint-rainbowkit-example\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\"\n  },\n  \"dependencies\": {\n    \"@manifoldxyz/client-sdk\": \"workspace:*\",\n    \"@rainbow-me/rainbowkit\": \"^2.1.0\",\n    \"@tanstack/react-query\": \"^5.0.0\",\n    \"next\": \"^14.0.0\",\n    \"react\": \"^18.2.0\",\n    \"react-dom\": \"^18.2.0\",\n    \"viem\": \"^2.0.0\",\n    \"wagmi\": \"^2.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^20.0.0\",\n    \"@types/react\": \"^18.2.0\",\n    \"@types/react-dom\": \"^18.2.0\",\n    \"typescript\": \"^5.0.0\",\n    \"fake-indexeddb\": \"^5.0.1\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/examples/blindmint/step-by-step-mint/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/example-blindmint-step-by-step-mint-example\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"next lint\",\n    \"lint:fix\": \"next lint --fix\"\n  },\n  \"dependencies\": {\n    \"@manifoldxyz/client-sdk\": \"workspace:*\",\n    \"@rainbow-me/rainbowkit\": \"^2.2.1\",\n    \"@tanstack/react-query\": \"^5.64.2\",\n    \"next\": \"14.2.18\",\n    \"react\": \"^18\",\n    \"react-dom\": \"^18\",\n    \"viem\": \"^2.21.58\",\n    \"wagmi\": \"^2.13.3\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^20\",\n    \"@types/react\": \"^18\",\n    \"@types/react-dom\": \"^18\",\n    \"autoprefixer\": \"^10.4.21\",\n    \"eslint\": \"^8\",\n    \"eslint-config-next\": \"14.2.18\",\n    \"postcss\": \"^8.5.6\",\n    \"tailwindcss\": \"^3.4.18\",\n    \"typescript\": \"^5\",\n    \"fake-indexeddb\": \"^5.0.1\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/examples/edition/minting-bot/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/example-edition-minting-bot\",\n  \"version\": \"0.0.1\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"tsx src/index.ts\",\n    \"start:custom\": \"tsx src/custom-transaction.ts\",\n    \"build\": \"tsc --project tsconfig.json\"\n  },\n  \"dependencies\": {\n    \"@manifoldxyz/client-sdk\": \"workspace:*\",\n    \"dotenv\": \"^16.4.5\",\n    \"viem\": \"^2.38.5\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^20.17.9\",\n    \"tsx\": \"^4.6.2\",\n    \"typescript\": \"^5.4.3\"\n  }\n}"
+    },
+    {
+      "path": "packages/examples/edition/rainbowkit-mint/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/example-edition-rainbowkit-example\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\"\n  },\n  \"dependencies\": {\n    \"@manifoldxyz/client-sdk\": \"workspace:*\",\n    \"@rainbow-me/rainbowkit\": \"^2.1.0\",\n    \"@tanstack/react-query\": \"^5.0.0\",\n    \"next\": \"^14.0.0\",\n    \"react\": \"^18.2.0\",\n    \"react-dom\": \"^18.2.0\",\n    \"viem\": \"^2.0.0\",\n    \"wagmi\": \"^2.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^20.19.24\",\n    \"@types/react\": \"^18.2.0\",\n    \"@types/react-dom\": \"^18.2.0\",\n    \"fake-indexeddb\": \"^5.0.1\",\n    \"typescript\": \"^5.0.0\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/examples/edition/step-by-step-mint/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/example-edition-step-by-step-mint-example\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"next lint\",\n    \"lint:fix\": \"next lint --fix\"\n  },\n  \"dependencies\": {\n    \"@manifoldxyz/client-sdk\": \"workspace:*\",\n    \"@rainbow-me/rainbowkit\": \"^2.2.1\",\n    \"@tanstack/react-query\": \"^5.64.2\",\n    \"next\": \"14.2.18\",\n    \"react\": \"^18\",\n    \"react-dom\": \"^18\",\n    \"viem\": \"^2.21.58\",\n    \"wagmi\": \"^2.13.3\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^20\",\n    \"@types/react\": \"^18\",\n    \"@types/react-dom\": \"^18\",\n    \"autoprefixer\": \"^10.4.21\",\n    \"eslint\": \"^8\",\n    \"eslint-config-next\": \"14.2.18\",\n    \"postcss\": \"^8.5.6\",\n    \"tailwindcss\": \"^3.4.18\",\n    \"typescript\": \"^5\",\n    \"fake-indexeddb\": \"^5.0.1\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/examples/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@manifoldxyz/examples\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"description\": \"Collection of Manifold Client SDK example applications.\",\n  \"keywords\": [\n    \"manifold\",\n    \"examples\",\n    \"sdk\"\n  ]\n}\n"
+    },
+    {
+      "path": "packages/examples/x402/express/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"x402-express\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"dist/index.js\",\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=20\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"tsx watch src/index.ts\",\n    \"dev\": \"tsx watch src/index.ts\",\n    \"dev:build\": \"tsc --watch\",\n    \"lint\": \"eslint src/**/*.ts\",\n    \"lint:fix\": \"eslint src/**/*.ts --fix\",\n    \"typecheck\": \"tsc --noEmit\",\n    \"clean\": \"rm -rf dist\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"@coinbase/x402\": \"^0.7.1\",\n    \"@manifoldxyz/client-sdk\": \"workspace:*\",\n    \"@reservoir0x/relay-sdk\": \"^2.4.0\",\n    \"axios\": \"^1.13.2\",\n    \"cors\": \"^2.8.5\",\n    \"dotenv\": \"^17.2.3\",\n    \"express\": \"^5.1.0\",\n    \"viem\": \"^2.39.0\",\n    \"x402\": \"^0.7.2\"\n  },\n  \"devDependencies\": {\n    \"@eslint/js\": \"^9.39.1\",\n    \"@types/cors\": \"^2.8.19\",\n    \"@types/express\": \"^5.0.5\",\n    \"@types/node\": \"^24.10.1\",\n    \"@typescript-eslint/eslint-plugin\": \"^8.46.4\",\n    \"@typescript-eslint/parser\": \"^8.46.4\",\n    \"ethers\": \"^6.15.0\",\n    \"tsx\": \"^4.20.6\",\n    \"typescript\": \"^5.9.3\",\n    \"typescript-eslint\": \"^8.46.4\",\n    \"x402-axios\": \"^0.7.0\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/examples/x402/express/playground-react/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"playground-react\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"@rainbow-me/rainbowkit\": \"^2.2.9\",\n    \"@tanstack/react-query\": \"^5.90.10\",\n    \"@vitejs/plugin-react\": \"^4.3.3\",\n    \"axios\": \"^1.13.2\",\n    \"ethers\": \"^6.15.0\",\n    \"react\": \"^19.2.0\",\n    \"react-dom\": \"^19.2.0\",\n    \"viem\": \"^2.39.0\",\n    \"vite\": \"^5.4.11\",\n    \"wagmi\": \"^2.19.4\",\n    \"x402-axios\": \"^0.7.0\"\n  }\n}\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/manifoldxyz/client-sdk/dependency-graph/sbom"
+  ],
+  "commitSha": "7eac33030ad0fbb1daad19a6db21eacfd2de12b1",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "packages/client-sdk/src/libs/money.ts",
+    "packages/client-sdk/tests/libs/money.test.ts"
+  ],
+  "matchedFileCount": 13,
+  "fileLimitReached": false
+}

@@ -1,0 +1,40 @@
+{
+  "repository": "sky-ecosystem/dss",
+  "url": "https://github.com/sky-ecosystem/dss",
+  "role": "contracts",
+  "protocols": [
+    "Sky"
+  ],
+  "scannedAt": "2026-08-10T14:20:02.477Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "cachix/cachix-action",
+    "cachix/install-nix-action",
+    "sky-ecosystem/dss"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/tests.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "on: [push, pull_request]\n\njobs:\n  tests:\n    runs-on: ubuntu-latest\n    steps:\n    - name: Checkout repository and submodules\n      uses: actions/checkout@v2\n      with:\n        submodules: recursive\n\n    - name: Install nix 2.3.6\n      uses: cachix/install-nix-action@v13\n      with:\n        install_url: https://releases.nixos.org/nix/nix-2.3.6/install\n        nix_path: nixpkgs=channel:nixos-unstable\n\n    - name: Use maker cachix\n      uses: cachix/cachix-action@v10\n      with:\n        name: maker\n\n    - name: Run tests\n      run: nix-shell --pure --run 'dapp test'\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/ds-test\"]\n\tpath = lib/ds-test\n\turl = https://github.com/dapphub/ds-test\n[submodule \"lib/ds-value\"]\n\tpath = lib/ds-value\n\turl = https://github.com/dapphub/ds-value\n[submodule \"lib/ds-token\"]\n\tpath = lib/ds-token\n\turl = https://github.com/dapphub/ds-token\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "fa4f6630afb0624d04a003e920b0d71a00331d98",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/ds-test",
+    "lib/ds-token",
+    "lib/ds-value"
+  ],
+  "matchedFileCount": 2,
+  "fileLimitReached": false
+}

@@ -1,0 +1,3 @@
+# One GitHub URL or owner/repository per line; up to 10 entries.
+https://github.com/foundry-rs/foundry
+https://github.com/NomicFoundation/hardhat

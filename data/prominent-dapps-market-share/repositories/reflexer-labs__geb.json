@@ -1,0 +1,29 @@
+{
+  "repository": "reflexer-labs/geb",
+  "url": "https://github.com/reflexer-labs/geb",
+  "role": "contracts",
+  "protocols": [
+    "Reflexer"
+  ],
+  "scannedAt": "2026-08-10T14:20:30.130Z",
+  "directPackages": [],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/ds-token\"]\r\n\tpath = lib/ds-token\r\n\turl = https://github.com/reflexer-labs/ds-token.git\r\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/reflexer-labs/geb/dependency-graph/sbom"
+  ],
+  "commitSha": "1a59f16a377386c49f520006ed0f7fd9d128cb09",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/ds-token"
+  ],
+  "matchedFileCount": 1,
+  "fileLimitReached": false
+}

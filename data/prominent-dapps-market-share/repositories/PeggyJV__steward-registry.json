@@ -1,0 +1,20 @@
+{
+  "repository": "PeggyJV/steward-registry",
+  "url": "https://github.com/PeggyJV/steward-registry",
+  "role": "backend",
+  "protocols": [
+    "Sommelier"
+  ],
+  "scannedAt": "2026-08-10T14:20:34.776Z",
+  "directPackages": [],
+  "sbomPackages": [],
+  "evidenceFiles": [],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/PeggyJV/steward-registry/dependency-graph/sbom"
+  ],
+  "commitSha": "7e60eb9c6f6848ab6258865b6a979f2666f22fb6",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 0,
+  "fileLimitReached": false
+}

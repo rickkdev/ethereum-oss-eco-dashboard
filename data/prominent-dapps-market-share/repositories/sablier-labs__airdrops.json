@@ -1,0 +1,101 @@
+{
+  "repository": "sablier-labs/airdrops",
+  "url": "https://github.com/sablier-labs/airdrops",
+  "role": "contracts",
+  "protocols": [
+    "Sablier"
+  ],
+  "scannedAt": "2026-08-10T14:21:16.016Z",
+  "directPackages": [
+    "npm:@openzeppelin/contracts",
+    "npm:@prb/math",
+    "npm:@sablier/devkit",
+    "npm:@sablier/evm-utils",
+    "npm:@sablier/lockup",
+    "npm:forge-std",
+    "npm:husky",
+    "npm:lint-staged",
+    "npm:murky",
+    "npm:prettier",
+    "npm:solady",
+    "npm:solhint"
+  ],
+  "sbomPackages": [
+    "actions/checkout",
+    "husky",
+    "lint-staged",
+    "openzeppelin/contracts",
+    "oven-sh/setup-bun",
+    "paulrberg/foundry-multibuild",
+    "prb/math",
+    "prettier",
+    "sablier-labs/airdrops",
+    "sablier-labs/gha-utils/.github/workflows/bulloak-check.yml",
+    "sablier-labs/gha-utils/.github/workflows/cron-stale.yml",
+    "sablier-labs/gha-utils/.github/workflows/forge-build.yml",
+    "sablier-labs/gha-utils/.github/workflows/forge-test.yml",
+    "sablier-labs/gha-utils/.github/workflows/full-check.yml",
+    "sablier-labs/gha-utils/.github/workflows/slither-analyze.yml",
+    "sablier/devkit",
+    "sablier/evm-utils",
+    "sablier/lockup",
+    "solady",
+    "solhint"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/ci-deep.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI Deep\"\n\non:\n  # Cron disabled; run manually via workflow_dispatch.\n  # schedule:\n  #   - cron: \"0 3 * * 0\" # at 3:00am UTC every Sunday\n  workflow_dispatch:\n    inputs:\n      unitFuzzRuns:\n        default: \"50000\"\n        description: \"Unit: number of fuzz runs.\"\n        required: false\n      integrationFuzzRuns:\n        default: \"50000\"\n        description: \"Integration: number of fuzz runs.\"\n        required: false\n      forkFuzzRuns:\n        default: \"1000\"\n        description: \"Fork: number of fuzz runs.\"\n        required: false\n\njobs:\n  check:\n    uses: \"sablier-labs/gha-utils/.github/workflows/full-check.yml@main\"\n\n  build:\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-build.yml@main\"\n\n  test-integration:\n    needs: [\"build\"]\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      foundry-fuzz-runs: ${{ fromJSON(inputs.integrationFuzzRuns || '50000') }}\n      foundry-profile: \"test-optimized\"\n      match-path: \"tests/integration/**/*.sol\"\n      name: \"Integration tests\"\n\n  test-fork:\n    needs: [\"build\"]\n    secrets:\n      MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n      ROUTEMESH_API_KEY: ${{ secrets.ROUTEMESH_API_KEY }}\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      foundry-fuzz-runs: ${{ fromJSON(inputs.forkFuzzRuns || '1000') }}\n      foundry-profile: \"test-optimized\"\n      match-path: \"tests/fork/**/*.sol\"\n      name: \"Fork tests\"\n      retry-attempts: 2\n"
+    },
+    {
+      "path": ".github/workflows/ci-fork.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI Fork and Util tests\"\n\non:\n  # Cron disabled; run manually via workflow_dispatch.\n  workflow_dispatch:\n  # schedule:\n  #   - cron: \"0 3 * * 1,3,5\" # at 3:00 AM UTC on Monday, Wednesday and Friday\n\njobs:\n  check:\n    uses: \"sablier-labs/gha-utils/.github/workflows/full-check.yml@main\"\n\n  build:\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-build.yml@main\"\n\n  test-fork:\n    needs: [\"check\", \"build\"]\n    secrets:\n      MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n      ROUTEMESH_API_KEY: ${{ secrets.ROUTEMESH_API_KEY }}\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      foundry-fuzz-runs: 100\n      foundry-profile: \"test-optimized\"\n      fuzz-seed: true\n      match-path: \"tests/fork/**/*.sol\"\n      name: \"Fork tests\"\n      retry-attempts: 2\n\n  test-utils:\n    needs: [\"build\"]\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      foundry-profile: \"test-optimized\"\n      match-path: \"tests/utils/**/*.sol\"\n      name: \"Utils tests\"\n"
+    },
+    {
+      "path": ".github/workflows/ci-multibuild.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI Multibuild\"\n\non:\n  workflow_dispatch:\n  # Cron disabled.\n  # schedule:\n  #   - cron: \"0 3 * * 0\" # at 3:00am UTC every Sunday\n\njobs:\n  multibuild:\n    runs-on: \"ubuntu-latest\"\n    steps:\n      - name: \"Check out the repo\"\n        uses: \"actions/checkout@v4\"\n\n      - name: \"Install Bun\"\n        uses: \"oven-sh/setup-bun@v2\"\n        with:\n          bun-version: \"latest\"\n\n      - name: \"Install the Node.js dependencies\"\n        run: \"bun install --frozen-lockfile\"\n\n      - name: \"Check that the project can be built with multiple Solidity versions\"\n        uses: \"PaulRBerg/foundry-multibuild@v1\"\n        with:\n          min: \"0.8.22\"\n          max: \"0.8.29\"\n          skip-test: \"true\"\n"
+    },
+    {
+      "path": ".github/workflows/ci-slither.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI Slither\"\n\non:\n  # Cron disabled; run manually via workflow_dispatch.\n  workflow_dispatch:\n  # schedule:\n  #   - cron: \"0 3 * * 0\" # at 3:00am UTC every Sunday\n\njobs:\n  check:\n    uses: \"sablier-labs/gha-utils/.github/workflows/full-check.yml@main\"\n\n  slither-analyze:\n    needs: \"check\"\n    uses: \"sablier-labs/gha-utils/.github/workflows/slither-analyze.yml@main\"\n"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{github.workflow}}-${{github.ref}}\n\non:\n  workflow_dispatch:\n  pull_request:\n  push:\n    branches:\n      - \"main\"\n      - \"staging\"\n\njobs:\n  lint:\n    uses: \"sablier-labs/gha-utils/.github/workflows/full-check.yml@main\"\n\n  build:\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-build.yml@main\"\n\n  test-bulloak:\n    needs: [\"build\"]\n    if: needs.build.outputs.cache-status != 'primary'\n    uses: \"sablier-labs/gha-utils/.github/workflows/bulloak-check.yml@main\"\n    with:\n      skip-modifiers: true\n      test-dir: \"tests\"\n\n  test-integration:\n    needs: [\"build\"]\n    if: needs.build.outputs.cache-status != 'primary'\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      foundry-fuzz-runs: 2000\n      foundry-profile: \"test-optimized\"\n      match-path: \"tests/integration/**/*.sol\"\n      name: \"Integration tests\"\n\n  test-fork:\n    needs: [\"build\"]\n    if: needs.build.outputs.cache-status != 'primary'\n    secrets:\n      MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n      ROUTEMESH_API_KEY: ${{ secrets.ROUTEMESH_API_KEY }}\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      foundry-fuzz-runs: 20\n      foundry-profile: \"test-optimized\"\n      match-path: \"tests/fork/**/*.sol\"\n      name: \"Fork tests\"\n"
+    },
+    {
+      "path": ".github/workflows/cron-stale.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"Cron: Close Stale Issues and PRs\"\n\non:\n  workflow_dispatch:\n  schedule:\n    - cron: \"0 3 * * 0\" # at 3:00am UTC every Sunday\n\njobs:\n  stale:\n    uses: \"sablier-labs/gha-utils/.github/workflows/cron-stale.yml@main\"\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\n  auto_detect_solc = false\n  bytecode_hash = \"ipfs\"\n  evm_version = \"shanghai\" # needed for greater coverage of EVM chains\n  fs_permissions = [\n    { access = \"read\", path = \"./out-optimized\" },\n    { access = \"read\", path = \"package.json\" },\n  ]\n  gas_limit = 9223372036854775807\n  optimizer = true\n  optimizer_runs = 100_000_000\n  out = \"out\"\n  script = \"scripts/solidity\"\n  sender = \"0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38\"\n  solc = \"0.8.29\"\n  src = \"src\"\n  test = \"tests\"\n\n[profile.default.fuzz]\n  max_test_rejects = 1_000_000 # Number of times `vm.assume` can fail\n  runs = 1000\n\n[profile.default.invariant]\n  call_override = false # Override unsafe external calls to perform reentrancy checks\n  depth = 20            # Number of calls executed in one run\n  fail_on_revert = true\n  runs = 20\n  show_metrics = false\n\n# Speed up compilation and tests during development\n[profile.lite]\n  optimizer = false\n\n[profile.lite.fuzz]\n  runs = 50\n# Compile only the production code\n[profile.optimized]\n  out = \"out-optimized\"\n  test = \"src\"\n  via_ir = true\n\n# Test the optimized contracts without re-compiling them\n[profile.test-optimized]\n  src = \"tests\"\n\n[doc]\n  ignore = [\"**/*.t.sol\"]\n  out = \"docs\"\n  repository = \"https://github.com/sablier-labs/airdrops\"\n\n[etherscan]\n  etherscan = { key = \"${ETHERSCAN_API_KEY}\" }\n\n[fmt]\n  bracket_spacing = true\n  int_types = \"long\"\n  line_length = 120\n  multiline_func_header = \"all\"\n  number_underscore = \"thousands\"\n  quote_style = \"double\"\n  tab_width = 4\n  wrap_comments = true\n\n[lint]\n  lint_on_build = false\n\n[rpc_endpoints]\n  # mainnets\n  abstract = \"https://direct.routeme.sh/rpc/2741/${ROUTEMESH_API_KEY}\"\n  arbitrum = \"https://direct.routeme.sh/rpc/42161/${ROUTEMESH_API_KEY}\"\n  avalanche = \"https://direct.routeme.sh/rpc/43114/${ROUTEMESH_API_KEY}\"\n  base = \"https://direct.routeme.sh/rpc/8453/${ROUTEMESH_API_KEY}\"\n  berachain = \"https://direct.routeme.sh/rpc/80094/${ROUTEMESH_API_KEY}\"\n  blast = \"https://direct.routeme.sh/rpc/81457/${ROUTEMESH_API_KEY}\"\n  bsc = \"https://direct.routeme.sh/rpc/56/${ROUTEMESH_API_KEY}\"\n  chiliz = \"https://direct.routeme.sh/rpc/88888/${ROUTEMESH_API_KEY}\"\n  core_dao = \"https://direct.routeme.sh/rpc/1116/${ROUTEMESH_API_KEY}\"\n  denergy = \"https://rpc.d.energy\"\n  ethereum = \"https://direct.routeme.sh/rpc/1/${ROUTEMESH_API_KEY}\"\n  gnosis = \"https://direct.routeme.sh/rpc/100/${ROUTEMESH_API_KEY}\"\n  hyperevm = \"https://direct.routeme.sh/rpc/999/${ROUTEMESH_API_KEY}\"\n  lightlink = \"https://direct.routeme.sh/rpc/1890/${ROUTEMESH_API_KEY}\"\n  linea = \"https://direct.routeme.sh/rpc/59144/${ROUTEMESH_API_KEY}\"\n  mode = \"https://direct.routeme.sh/rpc/34443/${ROUTEMESH_API_KEY}\"\n  monad = \"https://direct.routeme.sh/rpc/143/${ROUTEMESH_API_KEY}\"\n  morph = \"https://direct.routeme.sh/rpc/2818/${ROUTEMESH_API_KEY}\"\n  optimism = \"https://direct.routeme.sh/rpc/10/${ROUTEMESH_API_KEY}\"\n  polygon = \"https://direct.routeme.sh/rpc/137/${ROUTEMESH_API_KEY}\"\n  scroll = \"https://direct.routeme.sh/rpc/534352/${ROUTEMESH_API_KEY}\"\n  sei = \"https://direct.routeme.sh/rpc/1329/${ROUTEMESH_API_KEY}\"\n  sonic = \"https://direct.routeme.sh/rpc/146/${ROUTEMESH_API_KEY}\"\n  sophon = \"https://direct.routeme.sh/rpc/50104/${ROUTEMESH_API_KEY}\"\n  superseed = \"https://direct.routeme.sh/rpc/5330/${ROUTEMESH_API_KEY}\"\n  unichain = \"https://direct.routeme.sh/rpc/130/${ROUTEMESH_API_KEY}\"\n  xdc = \"https://direct.routeme.sh/rpc/50/${ROUTEMESH_API_KEY}\"\n  zksync = \"https://direct.routeme.sh/rpc/324/${ROUTEMESH_API_KEY}\"\n  # testnets\n  arbitrum_sepolia = \"https://direct.routeme.sh/rpc/421614/${ROUTEMESH_API_KEY}\"\n  base_sepolia = \"https://direct.routeme.sh/rpc/84532/${ROUTEMESH_API_KEY}\"\n  mode_sepolia = \"https://direct.routeme.sh/rpc/919/${ROUTEMESH_API_KEY}\"\n  optimism_sepolia = \"https://direct.routeme.sh/rpc/11155420/${ROUTEMESH_API_KEY}\"\n  sepolia = \"https://direct.routeme.sh/rpc/11155111/${ROUTEMESH_API_KEY}\"\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@sablier/airdrops\",\n  \"description\": \"EVM smart contracts of the Sablier Airdrops protocol\",\n  \"license\": \"SEE LICENSE IN LICENSE\",\n  \"version\": \"2.0.1\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/sablier-labs/airdrops/issues\"\n  },\n  \"dependencies\": {\n    \"@openzeppelin/contracts\": \"5.3.0\",\n    \"@prb/math\": \"4.1.0\",\n    \"@sablier/evm-utils\": \"1.0.3\",\n    \"@sablier/lockup\": \"3.0.1\"\n  },\n  \"devDependencies\": {\n    \"@sablier/devkit\": \"^1.18.2\",\n    \"forge-std\": \"github:foundry-rs/forge-std#v1.10.0\",\n    \"husky\": \"^9.1\",\n    \"lint-staged\": \"^16.1\",\n    \"murky\": \"github:dmfxyz/murky#6f67641\",\n    \"prettier\": \"^3.5\",\n    \"solady\": \"0.0.208\",\n    \"solhint\": \"^6.0\"\n  },\n  \"files\": [\n    \"artifacts\",\n    \"src\",\n    \"tests/utils\",\n    \"CHANGELOG.md\",\n    \"LICENSE.md\",\n    \"LICENSE-BUSL.md\",\n    \"LICENSE-GPL.md\"\n  ],\n  \"homepage\": \"https://github.com/sablier-labs/airdrops#readme\",\n  \"keywords\": [\n    \"airdrops\",\n    \"airstream\",\n    \"blockchain\",\n    \"cryptoasset-streaming\",\n    \"cryptoassets\",\n    \"ethereum\",\n    \"foundry\",\n    \"instant-airdrop\",\n    \"lockup\",\n    \"money-streaming\",\n    \"real-time-finance\",\n    \"sablier\",\n    \"sablier-lockup\",\n    \"smart-contracts\",\n    \"solidity\",\n    \"token-distribution\",\n    \"token-streaming\",\n    \"token-vesting\",\n    \"vested-airdrop\",\n    \"vesting\",\n    \"web3\"\n  ],\n  \"peerDependencies\": {\n    \"@prb/math\": \"4.x.x\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"repository\": \"sablier-labs/airdrops\",\n  \"scripts\": {\n    \"prepack\": \"bun install --frozen-lockfile && bash ./scripts/bash/prepare-artifacts.sh\",\n    \"setup\": \"husky\"\n  }\n}\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "aa8591b3d434fae0d8622f328c77a66e08a1d405",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 8,
+  "fileLimitReached": false
+}

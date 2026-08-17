@@ -1,0 +1,57 @@
+{
+  "repository": "maple-labs/maple-proxy-factory",
+  "url": "https://github.com/maple-labs/maple-proxy-factory",
+  "role": "contracts",
+  "protocols": [
+    "Maple Finance"
+  ],
+  "scannedAt": "2026-08-10T14:20:06.969Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "crytic/slither-action",
+    "maple-labs/maple-proxy-factory",
+    "onbjerg/foundry-toolchain"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/forge-pr.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Forge Tests (PR)\n\non:\n  pull_request:\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Install Foundry\n        uses: onbjerg/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Install submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n\n      - name: Run Forge tests\n        run: forge test\n"
+    },
+    {
+      "path": ".github/workflows/forge.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Forge Tests\n\non:\n  push:\n    branches: [main]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Install Foundry\n        uses: onbjerg/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Install submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n\n      - name: Run Forge tests\n        run: forge test\n"
+    },
+    {
+      "path": ".github/workflows/slither.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Slither Analysis\n\non:\n  push:\n    branches: [main]\n  pull_request:\n\njobs:\n  analyze:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Install Foundry\n        uses: onbjerg/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - uses: crytic/slither-action@v0.1.1\n        continue-on-error: true\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"modules/proxy-factory\"]\n\tpath = modules/proxy-factory\n\turl = git@github.com:maple-labs/proxy-factory.git\n[submodule \"modules/contract-test-utils\"]\n\tpath = modules/contract-test-utils\n\turl = git@github.com:maple-labs/contract-test-utils.git\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\ncontracts       = 'contracts'    # The contract directory\ntest            = 'tests'        # The test directory\nlibs            = ['modules']    # A list of library directories\nsolc_version    = '0.8.7'        # Override for the solc version (setting this ignores `auto_detect_solc`)\noptimizer       = true           # Enable or disable the solc optimizer\noptimizer_runs  = 200            # The number of optimizer runs\nverbosity       = 3              # The verbosity of tests\nblock_timestamp = 1_622_400_000  # Timestamp for tests (non-zero)\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "78057cd6415ed2938ffa02b155fa02e0169bc240",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "modules/contract-test-utils",
+    "modules/proxy-factory"
+  ],
+  "matchedFileCount": 5,
+  "fileLimitReached": false
+}

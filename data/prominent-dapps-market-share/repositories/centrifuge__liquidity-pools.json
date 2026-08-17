@@ -1,0 +1,73 @@
+{
+  "repository": "centrifuge/liquidity-pools",
+  "url": "https://github.com/centrifuge/liquidity-pools",
+  "role": "contracts",
+  "protocols": [
+    "Centrifuge"
+  ],
+  "scannedAt": "2026-08-10T14:20:49.806Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "centrifuge/liquidity-pools",
+    "crytic/echidna-action",
+    "foundry-rs/foundry-toolchain",
+    "romeovs/lcov-reporter-action",
+    "zgosalvez/github-actions-report-lcov"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/ci-deep.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI Deep\"\n\non:\n  workflow_dispatch:\n    inputs:\n      unitFuzzRuns:\n        default: \"100000\"\n        description: \"Unit: number of fuzz runs.\"\n        required: false\n      invariantRuns:\n        default: \"100\"\n        description: \"Invariant runs: number of sequences of function calls generated and run.\"\n        required: false\n      invariantDepth:\n        default: \"100\"\n        description: \"Invariant depth: number of function calls made in a given run.\"\n        required: false\n\nenv:\n  FOUNDRY_PROFILE: ci\n\njobs:\n  test-unit:\n    env:\n      FOUNDRY_FUZZ_RUNS: ${{ inputs.unitFuzzRuns }}\n\n    strategy:\n      fail-fast: true\n\n    runs-on: ubuntu-latest-64-cores\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: false # Requires a seed: https://github.com/foundry-rs/foundry-toolchain#fuzzing\n\n      - name: Run tests\n        run: forge test --no-match-path \"test/invariant/**/*.sol\"\n        env:\n          FOUNDRY_PROFILE: ci\n          FORK_TESTS: false\n\n  test-invariant:\n    env:\n      FOUNDRY_INVARIANT_DEPTH: ${{ inputs.invariantDepth }}\n      FOUNDRY_INVARIANT_RUNS: ${{ inputs.invariantRuns }}\n\n    strategy:\n      fail-fast: true\n\n    runs-on: ubuntu-latest-64-cores\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n          cache: false # Requires a seed: https://github.com/foundry-rs/foundry-toolchain#fuzzing\n\n      - name: Run tests\n        run: forge test --match-path \"test/invariant/**/*.sol\"\n        env:\n          FOUNDRY_PROFILE: ci\n          FORK_TESTS: false\n"
+    },
+    {
+      "path": ".github/workflows/ci-fork.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI Fork\"\n\non:\n  push:\n    branches:\n      - main\n  schedule:\n    - cron: \"0 13 * * 1\"\n\nenv:\n  FOUNDRY_PROFILE: ci\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      - name: Run tests\n        run: forge test --match-path \"test/fork/Fork.t.sol\"\n        env:\n          FOUNDRY_PROFILE: ci\n          FORK_TESTS: true\n"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI\"\n\non:\n  pull_request:\n  push:\n    branches:\n      - main\n\nenv:\n  FOUNDRY_PROFILE: ci\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      - name: Run tests\n        run: forge test --no-match-path \"test/invariant/**/*.sol\"\n        env:\n          FOUNDRY_PROFILE: ci\n          FORK_TESTS: false\n\n  echidna-property:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      - name: Compile contracts\n        run: |\n          forge build --build-info\n\n      - name: Run Echidna\n        uses: crytic/echidna-action@v2\n        with:\n          files: .\n          contract: CryticTester\n          config: echidna-property.yaml\n          test-limit: 100000\n\n  echidna-assertion:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      - name: Compile contracts\n        run: |\n          forge build --build-info\n\n      - name: Run Echidna\n        uses: crytic/echidna-action@v2\n        with:\n          files: .\n          contract: CryticTester\n          config: echidna-assertion.yaml\n          test-limit: 100000\n\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      - name: Build contracts\n        run: |\n          forge --version\n          forge build --sizes\n\n      - name: Check formatting\n        run: forge fmt --check\n        env:\n          FOUNDRY_PROFILE: ci\n\n  coverage:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      pull-requests: write\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      - name: Run coverage\n        run: forge coverage --report summary --report lcov\n        env:\n          FORK_TESTS: false\n\n      # To ignore coverage for certain directories modify the paths in this step as needed. The\n      # below default ignores coverage results for the test and script directories. Alternatively,\n      # to include coverage in all directories, comment out this step. Note that because this\n      # filtering applies to the lcov file, the summary table generated in the previous step will\n      # still include all files and directories.\n      # The `--rc lcov_branch_coverage=1` part keeps branch info in the filtered report, since lcov\n      # defaults to removing branch info.\n      - name: Filter directories\n        run: |\n          sudo apt update && sudo apt install -y lcov\n          lcov --remove lcov.info 'test/*' 'script/*' 'src/libraries/*' --output-file lcov.info --rc lcov_branch_coverage=1\n\n      # This step posts a detailed coverage report as a comment and deletes previous comments on\n      # each push. The below step is used to fail coverage if the specified coverage threshold is\n      # not met. The below step can post a comment (when it's `github-token` is specified) but it's\n      # not as useful, and this action cannot fail CI based on a minimum coverage threshold, which\n      # is why we use both in this way.\n      - name: Post coverage report\n        if: github.event_name == 'pull_request' # This action fails when ran outside of a pull request.\n        uses: romeovs/lcov-reporter-action@v0.3.1\n        with:\n          delete-old-comments: true\n          lcov-file: ./lcov.info\n          github-token: ${{ secrets.GITHUB_TOKEN }} # Adds a coverage summary comment to the PR.\n\n      - name: Verify minimum coverage\n        if: github.event_name == 'pull_request' \n        uses: zgosalvez/github-actions-report-lcov@v2\n        with:\n          coverage-files: ./lcov.info\n          minimum-coverage: 60 # Set coverage threshold.\n    \n  # slither-analyze:\n  #   runs-on: \"ubuntu-latest\"\n  #   permissions:\n  #     actions: \"read\"\n  #     contents: \"read\"\n  #     security-events: \"write\"\n  #   steps:\n  #     - name: \"Check out the repo\"\n  #       uses: \"actions/checkout@v3\"\n  #       with:\n  #         submodules: \"recursive\"\n\n  #     - name: \"Run Slither analysis\"\n  #       uses: \"crytic/slither-action@v0.3.0\"\n  #       id: \"slither\"\n  #       with:\n  #         fail-on: \"none\"\n  #         sarif: \"results.sarif\"\n  #         solc-version: \"0.8.26\"\n  #         target: \"src/\"\n\n  #     - name: Upload SARIF file\n  #       uses: github/codeql-action/upload-sarif@v2\n  #       with:\n  #         sarif_file: ${{ steps.slither.outputs.sarif }}\n      \n  #     - name: \"Add Slither summary\"\n  #       run: |\n  #         echo \"## Slither result\" >> $GITHUB_STEP_SUMMARY\n  #         echo \"✅ Uploaded to GitHub code scanning\" >> $GITHUB_STEP_SUMMARY"
+    },
+    {
+      "path": ".github/workflows/run-smtchecker.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"Run SMTChecker\"\n\non: \"workflow_dispatch\"\n\njobs:\n  run-smtchecker:\n    runs-on: \"ubuntu-latest\"\n    steps:\n      - name: \"Check out the repo\"\n        uses: \"actions/checkout@v3\"\n        with:\n          submodules: \"recursive\"\n\n      - name: \"Install Foundry\"\n        uses: \"foundry-rs/foundry-toolchain@v1\"\n\n      - name: \"Run SMTChecker and pipe the output to a file\"\n        run: \"FOUNDRY_PROFILE=smt forge build > smtchecker-report.txt\"\n\n      - name: \"Store the report as an artifact\"\n        uses: \"actions/upload-artifact@v3\"\n        with:\n          name: smtchecker-report\n          path: \"smtchecker-report.txt\""
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/chimera\"]\n\tpath = lib/chimera\n\turl = https://github.com/Recon-Fuzz/chimera\n[submodule \"lib/forge-gas-snapshot\"]\n\tpath = lib/forge-gas-snapshot\n\turl = https://github.com/marktoda/forge-gas-snapshot\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsrc = 'src'\nout = 'out'\nlibs = ['lib']\nno_match_contract = \"CryticTester\"\n\nsolc_version = \"0.8.26\"\nevm_version = \"cancun\"\n\noptimizer = true\noptimizer_runs = 500\nverbosity = 3\n\nffi = true\nfs_permissions = [{ access = \"read-write\", path = \".forge-snapshots/\"}, { access = \"read\", path = \"./deployments\"}]\n\n[profile.default.fuzz]\nruns = 100\nmax_test_rejects = 1_000_000 # Number of times `vm.assume` can fail\n\n[profile.default.invariant]\nruns           = 10\ndepth          = 100\ncall_override  = false\nfail_on_revert = false\n\n[profile.ci.fuzz]\nruns = 1000\nmax_test_rejects = 1_000_000 # Number of times `vm.assume` can fail\n\n[profile.ci.invariant]\nruns           = 100\ndepth          = 1000\ncall_override  = false\nfail_on_revert = false\n\n[profile.smt.model_checker]\n  engine = \"chc\" # constrained Horn clauses\n  invariants = [\"contract\", \"reentrancy\"]\n  show_unproved = true\n  timeout = 100_000 # in milliseconds, per solving query\n  targets = [\n    \"assert\",\n    \"constantCondition\",\n    \"divByZero\",\n    \"outOfBounds\",\n    \"overflow\",\n    \"underflow\",\n  ]\n\n[profile.smt.model_checker.contracts]\n  \"src/ERC7540Vault.sol\" = [\"ERC7540Vault\"]\n  \"src/InvestmentManager.sol\" = [\"InvestmentManager\"]\n  \"src/PoolManager.sol\" = [\"PoolManager\"]\n  \"src/Escrow.sol\" = [\"Escrow\"]\n  \"src/Root.sol\" = [\"Root\"]\n  \"src/token/ERC20.sol\" = [\"ERC20\"]\n  \"src/token/Tranche.sol\" = [\"Tranche\"]\n  \"src/token/RestrictionManager.sol\" = [\"RestrictionManager\"]\n  \"src/admin/Guardian.sol\" = [\"Guardian\"]\n\n[doc]\n  ignore = [\"**/*.t.sol\", \"**/*.s.sol\"]\n  out = \"docs\"\n  repository = \"https://github.com/centrifuge/liquidity-pools\"\n\n[fmt]\n  line_length = 120\n  tab_width = 4\n  bracket_spacing = false\n  int_types = \"long\"\n  multiline_func_header = \"attributes_first\"\n  quote_style = \"double\"\n  number_underscore = \"preserve\"\n  wrap_comments = true\n  ignore = [\"test/*.sol\"]\n\n[rpc_endpoints]\nethereum-mainnet = \"https://mainnet.infura.io/v3/${INFURA_API_KEY}\"\npolygon-mainnet = \"https://polygon-mainnet.infura.io/v3/${INFURA_API_KEY}\" "
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "forge-std/=lib/forge-std/src/\n@chimera/=lib/chimera/src/"
+    }
+  ],
+  "errors": [],
+  "commitSha": "e556c1a7a0ec7f6d700b47841eb586f5f4801406",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/chimera",
+    "lib/forge-gas-snapshot",
+    "lib/forge-std"
+  ],
+  "matchedFileCount": 7,
+  "fileLimitReached": false
+}

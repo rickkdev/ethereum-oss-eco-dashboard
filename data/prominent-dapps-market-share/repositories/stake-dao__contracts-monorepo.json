@@ -1,0 +1,301 @@
+{
+  "repository": "stake-dao/contracts-monorepo",
+  "url": "https://github.com/stake-dao/contracts-monorepo",
+  "role": "monorepo",
+  "protocols": [
+    "Stake DAO"
+  ],
+  "scannedAt": "2026-08-10T14:20:24.049Z",
+  "directPackages": [
+    "npm:@layerzerolabs/lz-evm-protocol-v2",
+    "npm:@layerzerolabs/oapp-evm",
+    "npm:@layerzerolabs/oft-evm",
+    "npm:@layerzerolabs/solidity-examples",
+    "npm:@openzeppelin/contracts",
+    "npm:@openzeppelin/contracts-upgradeable",
+    "npm:@openzeppelin/contracts-upgradeable-v4",
+    "npm:@openzeppelin/contracts-v4",
+    "npm:@pendle/v2-sy",
+    "npm:@safe-global/safe-smart-account",
+    "npm:@solady",
+    "npm:@stake-dao/address-book",
+    "npm:@stake-dao/interfaces",
+    "npm:@stake-dao/lockers-contracts",
+    "npm:@stake-dao/periphery",
+    "npm:@stake-dao/shared",
+    "npm:@stake-dao/strategies",
+    "npm:@stake-dao/votemarket",
+    "npm:aladdin-v3-contracts",
+    "npm:forge-std",
+    "npm:murky",
+    "npm:murky.git",
+    "npm:solady",
+    "npm:solhint",
+    "npm:sp1-contracts",
+    "npm:weiroll",
+    "pypi:eth-abi",
+    "pypi:hexbytes",
+    "pypi:python-dotenv",
+    "pypi:rlp",
+    "pypi:web3"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/address-book_compile.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Address Book - Compile\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/address-book/**\"\n      - \".github/workflows/address-book_compile.yml\" # this file\n    branches:\n      - main\n      - develop\n\njobs:\n  compile:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --filter ./packages/address-book\n\n      # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: true # cache RPC calls\n          cache-key: foundry-rpc-cache-address-book-${{ env.FOUNDRY_FUZZ_SEED }}\n          cache-restore-keys: |\n            foundry-rpc-cache-address-book-${{ env.FOUNDRY_FUZZ_SEED }}\n            foundry-rpc-cache-address-book-\n\n      - name: Compile the project\n        working-directory: packages/address-book\n        run: forge compile\n"
+    },
+    {
+      "path": ".github/workflows/book_synchronization.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Address Book Synchronization\n\n# This workflow is responsible of synchronizing the address book package\n# with the offchain-registry repository. The workflow is triggered when a push\n# is made to the main branch and the package is updated.\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\n    paths:\n      - \"packages/address-book/**\"\n      - \".github/workflows/book_synchronization.yml\" # this file\n\njobs:\n  address-book-update:\n    name: Process Address Book Synchronization\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 22.18.0\n\n      - name: Checkout the monorepo Repository\n        uses: actions/checkout@v4\n        with:\n          path: monorepo\n\n      - name: Checkout Registry Repository\n        uses: actions/checkout@v4\n        with:\n          repository: stake-dao/offchain-registry\n          path: registry\n          ssh-key: ${{ secrets.REGISTRY_DEPLOY_KEY }}\n\n      - name: Generate the files and push them to the offchain-registry repository\n        run: |\n          node monorepo/packages/address-book/scripts/generate-json-book.js\n          cp monorepo/packages/address-book/generated/address-book.json registry/data/address-book/address-book.json\n          node monorepo/packages/address-book/scripts/generate-md-book.js\n          cp monorepo/packages/address-book/generated/README.md registry/data/address-book/README.md\n          cd registry\n          git config --local user.email \"github-actions[bot]@users.noreply.github.com\"\n          git config --local user.name \"github-actions[bot]\"\n          git add data/address-book\n          if git diff --cached --quiet; then\n            echo \"No address book changes to sync.\"\n          else\n            git commit -m \"Sync the address book from the monorepo repository\"\n            git push origin main\n          fi\n"
+    },
+    {
+      "path": ".github/workflows/interfaces_compile.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Interfaces - Compile\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/interfaces/**\"\n      - \".github/workflows/interfaces_compile.yml\" # this file\n    branches:\n      - main\n      - develop\n\njobs:\n  compile:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --filter ./packages/interfaces\n\n      # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: true # cache RPC calls\n          cache-key: foundry-rpc-cache-interfaces-${{ env.FOUNDRY_FUZZ_SEED }}\n          cache-restore-keys: |\n            foundry-rpc-cache-interfaces-${{ env.FOUNDRY_FUZZ_SEED }}\n            foundry-rpc-cache-interfaces-\n\n      - name: Compile the project\n        working-directory: packages/interfaces\n        run: forge compile\n"
+    },
+    {
+      "path": ".github/workflows/lockers_tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Lockers - Tests\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n  YARN_VERSION: \"3.6.4\"\n  VYPER_VERSION: \"0.3.10\"\n  MNEMONIC: ${{ secrets.MNEMONIC }}\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/lockers/**\"\n      - \".github/workflows/lockers_tests.yml\" # this file\n      - \"packages/address-book/**\" # dependency\n      - \"packages/interfaces/**\" # dependency\n    branches:\n      - main\n      - develop\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n          corepack prepare yarn@${{ env.YARN_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --filter ./packages/lockers --ignore-scripts\n\n      - name: Install vyper\n        run:\n          pipx install vyper==${{ env.VYPER_VERSION }}\n\n          # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: true # cache RPC calls\n          cache-key: foundry-rpc-cache-lockers-${{ env.FOUNDRY_FUZZ_SEED }}\n          cache-restore-keys: |\n            foundry-rpc-cache-lockers-${{ env.FOUNDRY_FUZZ_SEED }}\n            foundry-rpc-cache-lockers-\n\n      - name: Run tests\n        working-directory: packages/lockers\n        run: forge test --fail-fast -j 0\n"
+    },
+    {
+      "path": ".github/workflows/olympix_integrated-security.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Olympix - Integrated Security\n\nenv:\n    FOUNDRY_PROFILE: \"ci\"\n    NODE_VERSION: \"22.18.0\"\n    PNPM_VERSION: \"9.4.0\"\n    YARN_VERSION: \"3.6.4\"\n    VYPER_VERSION: \"0.3.10\"\n\non:\n    workflow_dispatch:\n        inputs:\n            package:\n                description: Packages to scan.\n                required: true\n                type: choice\n                options:\n                    - periphery\n                    - lockers\n                    - strategies\n                    - vlsdt\n                default: strategies\n\njobs:\n    integrated-security:\n        runs-on: ubuntu-latest\n        steps:\n            - uses: actions/checkout@v4\n\n            - name: Build integrated security args\n              id: integrated_args\n              shell: bash\n              run: |\n                  pkg=\"${{ inputs.package }}\"\n                  echo \"args=--workspace-path packages/$pkg\" >> \"$GITHUB_OUTPUT\"\n\n            - name: Run Olympix Integrated Security\n              uses: olympix/integrated-security@main\n              with:\n                  args: ${{ steps.integrated_args.outputs.args }}\n              env:\n                  OLYMPIX_API_TOKEN: ${{ secrets.OLYMPIX_API_TOKEN }}\n\n            - name: Upload result to GitHub Code Scanning\n              uses: github/codeql-action/upload-sarif@v3\n              with:\n                  sarif_file: olympix.sarif\n"
+    },
+    {
+      "path": ".github/workflows/olympix_mutation-test.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Olympix - Mutation Test\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n  YARN_VERSION: \"3.6.4\"\n  VYPER_VERSION: \"0.3.10\"\n\non:\n  workflow_dispatch:\n    inputs:\n      package:\n        description: Package to run mutation tests against.\n        required: true\n        type: choice\n        options:\n          - periphery\n          - lockers\n          - strategies\n          - vlsdt\n        default: strategies\n      target_contracts:\n        description: Contracts to mutate (relative to package root; comma or whitespace separated, max 5).\n        default: src/RewardVault.sol src/Accountant.sol\n        required: true\n\njobs:\n  mutation-test-generation:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          submodules: recursive\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n          corepack prepare yarn@${{ env.YARN_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --filter ./packages/${{ inputs.package }} --ignore-scripts\n\n      - name: Install vyper\n        run: pipx install vyper==${{ env.VYPER_VERSION }}\n\n      - name: Run forge install\n        run: forge install\n\n      - name: Build mutation test args\n        id: mutation_args\n        shell: bash\n        run: |\n          package_root=\"packages/${{ inputs.package }}\"\n          raw=\"${{ inputs.target_contracts }}\"\n          raw=\"${raw//,/ }\"\n          args=\"\"\n          for p in $raw; do\n            if [[ \"$p\" = /* ]] || [[ \"$p\" == \"$package_root\"* ]]; then\n              args=\"$args -p $p\"\n            else\n              args=\"$args -p $package_root/$p\"\n            fi\n          done\n          echo \"args=$args\" >> \"$GITHUB_OUTPUT\"\n\n      - name: Mutation Test Generator\n        uses: olympix/mutation-test-generator@main\n        env:\n          OLYMPIX_API_TOKEN: ${{ secrets.OLYMPIX_API_TOKEN }}\n          OLYMPIX_FAIL_MUTATION_GHA_THRESHOLD: 30\n          OLYMPIX_GITHUB_COMMIT_HEAD_SHA: ${{ github.sha }}\n        with:\n          args: ${{ steps.mutation_args.outputs.args }}\n"
+    },
+    {
+      "path": ".github/workflows/olympix_test-generator.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Olympix - Test Generator\n\nenv:\n    FOUNDRY_PROFILE: \"ci\"\n    NODE_VERSION: \"22.18.0\"\n    PNPM_VERSION: \"9.4.0\"\n    YARN_VERSION: \"3.6.4\"\n    VYPER_VERSION: \"0.3.10\"\n\non:\n    workflow_dispatch:\n        inputs:\n            package:\n                description: Package to generate tests for\n                required: true\n                type: choice\n                options:\n                    - periphery\n                    - lockers\n                    - strategies\n                    - vlsdt\n                default: strategies\n\njobs:\n    test-generation:\n        runs-on: ubuntu-latest\n        steps:\n            - uses: actions/checkout@v4\n\n            - name: Install Node.js\n              uses: actions/setup-node@v4\n              with:\n                  node-version: ${{ env.NODE_VERSION }}\n\n            - name: Enable Corepack & pin versions\n              run: |\n                  corepack enable\n                  corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n                  corepack prepare yarn@${{ env.YARN_VERSION }} --activate\n\n            - name: Install dependencies\n              run: pnpm install --filter ./packages/${{ inputs.package }} --ignore-scripts\n\n            - name: Install vyper\n              run: pipx install vyper==${{ env.VYPER_VERSION }}\n\n            - name: Run Test Generator\n              uses: olympix/test-generator@main\n              env:\n                  OLYMPIX_API_TOKEN: ${{ secrets.OLYMPIX_API_TOKEN }}\n"
+    },
+    {
+      "path": ".github/workflows/periphery_tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Periphery - Tests\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n  YARN_VERSION: \"3.6.4\"\n  MNEMONIC: ${{ secrets.MNEMONIC }}\n  ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/periphery/**\"\n      - \".github/workflows/periphery_tests.yml\" # this file\n      - \"packages/address-book/**\" # dependency\n      - \"packages/interfaces/**\" # dependency\n      - \"packages/shared/**\" # dependency\n      - \"packages/strategies/**\" # dependency\n      - \"packages/lockers/**\" # dependency\n    branches:\n      - main\n      - develop\n  # Run on push to main so the fork RPC cache is saved to the default-branch (main) scope,\n  # which every PR can restore. pull_request caches are scoped per-PR and never shared, so\n  # without this each PR's fork suite runs cold. Mirrors votemarket_tests.yml.\n  push:\n    paths:\n      - \"packages/periphery/**\"\n      - \".github/workflows/periphery_tests.yml\" # this file\n      - \"packages/address-book/**\" # dependency\n      - \"packages/interfaces/**\" # dependency\n      - \"packages/shared/**\" # dependency\n      - \"packages/strategies/**\" # dependency\n      - \"packages/lockers/**\" # dependency\n    branches:\n      - main\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n          corepack prepare yarn@${{ env.YARN_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --ignore-scripts\n\n      # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: true # cache RPC calls\n          cache-key: foundry-rpc-cache-periphery-${{ env.FOUNDRY_FUZZ_SEED }}\n          cache-restore-keys: |\n            foundry-rpc-cache-periphery-${{ env.FOUNDRY_FUZZ_SEED }}\n            foundry-rpc-cache-periphery-\n\n      # The router reward-fetcher and migration fork tests fork mainnet at archive-depth blocks.\n      # The default rpc.stakedao.org mainnet endpoint fails over to a public, rate-limited upstream\n      # (429 capacity-exceeded under concurrent fork load), so point the mainnet fork RPC at the\n      # premium Routemesh archive endpoint for this job only.\n      - name: Use premium Routemesh archive RPC for mainnet fork tests\n        env:\n          ROUTEMESH_KEY: ${{ secrets.ROUTEMESH_KEY }}\n        run: |\n          sed -i \\\n            -e \"s|https://rpc.stakedao.org/main/evm/1|https://lb.routeme.sh/rpc/1/${ROUTEMESH_KEY}|\" \\\n            foundry-base-config.toml\n\n      - name: Run tests\n        working-directory: packages/periphery\n        run: forge test -v --fail-fast\n"
+    },
+    {
+      "path": ".github/workflows/shared_tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Shared - Tests\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n  YARN_VERSION: \"3.6.4\"\n  MNEMONIC: ${{ secrets.MNEMONIC }}\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/shared/**\"\n      - \".github/workflows/shared_tests.yml\" # this file\n      - \"packages/address-book/**\" # dependency\n    branches:\n      - main\n      - develop\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n          corepack prepare yarn@${{ env.YARN_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --filter ./packages/shared\n\n      # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: true # cache RPC calls\n          cache-key: foundry-rpc-cache-shared-${{ env.FOUNDRY_FUZZ_SEED }}\n          cache-restore-keys: |\n            foundry-rpc-cache-shared-${{ env.FOUNDRY_FUZZ_SEED }}\n            foundry-rpc-cache-shared-\n\n      - name: Run tests\n        working-directory: packages/shared\n        run: forge test -v --fail-fast\n"
+    },
+    {
+      "path": ".github/workflows/strategies_tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Strategies - Tests\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n  YARN_VERSION: \"3.6.4\"\n  MNEMONIC: ${{ secrets.MNEMONIC }}\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/strategies/**\"\n      - \".github/workflows/strategies_tests.yml\" # this file\n      - \"packages/address-book/**\" # dependency\n      - \"packages/interfaces/**\" # dependency\n    branches:\n      - main\n      - develop\n  # Run on push to main so the fork RPC cache is saved to the default-branch (main) scope,\n  # which every PR can restore. pull_request caches are scoped per-PR and never shared, so\n  # without this each PR's fork suite runs cold. Mirrors votemarket_tests.yml.\n  push:\n    paths:\n      - \"packages/strategies/**\"\n      - \".github/workflows/strategies_tests.yml\" # this file\n      - \"packages/address-book/**\" # dependency\n      - \"packages/interfaces/**\" # dependency\n    branches:\n      - main\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n          corepack prepare yarn@${{ env.YARN_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --filter ./packages/strategies --ignore-scripts\n\n      # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: true # cache RPC calls\n          cache-key: foundry-rpc-cache-strategies-${{ env.FOUNDRY_FUZZ_SEED }}\n          cache-restore-keys: |\n            foundry-rpc-cache-strategies-${{ env.FOUNDRY_FUZZ_SEED }}\n            foundry-rpc-cache-strategies-\n\n      # The Aura L2 sidecar tests fork Arbitrum at a pinned historical block that predates Aura\n      # shutting down its Arbitrum pools. The default rpc.stakedao.org endpoint is not reliably\n      # archive at that depth, so point the Arbitrum fork RPC at the premium Routemesh archive\n      # endpoint for this job only. Mainnet forks stay on the default.\n      - name: Use premium Routemesh archive RPC for Arbitrum fork tests\n        env:\n          ROUTEMESH_KEY: ${{ secrets.ROUTEMESH_KEY }}\n        run: |\n          sed -i \\\n            -e \"s|https://rpc.stakedao.org/arbitrum/evm/42161|https://lb.routeme.sh/rpc/42161/${ROUTEMESH_KEY}|\" \\\n            foundry-base-config.toml\n\n      - name: Run tests\n        working-directory: packages/strategies\n        run: forge test --fail-fast -j 0\n"
+    },
+    {
+      "path": ".github/workflows/vlsdt_tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: vlsdt - Tests\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n  YARN_VERSION: \"3.6.4\"\n  VYPER_VERSION: \"0.2.16\"\n  MNEMONIC: ${{ secrets.MNEMONIC }}\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/vlsdt/**\"\n      - \".github/workflows/vlsdt_tests.yml\" # this file\n      - \"packages/address-book/**\" # dependency\n      - \"packages/interfaces/**\" # dependency\n      - \"packages/shared/**\" # dependency\n    branches:\n      - main\n      - develop\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n\n      - name: Enable Corepack & pin versions\n        run: |\n          corepack enable\n          corepack prepare pnpm@${{ env.PNPM_VERSION }} --activate\n          corepack prepare yarn@${{ env.YARN_VERSION }} --activate\n\n      - name: Install dependencies\n        run: pnpm install --filter ./packages/vlsdt --ignore-scripts\n\n      - name: Install vyper\n        run:\n          pipx install vyper==${{ env.VYPER_VERSION }}\n\n          # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          cache: true # cache RPC calls\n          cache-key: foundry-rpc-cache-vlsdt-${{ env.FOUNDRY_FUZZ_SEED }}\n          cache-restore-keys: |\n            foundry-rpc-cache-vlsdt-${{ env.FOUNDRY_FUZZ_SEED }}\n            foundry-rpc-cache-vlsdt-\n\n      - name: Run tests\n        working-directory: packages/vlsdt\n        run: forge test --fail-fast -j 0\n"
+    },
+    {
+      "path": ".github/workflows/votemarket_synchronization.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Votemarket Registry Synchronization\n\n# This workflow is responsible of synchronizing the votemarkets.json file\n# from the Votemarket repository to the Registry repository. It is\n#  triggered when a push is made to the main branch and `votemarkets.json` changes.\n\non:\n  push:\n    branches:\n      - main\n    paths:\n      - \"packages/votemarket/data/votemarkets.json\"\n      - \".github/workflows/votemarket_synchronization.yml\" # this file\n\njobs:\n  votemarket-registry-update:\n    name: Process Votemarket Registry Changes\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout Votemarket Repository\n        uses: actions/checkout@v4\n        with:\n          path: votemarket\n\n      - name: Checkout Registry Repository\n        uses: actions/checkout@v4\n        with:\n          repository: stake-dao/offchain-registry\n          path: registry\n          ssh-key: ${{ secrets.REGISTRY_DEPLOY_KEY }}\n\n      - name: Synchronize votemarkets.json from Votemarket to Registry\n        run: |\n          cp votemarket/packages/votemarket/data/votemarkets.json registry/data/votemarket/votemarkets.json\n          cd registry\n          git config --local user.email \"github-actions[bot]@users.noreply.github.com\"\n          git config --local user.name \"github-actions[bot]\"\n          git add data/votemarket/votemarkets.json\n          if git diff --cached --quiet; then\n            echo \"No votemarkets changes to sync.\"\n          else\n            git commit -m \"Sync votemarkets.json from Votemarket Repository\"\n            git push origin main\n          fi\n"
+    },
+    {
+      "path": ".github/workflows/votemarket_tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Votemarket - Unit Tests\n\nenv:\n  FOUNDRY_PROFILE: \"ci\"\n  NODE_VERSION: \"22.18.0\"\n  PNPM_VERSION: \"9.4.0\"\n  ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}\n  MNEMONIC: ${{ secrets.MNEMONIC }}\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\n# This CI workflow is responsible of running the tests for the votemarket package.\n# It is triggered\n# - only when the changes are made to the votemarket package or the address-book package\n# - when a PR is opened or when a push is made to the main branch\n# - when a PR is opened or when a push is made to the feat/onlyboost-v2 branch\n# - when the workflow is manually triggered\non:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"packages/votemarket/**\"\n      - \".github/workflows/votemarket_unit-tests.yml\" # this file\n    branches:\n      - main\n      - develop\n  push:\n    paths:\n      - \"packages/votemarket/**\"\n      - \".github/workflows/votemarket_unit-tests.yml\" # this file\n    branches:\n      - main\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - uses: pnpm/action-setup@v4\n        name: Install pnpm\n        with:\n          run_install: false\n\n      - name: Install Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: \"pnpm\"\n\n      - name: Install node dependencies\n        run: pnpm install\n\n      - name: Set up Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: \"3.11\"\n          cache: \"pip\"\n\n      - name: Install python dependencies\n        working-directory: packages/votemarket\n        run: |\n          python -m pip install --upgrade pip\n          python -m pip install -r requirements.txt\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      # the seed changes weekly to avoid burning through RPC allowance\n      - name: Generate the weekly fuzz seed\n        run: >\n          echo \"FOUNDRY_FUZZ_SEED=$(\n            echo $(($EPOCHSECONDS - $EPOCHSECONDS % 604800))\n          )\" >> $GITHUB_ENV\n\n      # test_gas_comparison forks Arbitrum at an old block that needs an archive node. The default\n      # rpc.stakedao.org is non-archive at that depth, so point the arbitrum fork RPC at the premium\n      # Routemesh archive endpoint for this job only. Mainnet stays on the default (archive is fine there).\n      - name: Use premium Routemesh archive RPC for Arbitrum fork tests\n        env:\n          ROUTEMESH_KEY: ${{ secrets.ROUTEMESH_KEY }}\n        run: |\n          sed -i \\\n            -e \"s|https://rpc.stakedao.org/arbitrum/evm/42161|https://lb.routeme.sh/rpc/42161/${ROUTEMESH_KEY}|\" \\\n            foundry-base-config.toml\n\n      - name: Run tests\n        working-directory: packages/votemarket\n        run: forge test\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"contracts-monorepo\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.17.1\",\n  \"workspaces\": {\n    \"packages\": [\n      \"packages/*\"\n    ]\n  }\n}\n"
+    },
+    {
+      "path": "packages/address-book/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/address-book/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n\t\"name\": \"@stake-dao/address-book\",\n\t\"version\": \"1.0.0\",\n\t\"scripts\": {\n\t\t\"generate-json\": \"node scripts/generate-json-book.js\",\n\t\t\"generate-md\": \"node scripts/generate-md-book.js\"\n\t}\n}\n"
+    },
+    {
+      "path": "packages/interfaces/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/interfaces/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n    \"name\": \"@stake-dao/interfaces\",\n    \"version\": \"1.0.0\",\n    \"devDependencies\": {\n      \"@openzeppelin/contracts\": \"5.2.0\"\n    }\n  }\n"
+    },
+    {
+      "path": "packages/interfaces/remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@openzeppelin/contracts=node_modules/@openzeppelin/contracts\n"
+    },
+    {
+      "path": "packages/lockers/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\nallow_paths = [\n    \"node_modules/@openzeppelin/contracts-v4\",\n    \"node_modules/@openzeppelin/contracts-upgradeable-v4\",\n]\nfs_permissions = [\n    { access = \"read\", path = \"./out/PreLaunchLockerHarness.t.sol\" },\n]\nextra_output = [\"storageLayout\"]\n\n[vyper]\nversion = \"0.3.10\"\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/lockers/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@stake-dao/lockers-contracts\",\n  \"version\": \"1.0.0\",\n  \"devDependencies\": {\n    \"@layerzerolabs/lz-evm-protocol-v2\": \"^3.0.99\",\n    \"@layerzerolabs/oapp-evm\": \"^0.3.2\",\n    \"@layerzerolabs/oft-evm\": \"^3.1.4\",\n    \"@layerzerolabs/solidity-examples\": \"github:LayerZero-Labs/endpoint-v1-solidity-examples\",\n    \"@openzeppelin/contracts\": \"5.2.0\",\n    \"@openzeppelin/contracts-v4\": \"npm:@openzeppelin/contracts@4.9.3\",\n    \"@openzeppelin/contracts-upgradeable\": \"^5.3.0\",\n    \"@openzeppelin/contracts-upgradeable-v4\": \"npm:@openzeppelin/contracts-upgradeable@4.9.3\",\n    \"@pendle/v2-sy\": \"https://github.com/pendle-finance/Pendle-SY-Public/archive/9b29dce.tar.gz\",\n    \"@safe-global/safe-smart-account\": \"https://github.com/safe-global/safe-smart-account/archive/refs/tags/v1.5.0.tar.gz\",\n    \"@solady\": \"github:Vectorized/solady#v0.0.288\",\n    \"@stake-dao/address-book\": \"workspace:*\",\n    \"@stake-dao/interfaces\": \"workspace:*\",\n    \"@stake-dao/shared\": \"workspace:*\",\n    \"aladdin-v3-contracts\": \"github:AladdinDAO/aladdin-v3-contracts\",\n    \"forge-std\": \"https://github.com/foundry-rs/forge-std.git#v1.9.5\",\n    \"murky\": \"github:dmfxyz/murky\",\n    \"solhint\": \"^5.0.5\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/lockers/remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "forge-std=node_modules/forge-std/\n@common=node_modules/@stake-dao/interfaces/src/\n@address-book=node_modules/@stake-dao/address-book/\n@interfaces=node_modules/@stake-dao/interfaces/src/interfaces\n@shared=node_modules/@stake-dao/shared/\n\nsolady=node_modules/@solady/\n@safe=node_modules/@safe-global/safe-smart-account\n\n@layerzerolabs/oapp-evm/=node_modules/@layerzerolabs/oapp-evm/\n@layerzerolabs/lz-evm-protocol-v2=node_modules/@layerzerolabs/lz-evm-protocol-v2/\n@layerzerolabs/oft-evm=node_modules/@layerzerolabs/oft-evm/\n\n@pendle/v2-sy=node_modules/@pendle/v2-sy/contracts/core\nnode_modules/@pendle/v2-sy/:@openzeppelin/contracts=node_modules/@openzeppelin/contracts-v4\nnode_modules/@pendle/v2-sy/:@openzeppelin/contracts-upgradeable=node_modules/@openzeppelin/contracts-upgradeable-v4\n\n@aladdin=node_modules/aladdin-v3-contracts/contracts/\nnode_modules/aladdin-v3-contracts:@openzeppelin/contracts-upgradeable-v4=node_modules/@openzeppelin/contracts-upgradeable-v4\n\n@openzeppelin/contracts=node_modules/@openzeppelin/contracts\n@openzeppelin/contracts-upgradeable=node_modules/@openzeppelin/contracts-upgradeable\n"
+    },
+    {
+      "path": "packages/periphery/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/periphery/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@stake-dao/periphery\",\n  \"version\": \"1.0.0\",\n  \"devDependencies\": {\n    \"@openzeppelin/contracts\": \"5.2.0\",\n    \"@stake-dao/address-book\": \"workspace:*\",\n    \"@stake-dao/interfaces\": \"workspace:*\",\n    \"@stake-dao/shared\": \"workspace:*\",\n    \"@stake-dao/strategies\": \"workspace:*\",\n    \"@stake-dao/lockers-contracts\": \"workspace:*\",\n    \"@stake-dao/votemarket\": \"workspace:*\",\n    \"forge-std\": \"https://github.com/foundry-rs/forge-std.git#v1.9.5\",\n    \"solady\": \"github:vectorized/solady\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/periphery/remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "forge-std=node_modules/forge-std/\n@openzeppelin/contracts=node_modules/@openzeppelin/contracts\n@solady=node_modules/solady/\n@interfaces=node_modules/@stake-dao/interfaces/src/interfaces\n@safe=node_modules/@stake-dao/strategies/node_modules/@safe-global/safe-smart-account\n@shared=node_modules/@stake-dao/shared/\nnode_modules/@stake-dao/shared/:src=node_modules/@stake-dao/shared/src\n@address-book=node_modules/@stake-dao/address-book/\nnode_modules/@stake-dao/address-book/:src=node_modules/@stake-dao/address-book/src\n@strategies=node_modules/@stake-dao/strategies/\nnode_modules/@stake-dao/strategies/:src=node_modules/@stake-dao/strategies/src\n@lockers=node_modules/@stake-dao/lockers-contracts/\nnode_modules/@stake-dao/lockers-contracts/:src=node_modules/@stake-dao/lockers-contracts/src\n@votemarket=node_modules/@stake-dao/votemarket/\nnode_modules/@stake-dao/votemarket/:src=node_modules/@stake-dao/votemarket/src"
+    },
+    {
+      "path": "packages/shared/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/shared/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n\t\"name\": \"@stake-dao/shared\",\n\t\"version\": \"1.0.0\",\n\t\"dependencies\": {\n\t\t\"forge-std\": \"https://github.com/foundry-rs/forge-std.git\",\n\t\t\"murky.git\": \"github:dmfxyz/murky\",\n\t\t\"@openzeppelin/contracts\": \"4.9.0\",\n\t\t\"@stake-dao/address-book\": \"workspace:*\",\n\t\t\"solady\": \"github:vectorized/solady\",\n\t\t\"weiroll\": \"github:weiroll/weiroll\",\n\t\t\"@stake-dao/interfaces\": \"workspace:*\"\n\t}\n}\n"
+    },
+    {
+      "path": "packages/shared/remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "solady=node_modules/solady/\nsolmate=node_modules/solmate/\nforge-std=node_modules/forge-std/\n@address-book=node_modules/@stake-dao/address-book/\n@openzeppelin/contracts=node_modules/@openzeppelin/contracts\nsolidity-examples/=node_modules/@layerzerolabs/solidity-examples/contracts/\nmurky/=node_modules/murky.git/src/\nweiroll/=node_modules/weiroll/contracts/\n@interfaces=node_modules/@stake-dao/interfaces/src/interfaces\n@shared=node_modules/@stake-dao/interfaces/src/interfaces\nnode_modules/@stake-dao/shared/:src=node_modules/@stake-dao/shared/src"
+    },
+    {
+      "path": "packages/strategies/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/strategies/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@stake-dao/strategies\",\n  \"version\": \"1.0.0\",\n  \"devDependencies\": {\n    \"@layerzerolabs/lz-evm-protocol-v2\": \"^3.0.99\",\n    \"@layerzerolabs/oapp-evm\": \"^0.3.2\",\n    \"@layerzerolabs/oft-evm\": \"^3.1.4\",\n    \"@openzeppelin/contracts\": \"5.2.0\",\n    \"@safe-global/safe-smart-account\": \"https://github.com/safe-global/safe-smart-account/archive/refs/tags/v1.5.0.tar.gz\",\n    \"@solady\": \"github:Vectorized/solady#v0.0.288\",\n    \"@stake-dao/address-book\": \"workspace:*\",\n    \"@stake-dao/interfaces\": \"workspace:*\",\n    \"@stake-dao/shared\": \"workspace:*\",\n    \"@stake-dao/strategies\": \"workspace:*\",\n    \"forge-std\": \"https://github.com/foundry-rs/forge-std.git#v1.9.5\",\n    \"solhint\": \"^5.1.0\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/strategies/remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "forge-std=node_modules/forge-std/\nlayerzerolabs/oft-evm=node_modules/@layerzerolabs/oft-evm/\n\n@safe=node_modules/@safe-global/safe-smart-account\n@openzeppelin/contracts=node_modules/@openzeppelin/contracts\n@interfaces=node_modules/@stake-dao/interfaces/src/interfaces\n@address-book=node_modules/@stake-dao/address-book/\n@shared=node_modules/@stake-dao/shared/\n"
+    },
+    {
+      "path": "packages/vlsdt/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\nallow_paths = [\n    \"node_modules/@openzeppelin/contracts-v4\",\n    \"node_modules/@openzeppelin/contracts-upgradeable-v4\",\n]\nextra_output = [\"storageLayout\"]\n\n# The veSDT contract is a legacy contract on the v0.2.16 vyper version.\n# This version doesn't support the cancun EVM version we use for our Solidity\n# contracts, and Foundry doesn't support compiling a Vyper contract with a different\n# EVM version (berlin should have been used here to compile it).\n# That's why we do not compile it by default, and while the veSDT.json file\n# is tracked in the repository.\nskip = [\"src/veSDT.vy\"]\nfs_permissions = [{ access = \"read\", path = \"./src/veSDT.json\" }]\n\n[profile.default.invariant]\nruns = 64\n\n[vyper]\nversion = \"0.2.16\"\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/vlsdt/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@stake-dao/vlsdt\",\n  \"version\": \"1.0.0\",\n  \"devDependencies\": {\n    \"@openzeppelin/contracts\": \"5.2.0\",\n    \"@stake-dao/address-book\": \"workspace:*\",\n    \"@stake-dao/interfaces\": \"workspace:*\",\n    \"@stake-dao/shared\": \"workspace:*\",\n    \"forge-std\": \"https://github.com/foundry-rs/forge-std.git#v1.9.5\",\n    \"solhint\": \"^5.0.5\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/vlsdt/remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@address-book=node_modules/@stake-dao/address-book/\n"
+    },
+    {
+      "path": "packages/votemarket/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nextends = \"../../foundry-base-config.toml\"\nprompt_timeout = 120\n# Enables to use python scripts in forge tests.\nffi = true\ngas_reports = [\"Votemarket\"]\nfs_permissions = [{ access = \"read\", path = \"test/unit/oracle/data/proofs/\" }]\n\n[profile.ci]\nextends = \"../../foundry-base-config.toml\"\n"
+    },
+    {
+      "path": "packages/votemarket/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@stake-dao/votemarket\",\n  \"version\": \"1.0.0\",\n  \"devDependencies\": {\n    \"@stake-dao/address-book\": \"workspace:*\",\n    \"@stake-dao/periphery\": \"workspace:*\",\n    \"@stake-dao/shared\": \"workspace:*\",\n    \"forge-std\": \"https://github.com/foundry-rs/forge-std.git#v1.9.5\",\n    \"solady\": \"github:vectorized/solady\",\n    \"sp1-contracts\": \"github:succinctlabs/sp1-contracts\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/votemarket/remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@solady=node_modules/solady/\n@forge-std=node_modules/forge-std/\n@sp1-contracts/=node_modules/sp1-contracts/contracts/src/\n@address-book=node_modules/@stake-dao/address-book/\nnode_modules/@stake-dao/address-book/:src=node_modules/@stake-dao/address-book/src/\n@shared=node_modules/@stake-dao/shared/\nnode_modules/@stake-dao/shared/:src=node_modules/@stake-dao/shared/src/"
+    },
+    {
+      "path": "packages/votemarket/requirements.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "web3==6.15.1\neth-abi==4.2.1\nhexbytes==0.3.1\npython-dotenv==1.0.1\nrlp==3.0.0\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/stake-dao/contracts-monorepo/dependency-graph/sbom"
+  ],
+  "commitSha": "eb1258f9b4bf24da03cddcc900ca3b20085ddf8a",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "packages/periphery/src/router/modules/RouterIdentifierMapping.sol",
+    "packages/periphery/src/router/modules/RouterModuleBase.sol",
+    "packages/periphery/src/router/modules/RouterModuleClaim.sol",
+    "packages/periphery/src/router/modules/RouterModuleDeposit.sol",
+    "packages/periphery/src/router/modules/RouterModuleERC20Manager.sol",
+    "packages/periphery/src/router/modules/RouterModuleEnso.sol",
+    "packages/periphery/src/router/modules/RouterModuleLending.sol",
+    "packages/periphery/src/router/modules/RouterModuleMigrationCurve.sol",
+    "packages/periphery/src/router/modules/RouterModuleMigrationStakeDAOV1.sol",
+    "packages/periphery/src/router/modules/RouterModuleMigrationYearn.sol",
+    "packages/periphery/src/router/modules/RouterModuleRewardsFetcher.sol",
+    "packages/periphery/src/router/modules/RouterModuleSDToken.sol",
+    "packages/periphery/src/router/modules/RouterModuleVLSDT.sol",
+    "packages/periphery/src/router/modules/RouterModuleWBTC18.sol",
+    "packages/periphery/src/router/modules/RouterModuleWithdraw.sol",
+    "packages/periphery/src/router/modules/RouterModules.sol",
+    "packages/strategies/script/curve/modules/DeployRewardMigrationModule.s.sol",
+    "packages/strategies/src/modules/RewardReceiverMigrationModule.sol",
+    "packages/strategies/test/integration/modules/RewardReceiverMigrationModule.t.sol"
+  ],
+  "matchedFileCount": 38,
+  "fileLimitReached": false
+}

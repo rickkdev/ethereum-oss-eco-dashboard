@@ -1,0 +1,60 @@
+{
+  "repository": "stakewise/v3-periphery",
+  "url": "https://github.com/stakewise/v3-periphery",
+  "role": "contracts",
+  "protocols": [
+    "StakeWise"
+  ],
+  "scannedAt": "2026-08-10T14:20:15.732Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "actions/github-script",
+    "foundry-rs/foundry-toolchain",
+    "stakewise/v3-periphery"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/coverage.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: code coverage\n\non:\n  pull_request:\n    branches:\n      - main\n\njobs:\n  comment-forge-coverage:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      pull-requests: write\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n        with:\n          token: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Install foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: stable\n      - name: Run Forge build\n        run: |\n          forge --version\n          forge build\n        id: build\n      - name: Run forge coverage\n        id: coverage\n        run: |\n          {\n          echo 'COVERAGE<<EOF'\n          echo \"| File | % Lines | % Statements | % Branches | % Funcs |\"\n          echo \"|------|---------|--------------|------------|---------|\"\n          forge coverage --no-match-coverage \"(script|mocks)\" --ir-minimum 2>/dev/null | \n            grep '^|' | \n            grep -v 'test/' | \n            grep -v '^|--' | \n            grep -v 'File' |\n            sed 's/-*+//g'\n          echo EOF\n          } >> \"$GITHUB_OUTPUT\"\n        env:\n          TEST_USE_FORK_VAULTS: false\n          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n          GNOSIS_RPC_URL: ${{ secrets.GNOSIS_RPC_URL }}\n\n      - name: Check coverage is updated\n        uses: actions/github-script@v5\n        with:\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          script: |\n            const fs = require('fs');\n            const file = \"coverage.txt\"\n            if(!fs.existsSync(file)) {\n              console.log(\"Nothing to check\");\n              return\n            }\n            const currentCoverage = fs.readFileSync(file, \"utf8\").trim();\n            const newCoverage = (`${{ steps.coverage.outputs.COVERAGE }}`).trim();\n            if (newCoverage != currentCoverage) {\n              core.setFailed(`Code coverage not updated. Run : forge coverage | grep '^|' | grep -v 'test/'  > coverage.txt`);\n            }\n\n      - name: Comment on PR\n        id: comment\n        uses: actions/github-script@v5\n        with:\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          script: |\n            const {data: comments} = await github.rest.issues.listComments({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: context.issue.number,\n              })\n\n            const botComment = comments.find(comment => comment.user.id === 41898282)\n\n            const output = `${{ steps.coverage.outputs.COVERAGE }}`;\n            const commentBody = `Forge code coverage:\\n${output}\\n`;\n\n            if (botComment) {\n              github.rest.issues.updateComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                comment_id: botComment.id,\n                body: commentBody\n              })\n            } else {\n              github.rest.issues.createComment({\n                issue_number: context.issue.number,\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                body: commentBody\n              });\n            }"
+    },
+    {
+      "path": ".github/workflows/lint.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Lint\n\non:\n  push:\n\njobs:\n  run-linters:\n    name: Run linters\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Check out Git repository\n        uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: stable\n\n      - name: Lint\n        run: forge fmt --check"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Tests\n\non:\n  push:\n\njobs:\n  forge-tests:\n    name: Forge Tests\n    runs-on: ubuntu-latest\n\n    steps:\n      - uses: actions/checkout@v3\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: stable\n\n      - name: Build\n        run: forge build\n\n      - name: Run tests\n        run: forge test --isolate --gas-snapshot-check=true -vvv\n        env:\n          TEST_USE_FORK_VAULTS: false\n          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n          GNOSIS_RPC_URL: ${{ secrets.GNOSIS_RPC_URL }}\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n\tbranch = v1.14.0\n[submodule \"lib/aave-v3-origin\"]\n\tpath = lib/aave-v3-origin\n\turl = https://github.com/aave-dao/aave-v3-origin\n\tbranch = v3.6.0\n[submodule \"lib/composable-cow\"]\n\tpath = lib/composable-cow\n\turl = https://github.com/cowprotocol/composable-cow\n\tbranch = main\n[submodule \"lib/openzeppelin-contracts-upgradeable\"]\n\tpath = lib/openzeppelin-contracts-upgradeable\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable\n\tbranch = v5.6.1\n[submodule \"lib/v3-core\"]\n\tpath = lib/v3-core\n\turl = https://github.com/stakewise/v3-core\n\tbranch = main\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsolc = \"0.8.26\"\nevm_version = \"cancun\"\noptimizer = true\noptimizer_runs = 200\nvia_ir = true\nbytecode_hash = 'none'\nremappings = [\n    # v3-core uses its own OpenZeppelin\n    \"lib/v3-core:@openzeppelin/contracts-upgradeable/=lib/v3-core/lib/openzeppelin-contracts-upgradeable/contracts/\",\n    \"lib/v3-core:@openzeppelin/contracts/=lib/v3-core/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/\",\n    # Root project OpenZeppelin\n    \"@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/\",\n    \"@openzeppelin/contracts/=lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/\",\n    \"@stakewise-core/=lib/v3-core/contracts/\",\n    \"@stakewise-test/=lib/v3-core/test/\",\n    \"@aave-core/=lib/aave-v3-origin/src/contracts/\",\n    \"safe/=lib/composable-cow/lib/safe/contracts/\",\n    \"@composable-cow/=lib/composable-cow/src/\",\n    \"@cowprotocol/=lib/composable-cow/lib/cowprotocol/src/\",\n]\n\n[lint]\nlint_on_build = false\n\n[fmt] # See https://book.getfoundry.sh/reference/config/formatter\nsingle_line_statement_block = \"preserve\"\nmultiline_func_header = \"params_first\"\nnumber_underscore = \"thousands\"\nquote_style = \"single\"\n\n[rpc_endpoints]\nmainnet = \"${MAINNET_RPC_URL}\"\nhoodi = \"${HOODI_RPC_URL}\"\nchiado = \"${CHIADO_RPC_URL}\"\ngnosis = \"${GNOSIS_RPC_URL}\"\n\n[etherscan]\nmainnet = { key = \"${ETHERSCAN_API_KEY}\" }\nhoodi = { key = \"${ETHERSCAN_API_KEY}\", chain = 560048, url = \"https://api-hoodi.etherscan.io/api\" }\nchiado = { key = \"${GNOSISSCAN_API_KEY}\" }\ngnosis = { key = \"${GNOSISSCAN_API_KEY}\" }\n\n# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "f9d43e7e268947c5a9665c9961a15996756ac7ec",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/aave-v3-origin",
+    "lib/composable-cow",
+    "lib/forge-std",
+    "lib/openzeppelin-contracts-upgradeable",
+    "lib/v3-core"
+  ],
+  "matchedFileCount": 5,
+  "fileLimitReached": false
+}

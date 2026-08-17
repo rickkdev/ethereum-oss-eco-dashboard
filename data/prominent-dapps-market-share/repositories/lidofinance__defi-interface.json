@@ -1,0 +1,51 @@
+{
+  "repository": "lidofinance/defi-interface",
+  "url": "https://github.com/lidofinance/defi-interface",
+  "role": "frontend",
+  "protocols": [
+    "Lido"
+  ],
+  "scannedAt": "2026-08-10T14:19:58.420Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "foundry-rs/foundry-toolchain",
+    "lidofinance/defi-interface"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/test.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: CI\n\non:\n  push:\n  pull_request:\n  workflow_dispatch:\n\nenv:\n  FOUNDRY_PROFILE: ci\n\njobs:\n  check:\n    name: Foundry project\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n\n      - name: Show Forge version\n        run: |\n          forge --version\n\n      - name: Run Forge build\n        run: |\n          forge build --sizes\n        id: build\n\n      - name: Run Forge tests (decimals 6)\n        run: |\n          forge test -vvv\n        id: test-assets-6\n\n      - name: Run Forge tests (decimals 18)\n        run: |\n          ASSET_DECIMALS=18 forge test -vvv\n        id: test-assets-18\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n[submodule \"lib/metamorpho\"]\n\tpath = lib/metamorpho\n\turl = https://github.com/morpho-org/metamorpho\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsrc = \"src\"\nout = \"out\"\nlibs = [\"lib\"]\noptimizer = true\noptimizer_runs = 20_000\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/\n@morpho/=lib/metamorpho/src/\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "89ee6adfac9bdf92a3ce3aa7dafbb68d8541ca53",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/forge-std",
+    "lib/metamorpho",
+    "lib/openzeppelin-contracts"
+  ],
+  "matchedFileCount": 4,
+  "fileLimitReached": false
+}

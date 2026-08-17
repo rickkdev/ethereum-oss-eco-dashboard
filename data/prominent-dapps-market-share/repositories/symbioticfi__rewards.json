@@ -1,0 +1,73 @@
+{
+  "repository": "symbioticfi/rewards",
+  "url": "https://github.com/symbioticfi/rewards",
+  "role": "contracts",
+  "protocols": [
+    "Symbiotic"
+  ],
+  "scannedAt": "2026-08-10T14:20:21.451Z",
+  "directPackages": [
+    "npm:@openzeppelin/contracts",
+    "npm:@openzeppelin/contracts-upgradeable",
+    "npm:@openzeppelin/merkle-tree",
+    "npm:@symbioticfi/core"
+  ],
+  "sbomPackages": [
+    "actions/checkout",
+    "foundry-rs/foundry-toolchain",
+    "openzeppelin/contracts",
+    "openzeppelin/contracts-upgradeable",
+    "openzeppelin/merkle-tree",
+    "symbioticfi/core",
+    "symbioticfi/rewards"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/lint.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: lint\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n\njobs:\n  run-linters:\n    name: Run linters\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Check out Git repository\n        uses: actions/checkout@v3\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Lint\n        run: forge fmt --check\n"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: test\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n\njobs:\n  run-tests:\n    name: Run tests\n    runs-on: ubuntu-latest\n\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Run Forge tests\n        run: |\n          forge test -vvv\n        id: test\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n[submodule \"lib/openzeppelin-contracts-upgradeable\"]\n\tpath = lib/openzeppelin-contracts-upgradeable\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable\n[submodule \"lib/core\"]\n\tpath = lib/core\n\turl = https://github.com/symbioticfi/core\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nevm_version = \"cancun\"\nsolc = \"0.8.25\"\noptimizer = true\noptimizer_runs = 200\nvia_ir = true\nsrc = \"src\"\nout = \"out\"\nlibs = [\"lib\"]\nfs_permissions = [{ access = \"read-write\", path = \"./\"}]\ngas_reports = [\"*\"]\ngas_limit = \"18446744073709551615\"\n\n[rpc_endpoints]\nmainnet = \"${ETH_RPC_URL}\"\nholesky = \"${ETH_RPC_URL_HOLESKY}\"\n\n[fmt]\nbracket_spacing = false\nint_types = \"long\"\nline_length = 120\nmultiline_func_header = \"params_first\"\nnumber_underscore = \"thousands\"\nquote_style = \"double\"\ntab_width = 4\n\n[fuzz]\nruns = 4096\nmax_test_rejects = 262144\n\n\n# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@symbioticfi/rewards\",\n  \"version\": \"2.0.0\",\n  \"description\": \"Symbiotic Rewards repository contains a Symbiotic Staker Rewards interface providing a standardized way for rewards implementations by different parties, and default implementations of Staker and Operator Rewards.\",\n  \"homepage\": \"https://symbiotic.fi/\",\n  \"bugs\": \"https://github.com/symbioticfi/rewards/issues\",\n  \"license\": \"MIT\",\n  \"author\": \"Symbiotic Team\",\n  \"files\": [\n    \"src/**/*\",\n    \"test/mocks/**/*\",\n    \"test/integration/**/*\",\n    \"out/**/*.json\",\n    \"cli/**/*\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/symbioticfi/rewards.git\"\n  },\n  \"keywords\": [\n    \"solidity\",\n    \"ethereum\",\n    \"smart\",\n    \"contracts\",\n    \"security\"\n  ],\n  \"dependencies\": {\n    \"@openzeppelin/contracts\": \"5.0.2\",\n    \"@openzeppelin/contracts-upgradeable\": \"5.0.2\",\n    \"@openzeppelin/merkle-tree\": \"1.0.7\",\n    \"@symbioticfi/core\": \"1.0.1\"\n  }\n}\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "forge-std/=lib/forge-std/src/\n@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/\n@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/\n@symbioticfi/core/=lib/core/\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "deb0e5aa14b2e72a75b1d8bf559576859fa0cb5a",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/core",
+    "lib/forge-std",
+    "lib/openzeppelin-contracts",
+    "lib/openzeppelin-contracts-upgradeable"
+  ],
+  "matchedFileCount": 6,
+  "fileLimitReached": false
+}

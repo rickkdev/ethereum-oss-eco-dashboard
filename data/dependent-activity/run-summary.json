@@ -1,0 +1,9 @@
+{
+  "collectedAt": "2026-08-03T15:27:26.124Z",
+  "repositories": [
+    {
+      "sourceRepository": "NomicFoundation/hardhat",
+      "output": "data/dependent-activity/NomicFoundation__hardhat.json"
+    }
+  ]
+}

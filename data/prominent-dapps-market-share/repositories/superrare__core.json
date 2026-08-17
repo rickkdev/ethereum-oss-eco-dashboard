@@ -1,0 +1,76 @@
+{
+  "repository": "superrare/core",
+  "url": "https://github.com/superrare/core",
+  "role": "contracts",
+  "protocols": [
+    "SuperRare"
+  ],
+  "scannedAt": "2026-08-10T14:21:21.293Z",
+  "directPackages": [
+    "npm:@commitlint/cli",
+    "npm:@commitlint/config-conventional",
+    "npm:@hkdobrev/run-if-changed",
+    "npm:@mixer/parallel-prettier",
+    "npm:concurrently",
+    "npm:husky",
+    "npm:keccak256",
+    "npm:lint-staged",
+    "npm:merkletreejs",
+    "npm:prettier",
+    "npm:prettier-plugin-package",
+    "npm:prettier-plugin-solidity",
+    "npm:prettier-plugin-toml",
+    "npm:solhint",
+    "npm:solhint-plugin-prettier"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/ds-test\"]\n\tpath = lib/ds-test\n\turl = https://github.com/dapphub/ds-test\n[submodule \"lib/openzeppelin-contracts-upgradeable\"]\n\tpath = lib/openzeppelin-contracts-upgradeable\n\turl = https://github.com/openzeppelin/openzeppelin-contracts-upgradeable\n[submodule \"lib/royalty-registry-solidity\"]\n\tpath = lib/royalty-registry-solidity\n\turl = https://github.com/manifoldxyz/royalty-registry-solidity\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/solmate\"]\n\tpath = lib/solmate\n\turl = https://github.com/transmissions11/solmate\n[submodule \"lib/ens-contracts\"]\n\tpath = lib/ens-contracts\n\turl = https://github.com/ensdomains/ens-contracts\n[submodule \"lib/buffer\"]\n\tpath = lib/buffer\n\turl = https://github.com/ensdomains/buffer\n[submodule \"lib/solidity-stringutils\"]\n\tpath = lib/solidity-stringutils\n\turl = https://github.com/arachnid/solidity-stringutils\n[submodule \"lib/v3-periphery\"]\n\tpath = lib/v3-periphery\n\turl = https://github.com/rareprotocol/v3-periphery\n[submodule \"lib/v3-core\"]\n\tpath = lib/v3-core\n\turl = https://github.com/rareprotocol/v3-core\n[submodule \"lib/royalty-guard\"]\n\tpath = lib/royalty-guard\n\turl = https://github.com/rareprotocol/royalty-guard\n[submodule \"lib/governance-contracts\"]\n\tpath = lib/governance-contracts\n\turl = https://github.com/ensdomains/governance-contracts\n[submodule \"lib/murky\"]\n\tpath = lib/murky\n\turl = https://github.com/dmfxyz/murky\n\tbranch = main\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nauto_detect_remappings = false\nviaIR = true\noptimizer = true\noptimizer_runs = 100\nfs_permissions = [{ access = \"read\", path = \"./\"}]"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"core\",\n  \"version\": \"1.0.0\",\n  \"license\": \"MIT\",\n  \"repository\": \"git@github.com:rareprotocol/core\",\n  \"main\": \"index.js\",\n  \"engines\": {\n    \"node\": \">=16\"\n  },\n  \"scripts\": {\n    \"build\": \"forge build\",\n    \"fix\": \"concurrently -n prettier,solhint -c green,yellow \\\"npm run fix:prettier\\\" \\\"npm run fix:solhint\\\"\",\n    \"fix:prettier\": \"pprettier --concurrency 50 --ignore-path .prettierignore --write \\\"**/*\\\"\",\n    \"fix:solhint\": \"find src/ -name '*.sol' | xargs npm run solhint -- --fix\",\n    \"lint\": \"concurrently -n prettier,solhint -c green,yellow \\\"npm run lint:prettier\\\" \\\"npm run lint:solhint\\\"\",\n    \"lint:prettier\": \"pprettier --check --concurrency 50 --ignore-path .prettierignore \\\"**/*\\\"\",\n    \"lint:solhint\": \"find src/ -name '*.sol' | xargs npm run solhint\",\n    \"solhint\": \"solhint\",\n    \"test\": \"forge test -vvv\"\n  },\n  \"dependencies\": {\n    \"keccak256\": \"^1.0.6\",\n    \"merkletreejs\": \"^0.4.0\"\n  },\n  \"devDependencies\": {\n    \"@commitlint/cli\": \"^17.0.2\",\n    \"@commitlint/config-conventional\": \"^17.0.2\",\n    \"@hkdobrev/run-if-changed\": \"^0.3.1\",\n    \"@mixer/parallel-prettier\": \"2.0.2\",\n    \"concurrently\": \"^7.2.1\",\n    \"husky\": \"4.3.8\",\n    \"lint-staged\": \"^13.0.1\",\n    \"prettier\": \"^2.6.2\",\n    \"prettier-plugin-package\": \"^1.3.0\",\n    \"prettier-plugin-solidity\": \"^1.0.0-beta.19\",\n    \"prettier-plugin-toml\": \"^0.3.1\",\n    \"solhint\": \"^3.3.7\",\n    \"solhint-plugin-prettier\": \"^0.0.5\"\n  },\n  \"husky\": {\n    \"hooks\": {\n      \"commit-msg\": \"commitlint -E HUSKY_GIT_PARAMS\",\n      \"pre-commit\": \"lint-staged\",\n      \"post-commit\": \"run-if-changed\",\n      \"post-checkout\": \"run-if-changed\",\n      \"post-merge\": \"run-if-changed\",\n      \"post-rewrite\": \"run-if-changed\"\n    }\n  },\n  \"lint-staged\": {\n    \"*.{md,json}\": [\n      \"prettier --write\"\n    ],\n    \"*.sol\": [\n      \"prettier --write\",\n      \"solhint --fix\"\n    ]\n  },\n  \"run-if-changed\": {\n    \"package-lock.json\": \"npm install\"\n  }\n}\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/\n@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/\n@ensdomains/ens-contracts/=lib/ens-contracts/contracts/\n@ensdomains/governance/=lib/governance-contracts/contracts/\nensdomains/governance=lib/governance-contracts/contracts/\nds-test/=lib/ds-test/src/\nmurky/=lib/murky/src/\nforge-std/=lib/forge-std/src/\nopenzeppelin-contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/\nopenzeppelin-contracts/=lib/openzeppelin-contracts/contracts/\nroyalty-registry-solidity/=lib/royalty-registry-solidity/contracts/\nroyalty-registry/=lib/royalty-registry-solidity/contracts/\nroyalty-guard/=lib/royalty-guard/src/royalty-guard\nsolmate/=lib/solmate/src/\nrareprotocol/assets/=lib/assets/src/\nrareprotocol/aux/=src/\nensdomains/ens-contracts/=lib/ensdomains/ens-contracts/contracts/\n@ensdomains/buffer/=lib/buffer/\narachnid/solidity-stringutils/=lib/solidity-stringutils/\n@uniswap/v3-core/contracts=lib/v3-core/contracts/\n@uniswap/v3-core/=lib/v3-core/contracts/\n@uniswap/v3-periphery/=lib/v3-periphery/contracts/"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/superrare/core/dependency-graph/sbom"
+  ],
+  "commitSha": "7b8fa02dbb47deedb8ac18d322ac06f45949c866",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/buffer",
+    "lib/ds-test",
+    "lib/ens-contracts",
+    "lib/forge-std",
+    "lib/governance-contracts",
+    "lib/murky",
+    "lib/openzeppelin-contracts",
+    "lib/openzeppelin-contracts-upgradeable",
+    "lib/royalty-guard",
+    "lib/royalty-registry-solidity",
+    "lib/solidity-stringutils",
+    "lib/solmate",
+    "lib/v3-core",
+    "lib/v3-periphery"
+  ],
+  "matchedFileCount": 4,
+  "fileLimitReached": false
+}

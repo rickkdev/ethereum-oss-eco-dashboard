@@ -1,0 +1,73 @@
+{
+  "repository": "symbioticfi/core",
+  "url": "https://github.com/symbioticfi/core",
+  "role": "contracts",
+  "protocols": [
+    "Symbiotic"
+  ],
+  "scannedAt": "2026-08-10T14:20:20.741Z",
+  "directPackages": [
+    "npm:@openzeppelin/contracts",
+    "npm:@openzeppelin/contracts-upgradeable"
+  ],
+  "sbomPackages": [
+    "actions/cache/restore",
+    "actions/cache/save",
+    "actions/checkout",
+    "bullfrogsec/bullfrog",
+    "foundry-rs/foundry-toolchain",
+    "openzeppelin/contracts",
+    "openzeppelin/contracts-upgradeable",
+    "symbioticfi/core",
+    "trufflesecurity/trufflehog"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/test.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: test\n\non:\n  pull_request:\n    branches: [main, master, staging, dev, feat/**, fix/**]\n  push:\n    branches: [main, master, staging, dev]\n  workflow_dispatch:\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n\nenv:\n  FOUNDRY_PROFILE: ${{ github.event_name == 'push' && 'ci' || 'pr' }}\n\njobs:\n  forge-test:\n    name: Foundry project\n    runs-on: ubuntu-latest\n    timeout-minutes: 180\n    steps:\n      - uses: bullfrogsec/bullfrog@1831f79cce8ad602eef14d2163873f27081ebfb3 # v0.8.4\n      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@82dee4ba654bd2146511f85f0d013af94670c4de # v1.4.0\n        with:\n          version: v1.7.1\n\n      - name: Run Forge fmt check\n        run: forge fmt --check\n\n      - name: Run Forge tests\n        run: >\n          forge test\n          --no-match-contract '.*(Mainnet|Benchmark).*'\n          --no-match-path 'test/{integration/actions/ActionScripts.t.sol,invariant/UniversalDelegatorArithmeticInvariants.t.sol}'\n\n  forge-mainnet-test:\n    name: Foundry ${{ matrix.suite.name }}\n    runs-on: ubuntu-latest\n    timeout-minutes: 180\n    strategy:\n      fail-fast: false\n      # The suites share one provider key. Running them one at a time keeps the combined\n      # request rate inside the plan limit; concurrently they trip HTTP 429.\n      max-parallel: 1\n      matrix:\n        suite:\n          - name: mainnet forks\n            id: mainnet-forks\n            command: \"forge test --isolate --match-contract '.*Mainnet.*' --no-match-contract '.*Benchmark.*'\"\n          - name: fork benchmarks\n            id: fork-benchmarks\n            command: \"forge test --isolate --match-contract '.*Benchmark.*'\"\n          - name: action script forks\n            id: action-script-forks\n            command: \"forge test --isolate --match-path test/integration/actions/ActionScripts.t.sol\"\n    env:\n      FOUNDRY_PROFILE: pr\n      ETH_RPC_URL: ${{ secrets.ETH_RPC_URL }}\n      # Must be at or after the Liquid Lane 3 deployment (blocks 25697401-25697403), otherwise\n      # the mainnet suites assert against contracts that do not yet exist at the fork block.\n      # Bump this whenever a deployment adds live state that new fork tests depend on.\n      MAINNET_FORK_BLOCK: 25700000\n      # Cap in-job test parallelism as a second brake on the provider request rate.\n      # Note: --compute-units-per-second and --fork-retries cannot be used here. They are\n      # gated behind --rpc-url, and --rpc-url is an alias for --fork-url, which would fork\n      # every test rather than only the ones that call vm.createSelectFork.\n      FORK_TEST_FLAGS: --threads 2\n    steps:\n      - uses: bullfrogsec/bullfrog@1831f79cce8ad602eef14d2163873f27081ebfb3 # v0.8.4\n      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@82dee4ba654bd2146511f85f0d013af94670c4de # v1.4.0\n        with:\n          version: v1.7.1\n\n      # Restore and save are split so the cache is written even when the suite fails.\n      # actions/cache skips its post-run save on job failure, so while the suites were\n      # failing every run started cold, re-fetched all state, and tripped the provider\n      # rate limit - which failed the job, which skipped the save. A partial cache from\n      # a failed run still removes most of the requests the next run would make.\n      - name: Restore Foundry RPC cache\n        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0\n        with:\n          path: ~/.foundry/cache/rpc\n          key: ${{ runner.os }}-foundry-rpc-mainnet-${{ env.MAINNET_FORK_BLOCK }}-${{ matrix.suite.id }}\n          restore-keys: |\n            ${{ runner.os }}-foundry-rpc-mainnet-${{ env.MAINNET_FORK_BLOCK }}-${{ matrix.suite.id }}\n            ${{ runner.os }}-foundry-rpc-mainnet-${{ env.MAINNET_FORK_BLOCK }}-\n\n      # A cold RPC cache makes the first attempt fetch every mainnet slot at once, which trips the\n      # provider rate limit (HTTP 429). Foundry persists each response it does get to ~/.foundry/cache/rpc,\n      # so every attempt starts warmer and needs fewer live requests - retrying in-job is what converges.\n      # A fresh workflow run would not: Actions scopes caches per ref and main cannot read the ones a PR\n      # branch wrote, so the first run after every merge starts cold. Only 429s are retried; any other\n      # failure is a real one and exits immediately.\n      - name: Run Forge mainnet tests\n        run: |\n          log=\"$RUNNER_TEMP/forge-attempt.log\"\n          for attempt in 1 2 3; do\n            set +e\n            ${{ matrix.suite.command }} $FORK_TEST_FLAGS 2>&1 | tee \"$log\"\n            status=${PIPESTATUS[0]}\n            set -e\n            if [ \"$status\" -eq 0 ]; then\n              exit 0\n            fi\n            if ! grep -q 'HTTP error 429' \"$log\"; then\n              echo \"::error::Attempt $attempt failed for reasons other than provider rate limiting.\"\n              exit \"$status\"\n            fi\n            if [ \"$attempt\" -lt 3 ]; then\n              echo \"::warning::Attempt $attempt hit HTTP 429; backing off $((attempt * 60))s, then retrying with a warmer RPC cache.\"\n              sleep \"$((attempt * 60))\"\n            fi\n          done\n          echo \"::error::Provider rate limit persisted across 3 attempts.\"\n          exit 1\n\n      - name: Save Foundry RPC cache\n        if: always()\n        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0\n        with:\n          path: ~/.foundry/cache/rpc\n          # Unique per run: cache/save errors on an existing key, and restore-keys above\n          # matches the prefix so the newest entry is picked up regardless.\n          key: ${{ runner.os }}-foundry-rpc-mainnet-${{ env.MAINNET_FORK_BLOCK }}-${{ matrix.suite.id }}-${{ github.run_id }}-${{ github.run_attempt }}\n"
+    },
+    {
+      "path": ".github/workflows/trufflehog.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: TruffleHog\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n\npermissions:\n  contents: read\n  pull-requests: write\n  id-token: write\n  issues: write\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  scan:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    steps:\n      - uses: bullfrogsec/bullfrog@1831f79cce8ad602eef14d2163873f27081ebfb3 # v0.8.4\n\n      - name: Checkout code\n        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0\n        with:\n          fetch-depth: 0\n\n      - name: TruffleHog OSS\n        id: trufflehog\n        uses: trufflesecurity/trufflehog@0f58ae7c5036094a1e3e750d18772af92821b503 # v3.90.5\n        with:\n          path: .\n          base: ${{ github.event.pull_request.base.sha }}\n          head: ${{ github.event.pull_request.head.sha }}\n          # Lob is excluded: its key pattern is `test_` + 35 alphanumerics, which collides with\n          # Foundry test names recorded in snapshots/gas.txt (e.g. test_AddAdapterUsesAdapterWhitelistEntry).\n          # That produced 56 false positives and, because egress to api.lob.com is blocked, they surfaced\n          # as unverifiable and failed the scan. A postal-mail API key cannot legitimately live in this repo.\n          extra_args: --results=verified,unknown --exclude-detectors=lob\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n[submodule \"lib/openzeppelin-contracts-upgradeable\"]\n\tpath = lib/openzeppelin-contracts-upgradeable\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable\n[submodule \"lib/solady\"]\n\tpath = lib/solady\n\turl = https://github.com/Vectorized/solady\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nevm_version = \"osaka\"\nsolc = \"0.8.28\"\noptimizer = true\noptimizer_runs = 200\nvia_ir = false\nbytecode_hash = \"none\"\nsrc = \"src\"\nout = \"out\"\nlibs = [\"lib\"]\nfs_permissions = [{ access = \"read-write\", path = \"./\"}]\ngas_reports = [\"*\"]\ngas_limit = \"18446744073709551615\"\ndynamic_test_linking = true\nignored_warnings_from = [\"test/\",\"script/\"]\nffi = true\nno_match_coverage = \"^(script|test)/\"\n\n[rpc_endpoints]\nmainnet = \"${ETH_RPC_URL}\"\nhoodi = \"${ETH_RPC_URL_HOODI}\"\nholesky = \"${ETH_RPC_URL_HOLESKY}\"\nsepolia = \"${ETH_RPC_URL_SEPOLIA}\"\n\n[fmt]\nbracket_spacing = false\nint_types = \"long\"\nline_length = 120\nmultiline_func_header = \"attributes_first\"\nnumber_underscore = \"thousands\"\nquote_style = \"double\"\ntab_width = 4\nsingle_line_statement_blocks = \"preserve\"\nsort_imports = false\ncontract_new_lines = false\noverride_spacing = false\nhex_underscore = \"preserve\"\nwrap_comments = false\n\n[lint]\nlint_on_build = false\nexclude_lints = [\"asm-keccak256\",\"mixed-case-function\",\"mixed-case-variable\",\"pascal-case-struct\",\"screaming-snake-case-const\"]\nignore = [\"test/**/*.sol\",\"script/**/*.sol\",\"src/interfaces/**/*.sol\"]\n\n[profile.default.fuzz]\nruns = 100\nmax_test_rejects = 4294967295\n\n[profile.default.invariant]\nruns = 16\ndepth = 64\nmax_time_delay = 1209600\nmax_block_delay = 2\n\n[profile.pr.fuzz]\nruns = 100\nmax_test_rejects = 4294967295\n\n[profile.pr.invariant]\nruns = 32\ndepth = 128\ncheck_interval = 16\nmax_time_delay = 1209600\nmax_block_delay = 2\n\n[profile.ci.fuzz]\nruns = 100\nmax_test_rejects = 4294967295\n\n[profile.ci.invariant]\nruns = 128\ndepth = 256\ncheck_interval = 32\nmax_time_delay = 1209600\nmax_block_delay = 2\n\n[profile.debug]\nvia_ir = false\noptimizer_runs = 200\nfuzz.runs = 100\n\n# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n    \"name\": \"@symbioticfi/core\",\n    \"version\": \"2.0.0\",\n    \"description\": \"Symbiotic is a shared security protocol enabling decentralized networks to control and customize their own multi-asset restaking implementation.\",\n    \"homepage\": \"https://symbiotic.fi/\",\n    \"bugs\": \"https://github.com/symbioticfi/core/issues\",\n    \"license\": \"BUSL-1.1\",\n    \"author\": \"Symbiotic Team\",\n    \"files\": [\n        \"src/**/*\",\n        \"test/mocks/**/*\",\n        \"test/integration/**/*\",\n        \"script/**/*\"\n    ],\n    \"repository\": {\n        \"type\": \"git\",\n        \"url\": \"https://github.com/symbioticfi/core.git\"\n    },\n    \"keywords\": [\n        \"solidity\",\n        \"ethereum\",\n        \"smart\",\n        \"contracts\",\n        \"security\"\n    ],\n    \"dependencies\": {\n        \"@openzeppelin/contracts\": \"5.4.0\",\n        \"@openzeppelin/contracts-upgradeable\": \"5.4.0\"\n    }\n}\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "forge-std/=lib/forge-std/src/\n@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/\n@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/\nsolady/=lib/solady/src/\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "25a065a3dd71150a588162bd2ad4833bbd4e2423",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/forge-std",
+    "lib/openzeppelin-contracts",
+    "lib/openzeppelin-contracts-upgradeable",
+    "lib/solady"
+  ],
+  "matchedFileCount": 6,
+  "fileLimitReached": false
+}

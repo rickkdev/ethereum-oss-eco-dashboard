@@ -1,0 +1,20 @@
+{
+  "repository": "trusttoken/truefi-spec",
+  "url": "https://github.com/trusttoken/truefi-spec",
+  "role": "contracts",
+  "protocols": [
+    "TrueFi"
+  ],
+  "scannedAt": "2026-08-10T14:20:36.003Z",
+  "directPackages": [],
+  "sbomPackages": [],
+  "evidenceFiles": [],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/trusttoken/truefi-spec/dependency-graph/sbom"
+  ],
+  "commitSha": "d2752e44908e83d56d7b0fe015c3afa808bb53d8",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 0,
+  "fileLimitReached": false
+}

@@ -1,0 +1,82 @@
+{
+  "repository": "DODOEX/contractV2",
+  "url": "https://github.com/DODOEX/contractV2",
+  "role": "contracts",
+  "protocols": [
+    "DODO"
+  ],
+  "scannedAt": "2026-08-10T14:20:52.873Z",
+  "directPackages": [
+    "npm:@truffle/hdwallet-provider",
+    "npm:@types/chai",
+    "npm:@types/es6-promisify",
+    "npm:@types/ethereumjs-abi",
+    "npm:@types/mocha",
+    "npm:assert",
+    "npm:axios",
+    "npm:babel-cli",
+    "npm:babel-eslint",
+    "npm:bignumber.js",
+    "npm:chai",
+    "npm:chai-bignumber",
+    "npm:debug",
+    "npm:dotenv",
+    "npm:dotenv-flow",
+    "npm:es6-promisify",
+    "npm:ethereumjs-util",
+    "npm:ethjs",
+    "npm:ganache-cli",
+    "npm:hardhat",
+    "npm:lodash",
+    "npm:mocha",
+    "npm:prettier",
+    "npm:prettier-plugin-solidity",
+    "npm:solc",
+    "npm:solidity-coverage",
+    "npm:truffle-assertions",
+    "npm:truffle-hdwallet-provider",
+    "npm:truffle-plugin-verify",
+    "npm:ts-node",
+    "npm:typescript",
+    "npm:web3",
+    "npm:web3-core-helpers",
+    "npm:web3-eth-contract"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"dodo\",\n  \"version\": \"1.0.0\",\n  \"description\": \"a kind of bird\",\n  \"main\": \"index.js\",\n  \"author\": \"dodo breeder\",\n  \"license\": \"Apache-2.0\",\n  \"keywords\": [\n    \"dodo\",\n    \"ethereum\",\n    \"pmm\"\n  ],\n  \"scripts\": {\n    \"prettier\": \"prettier --write **/*.sol\",\n    \"migrate\": \"truffle migrate\",\n    \"compile\": \"rm -r build && truffle compile\",\n    \"coverage\": \"NETWORK_ID=1002 RPC_NODE_URI=http://127.0.0.1:6545 COVERAGE=true truffle run coverage\",\n    \"test\": \"truffle compile && truffle test\",\n    \"test_only\": \"truffle test\",\n    \"deploy\": \"truffle migrate --network=$NETWORK --reset\",\n    \"deploy_kovan\": \"NETWORK=kovan npm run deploy\",\n    \"deploy_mainnet\": \"NETWORK=mainnet npm run deploy\",\n    \"deploy_test\": \"NETWORK=development npm run deploy\",\n    \"node\": \"ganache-cli --port 8545 -l 0x1fffffffffffff -i 5777 -g 1 --allowUnlimitedContractSize\"\n  },\n  \"dependencies\": {\n    \"@truffle/hdwallet-provider\": \"^1.7.0\",\n    \"@types/chai\": \"^4.2.11\",\n    \"@types/es6-promisify\": \"^6.0.0\",\n    \"@types/ethereumjs-abi\": \"^0.6.3\",\n    \"@types/mocha\": \"^7.0.2\",\n    \"assert\": \"^2.0.0\",\n    \"axios\": \"^0.24.0\",\n    \"babel-cli\": \"^6.26.0\",\n    \"babel-eslint\": \"^10.1.0\",\n    \"bignumber.js\": \"^9.0.0\",\n    \"chai-bignumber\": \"^3.0.0\",\n    \"debug\": \"^4.1.1\",\n    \"dotenv\": \"^16.4.5\",\n    \"dotenv-flow\": \"^3.3.0\",\n    \"es6-promisify\": \"^6.1.1\",\n    \"ethereumjs-util\": \"^7.0.7\",\n    \"ethjs\": \"^0.4.0\",\n    \"lodash\": \"^4.17.20\",\n    \"mocha\": \"^7.2.0\",\n    \"solc\": \"^0.6.9\",\n    \"truffle-hdwallet-provider\": \"^1.0.17\",\n    \"ts-node\": \"^8.10.2\",\n    \"typescript\": \"^3.9.5\",\n    \"web3\": \"^1.2.8\",\n    \"web3-core-helpers\": \"^1.2.8\",\n    \"web3-eth-contract\": \"^1.2.8\"\n  },\n  \"devDependencies\": {\n    \"chai\": \"^4.2.0\",\n    \"ganache-cli\": \"^6.9.1\",\n    \"hardhat\": \"^2.22.2\",\n    \"prettier\": \"^2.0.5\",\n    \"prettier-plugin-solidity\": \"^1.0.0-alpha.52\",\n    \"solidity-coverage\": \"^0.7.7\",\n    \"truffle-assertions\": \"^0.9.2\",\n    \"truffle-plugin-verify\": \"^0.5.33\"\n  }\n}\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/DODOEX/contractV2/dependency-graph/sbom"
+  ],
+  "commitSha": "2f1bcdac7ef1beee7599a756e2eed26732c2536d",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "contracts/DODOGasSavingPool/lib/DODOMath.sol",
+    "contracts/DODOGasSavingPool/lib/DecimalMath.sol",
+    "contracts/DODOGasSavingPool/lib/InitializableOwnable.sol",
+    "contracts/DODOGasSavingPool/lib/PMMPricing.sol",
+    "contracts/SmartRoute/lib/UniversalERC20.sol",
+    "contracts/lib/CloneFactory.sol",
+    "contracts/lib/ConstFeeRateModel.sol",
+    "contracts/lib/DODOMath.sol",
+    "contracts/lib/DecimalMath.sol",
+    "contracts/lib/ExternalValue.sol",
+    "contracts/lib/FeeRateModel.sol",
+    "contracts/lib/InitializableOwnable.sol",
+    "contracts/lib/Ownable.sol",
+    "contracts/lib/PMMPricing.sol",
+    "contracts/lib/PermissionManager.sol",
+    "contracts/lib/RandomGenerator.sol",
+    "contracts/lib/ReentrancyGuard.sol",
+    "contracts/lib/SafeERC20.sol",
+    "contracts/lib/SafeMath.sol"
+  ],
+  "matchedFileCount": 1,
+  "fileLimitReached": false
+}

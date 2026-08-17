@@ -1,0 +1,81 @@
+{
+  "repository": "pendle-finance/pendle-sdk-core-v2-public",
+  "url": "https://github.com/pendle-finance/pendle-sdk-core-v2-public",
+  "role": "sdk",
+  "protocols": [
+    "Pendle"
+  ],
+  "scannedAt": "2026-08-10T14:20:17.782Z",
+  "directPackages": [
+    "npm:@pendle/core-v2",
+    "npm:@pendle/core-v2-for-legacy-fee-distributor",
+    "npm:@pendle/core-v2-offchain-math",
+    "npm:@pendle/core-v2-testnet",
+    "npm:@size-limit/preset-small-lib",
+    "npm:@types/jest",
+    "npm:@types/node-notifier",
+    "npm:@typescript-eslint/eslint-plugin",
+    "npm:@typescript-eslint/parser",
+    "npm:axios",
+    "npm:axios-rate-limit",
+    "npm:bignumber.js",
+    "npm:dotenv",
+    "npm:eslint",
+    "npm:eslint-config-prettier",
+    "npm:eslint-plugin-prettier",
+    "npm:eslint-plugin-unused-imports",
+    "npm:ethers",
+    "npm:eventemitter3",
+    "npm:husky",
+    "npm:itertools",
+    "npm:jest",
+    "npm:merkletreejs",
+    "npm:node-notifier",
+    "npm:prettier",
+    "npm:size-limit",
+    "npm:ts-essentials",
+    "npm:ts-jest",
+    "npm:tsdx",
+    "npm:tslib",
+    "npm:tsx",
+    "npm:type-fest",
+    "npm:typedoc",
+    "npm:typescript",
+    "npm:zod"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/api-reference-generation.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: API reference generation\non:\n  push:\n    branches:\n      - main\n\njobs:\n  generate-api-reference:\n    permissions:\n      contents: read\n      pages: write\n      id-token: write\n    runs-on: ubuntu-latest\n    environment: github-pages\n\n    steps:\n      - uses: actions/checkout@v1\n\n      - name: Setup environment\n        uses: ./.github/workflows/setup-env\n        with:\n          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}\n\n      - name: Setup Pages\n        id: pages\n        uses: actions/configure-pages@v3\n\n      - name: Generate docs\n        run: yarn run generate-docs\n\n      - name: Upload artifacts\n        uses: actions/upload-pages-artifact@v1\n        with:\n          path: ./docs\n\n      - name: Deploy to GitHub Pages\n        id: deployment\n        uses: actions/deploy-pages@v2"
+    },
+    {
+      "path": ".github/workflows/lint-and-typecheck.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Lint and typecheck\non: [push]\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v1\n\n    - name: Setup environment\n      uses: ./.github/workflows/setup-env\n      with:\n        NPM_TOKEN: ${{ secrets.NPM_TOKEN }}\n\n    - name: Lint \n      run: yarn lint:nofix\n        \n    - name: Type checking\n      run: yarn typecheck\n\n\n"
+    },
+    {
+      "path": ".github/workflows/setup-env/action.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Setup node and yarn environment\ndescription: Setup node and yarn environment\n\ninputs:\n    NPM_TOKEN:\n        description: NPM token to pass to scope\n        required: true\n\nruns:\n    using: 'composite'\n    steps:\n    - uses: actions/checkout@v4\n    - uses: actions/setup-node@v4\n      with:\n        node-version: 18\n        cache: 'yarn'\n        \n    - name: Set authentication token\n      run: 'yarn config set npmScopes.pendle.npmAuthToken \"${NPM_AUTH_TOKEN}\"'\n      env:\n        NPM_AUTH_TOKEN: ${{ inputs.NPM_TOKEN }}\n      shell: bash\n        \n    - name: Run install\n      run: yarn install --immutable\n      shell: bash\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n    \"name\": \"@pendle/sdk-v2\",\n    \"author\": \"Pendle Labs\",\n    \"description\": \"SDK of Pendle Protocol.\",\n    \"license\": \"MIT\",\n    \"version\": \"3.2.7\",\n    \"main\": \"dist/index.js\",\n    \"typings\": \"dist/index.d.ts\",\n    \"files\": [\n        \"dist\"\n    ],\n    \"homepage\": \"https://pendle.finance\",\n    \"keywords\": [\n        \"pendle\",\n        \"sdk\",\n        \"v2\"\n    ],\n    \"repository\": {\n        \"type\": \"git\",\n        \"url\": \"https://github.com/pendle-finance/pendle-sdk-core-v2\"\n    },\n    \"bugs\": {\n        \"url\": \"https://github.com/pendle-finance/pendle-sdk-core-v2/issues\"\n    },\n    \"scripts\": {\n        \"format\": \"yarn prettier --write \\\"{src,test}/**/*.{ts,js}\\\"\",\n        \"lint:nofix\": \"yarn eslint \\\"{src,test}/**/*.{ts,js}\\\" --quiet\",\n        \"lint\": \"yarn lint:nofix --fix\",\n        \"typecheck\": \"tsc --noemit --project tsconfig.json\",\n        \"test\": \"yarn jest\",\n        \"test-router\": \"yarn jest --runTestsByPath ./test/Router/*.spec.ts\",\n        \"test-router:fast\": \"INCLUDE_PENDLE_BACKEND_ZAPPABLE_TOKENS=0 EXCLUDE_SY_IO_TOKENS=1 yarn test-router\",\n        \"test:coverage\": \"yarn jest --coverage --maxWorkers=1\",\n        \"build\": \"yarn clean && yarn tsc -p ./tsconfig.build.json\",\n        \"prepack\": \"yarn generateContractErrors && yarn build\",\n        \"clean\": \"rm -rf dist/\",\n        \"generateContractErrors\": \"yarn tsx scripts/generatePendleContractErrorMessageHandler.ts\",\n        \"generateContractAddresses\": \"yarn tsx scripts/generateContractAddresses.ts\",\n        \"generateMarketTestData\": \"yarn tsx ./test/scripts/generateMarketTestData.ts\",\n        \"generateZappableTokensForTest\": \"yarn tsx ./test/scripts/generateZappableTokens.ts\",\n        \"generate-docs\": \"yarn typedoc --out docs src/index.ts\",\n        \"release\": \"yarn npm publish --tag nightly\"\n    },\n    \"dependencies\": {\n        \"@pendle/core-v2\": \"4.0.6\",\n        \"@pendle/core-v2-for-legacy-fee-distributor\": \"npm:@pendle/core-v2@2.9.0-mainnet\",\n        \"@pendle/core-v2-offchain-math\": \"^1.0.5\",\n        \"axios\": \"^1.6.5\",\n        \"axios-rate-limit\": \"^1.3.0\",\n        \"bignumber.js\": \"^9.1.2\",\n        \"ethers\": \"^5.7.2\",\n        \"eventemitter3\": \"^5.0.1\",\n        \"itertools\": \"^2.2.3\",\n        \"merkletreejs\": \"^0.3.11\",\n        \"ts-essentials\": \"^9.4.1\",\n        \"tslib\": \"^2.6.2\",\n        \"type-fest\": \"^4.9.0\"\n    },\n    \"devDependencies\": {\n        \"@pendle/core-v2-testnet\": \"npm:@pendle/core-v2@1.7.0-testnet\",\n        \"@size-limit/preset-small-lib\": \"^11.0.1\",\n        \"@types/jest\": \"^29.5.11\",\n        \"@types/node-notifier\": \"^8.0.5\",\n        \"@typescript-eslint/eslint-plugin\": \"^6.18.1\",\n        \"@typescript-eslint/parser\": \"^6.18.1\",\n        \"dotenv\": \"^16.3.1\",\n        \"eslint\": \"^8.56.0\",\n        \"eslint-config-prettier\": \"^9.1.0\",\n        \"eslint-plugin-prettier\": \"^5.1.3\",\n        \"eslint-plugin-unused-imports\": \"^3.0.0\",\n        \"husky\": \"^8.0.3\",\n        \"jest\": \"^29.7.0\",\n        \"node-notifier\": \"^10.0.1\",\n        \"prettier\": \"^3.1.1\",\n        \"size-limit\": \"^11.0.1\",\n        \"ts-jest\": \"^29.1.1\",\n        \"tsdx\": \"^0.14.1\",\n        \"tsx\": \"^4.7.0\",\n        \"typedoc\": \"^0.25.7\",\n        \"typescript\": \"^5.3.3\",\n        \"zod\": \"^3.22.4\"\n    },\n    \"packageManager\": \"yarn@4.0.2\"\n}\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/pendle-finance/pendle-sdk-core-v2-public/dependency-graph/sbom"
+  ],
+  "commitSha": "61205b165febafc90a3785d1d1dc282fedc072ea",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 4,
+  "fileLimitReached": false
+}

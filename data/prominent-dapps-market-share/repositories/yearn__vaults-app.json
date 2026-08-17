@@ -1,0 +1,96 @@
+{
+  "repository": "yearn/vaults-app",
+  "url": "https://github.com/yearn/vaults-app",
+  "role": "frontend",
+  "protocols": [
+    "Yearn"
+  ],
+  "scannedAt": "2026-08-10T14:20:23.749Z",
+  "directPackages": [
+    "npm:@biomejs/biome",
+    "npm:@graphql-codegen/cli",
+    "npm:@graphql-codegen/typescript",
+    "npm:@graphql-codegen/typescript-graphql-request",
+    "npm:@graphql-codegen/typescript-operations",
+    "npm:@rainbow-me/rainbowkit",
+    "npm:@tailwindcss/vite",
+    "npm:@tanstack/query-core",
+    "npm:@tanstack/react-query",
+    "npm:@types/lodash",
+    "npm:@types/node",
+    "npm:@types/react",
+    "npm:@types/react-dom",
+    "npm:@types/react-transition-group",
+    "npm:@vaults4626/contracts",
+    "npm:@vaults4626/sdk",
+    "npm:@vitejs/plugin-react",
+    "npm:@wagmi/cli",
+    "npm:@wagmi/core",
+    "npm:abitype",
+    "npm:autoprefixer",
+    "npm:buffer",
+    "npm:clsx",
+    "npm:date-fns",
+    "npm:dotenv",
+    "npm:graphql",
+    "npm:graphql-request",
+    "npm:graphql-tag",
+    "npm:immer",
+    "npm:lodash",
+    "npm:merkletreejs",
+    "npm:msw",
+    "npm:notistack",
+    "npm:numbro",
+    "npm:postcss",
+    "npm:react",
+    "npm:react-dom",
+    "npm:react-modal-hook",
+    "npm:react-router-dom",
+    "npm:tailwind-merge",
+    "npm:tailwindcss",
+    "npm:tsx",
+    "npm:typescript",
+    "npm:viem",
+    "npm:vite",
+    "npm:vite-plugin-static-copy",
+    "npm:vite-plugin-svgr",
+    "npm:vite-tsconfig-paths",
+    "npm:vitest",
+    "npm:wagmi"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"vaults4626\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"workspaces\": [\n    \"packages/*\"\n  ],\n  \"scripts\": {\n    \"changeset:release\": \"bun run build && changeset publish\",\n    \"changeset:version\": \"changeset version && bun install --lockfile-only\",\n    \"preinstall\": \"npx only-allow bun\",\n    \"dev\": \"bun run --filter ./packages/app start\",\n    \"dev:watch\": \"concurrently \\\"bun run --filter ./packages/sdk watch\\\" \\\"bun run dev\\\"\",\n    \"build:contracts\": \"bun run --filter ./packages/contracts build\",\n    \"build:sdk\": \"bun run --filter ./packages/sdk build\",\n    \"build:deps\": \"bun run build:contracts && bun run build:sdk\",\n    \"build:gen\": \"bun run --filter ./packages/contracts codegen\",\n    \"build:app\": \"bun run --filter ./packages/app build\",\n    \"build\": \"bun run build:gen && bun run build:deps && bun run build:app\",\n    \"format-and-lint\": \"bun run --filter \\\"./packages/*\\\" format-and-lint\",\n    \"lint:types\": \"bun run --filter \\\"./packages/*\\\" lint:types\",\n    \"test\": \"bun run --filter \\\"./packages/*\\\" test\",\n    \"start:app\": \"bun run --filter ./packages/app start\",\n    \"clean\": \"rm -rf node_modules packages/**/node_modules packages/**/build packages/contracts/src/wagmi.ts\"\n  },\n  \"dependencies\": {\n    \"@tanstack/query-core\": \"5.80.7\",\n    \"@wagmi/core\": \"2.17.3\",\n    \"abitype\": \"1.0.8\",\n    \"date-fns\": \"4.1.0\",\n    \"immer\": \"10.1.1\",\n    \"lodash\": \"4.17.21\",\n    \"numbro\": \"2.5.0\",\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"viem\": \"2.31.3\",\n    \"wagmi\": \"2.15.6\"\n  },\n  \"devDependencies\": {\n    \"@biomejs/biome\": \"1.9.4\",\n    \"@tanstack/react-query\": \"5.80.7\",\n    \"@types/lodash\": \"4.17.17\",\n    \"@types/node\": \"22.15.32\",\n    \"@types/react\": \"18.3.23\",\n    \"@types/react-dom\": \"18.3.7\",\n    \"@types/react-transition-group\": \"4.4.12\",\n    \"@vitejs/plugin-react\": \"4.5.2\",\n    \"@wagmi/cli\": \"2.3.1\",\n    \"autoprefixer\": \"10.4.21\",\n    \"buffer\": \"6.0.3\",\n    \"clsx\": \"2.1.1\",\n    \"dotenv\": \"16.5.0\",\n    \"postcss\": \"8.5.6\",\n    \"tsx\": \"4.20.3\",\n    \"typescript\": \"5.8.3\",\n    \"vite\": \"6.3.5\",\n    \"vite-plugin-static-copy\": \"2.3.1\",\n    \"vite-plugin-svgr\": \"4.3.0\",\n    \"vite-tsconfig-paths\": \"5.1.4\",\n    \"vitest\": \"2.1.9\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/app/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@vaults4626/app\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"@rainbow-me/rainbowkit\": \"2.2.7\",\n    \"@tailwindcss/vite\": \"4.1.10\",\n    \"@tanstack/react-query\": \"5.80.7\",\n    \"@vaults4626/contracts\": \"workspace:*\",\n    \"@vaults4626/sdk\": \"workspace:*\",\n    \"notistack\": \"3.0.2\",\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"react-modal-hook\": \"3.0.2\",\n    \"react-router-dom\": \"7.6.2\",\n    \"tailwind-merge\": \"3.3.1\",\n    \"tailwindcss\": \"4.1.10\",\n    \"viem\": \"2.31.3\",\n    \"wagmi\": \"2.15.6\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"18.3.23\",\n    \"@types/react-dom\": \"18.3.7\",\n    \"@vitejs/plugin-react\": \"4.5.2\",\n    \"typescript\": \"5.8.3\",\n    \"vite\": \"6.3.5\",\n    \"vite-plugin-svgr\": \"4.3.0\",\n    \"vite-tsconfig-paths\": \"5.1.4\"\n  },\n  \"scripts\": {\n    \"start\": \"vite\",\n    \"serve\": \"vite preview\",\n    \"build\": \"vite build\",\n    \"clean:cache\": \"rm -rf node_modules/.vite\",\n    \"format\": \"biome format . --write\",\n    \"format-and-lint\": \"bun run format && bun run lint:fix:unsafe\",\n    \"lint\": \"biome check .\",\n    \"lint:all\": \"bun run lint:fix:unsafe && bun run lint:types\",\n    \"lint:fix\": \"bun run lint --apply\",\n    \"lint:fix:unsafe\": \"bun run lint --write --unsafe\",\n    \"lint:types\": \"tsc -p tsconfig.build.json --noEmit\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@vaults4626/contracts\",\n  \"version\": \"0.1.0\",\n  \"type\": \"module\",\n  \"main\": \"./src/wagmi.ts\",\n  \"module\": \"./src/wagmi.ts\",\n  \"types\": \"./src/wagmi.ts\",\n  \"files\": [\n    \"dist\",\n    \"src\"\n  ],\n  \"exports\": {\n    \".\": \"./src/wagmi.ts\"\n  },\n  \"devDependencies\": {\n    \"@tanstack/query-core\": \"5.80.7\",\n    \"@wagmi/cli\": \"2.3.1\",\n    \"typescript\": \"5.8.3\"\n  },\n  \"peerDependencies\": {\n    \"@types/node\": \"22.15.32\",\n    \"@wagmi/core\": \"2.17.3\",\n    \"abitype\": \"1.0.8\",\n    \"lodash\": \"4.17.21\",\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"viem\": \"2.31.3\",\n    \"wagmi\": \"2.15.6\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -p ./tsconfig.build.json\",\n    \"build:types\": \"tsc -p ./tsconfig.build.json\",\n    \"format\": \"biome format . --write\",\n    \"format-and-lint\": \"bun run format && bun run lint:fix:unsafe\",\n    \"lint\": \"biome check .\",\n    \"lint:all\": \"bun run lint:fix:unsafe && bun run lint:types\",\n    \"lint:fix\": \"bun run lint --apply\",\n    \"lint:fix:unsafe\": \"bun run lint --write --unsafe\",\n    \"lint:types\": \":\",\n    \"codegen\": \"wagmi generate && bun run codegen:patch\",\n    \"codegen:patch\": \"tsx src/codegen-patch.ts\"\n  }\n}\n"
+    },
+    {
+      "path": "packages/sdk/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@vaults4626/sdk\",\n  \"version\": \"0.1.0\",\n  \"type\": \"module\",\n  \"main\": \"./dist/index.js\",\n  \"types\": \"./dist/index.d.ts\",\n  \"files\": [\n    \"dist\",\n    \"src\"\n  ],\n  \"exports\": {\n    \".\": {\n      \"types\": \"./src/index.ts\",\n      \"development\": \"./src/index.ts\",\n      \"default\": \"./dist/index.js\"\n    }\n  },\n  \"dependencies\": {\n    \"@vaults4626/contracts\": \"workspace:*\",\n    \"graphql\": \"16.11.0\",\n    \"graphql-request\": \"6.1.0\",\n    \"graphql-tag\": \"2.12.6\",\n    \"lodash\": \"4.17.21\",\n    \"viem\": \"2.31.3\"\n  },\n  \"peerDependencies\": {\n    \"react\": \"18.3.1\",\n    \"@tanstack/react-query\": \"5.80.7\",\n    \"typescript\": \"5.8.3\"\n  },\n  \"devDependencies\": {\n    \"@graphql-codegen/cli\": \"5.0.7\",\n    \"@graphql-codegen/typescript\": \"4.1.6\",\n    \"@graphql-codegen/typescript-graphql-request\": \"5.0.0\",\n    \"@graphql-codegen/typescript-operations\": \"4.6.1\",\n    \"merkletreejs\": \"0.3.11\",\n    \"msw\": \"2.10.2\",\n    \"vite\": \"6.3.5\",\n    \"vitest\": \"2.1.9\"\n  },\n  \"scripts\": {\n    \"format\": \"biome format . --write\",\n    \"build\": \"tsc -p ./tsconfig.build.json\",\n    \"format-and-lint\": \"bun format && bun lint:fix:unsafe\",\n    \"lint\": \"biome check .\",\n    \"lint:all\": \"bun lint:fix:unsafe && bun lint:types\",\n    \"lint:fix\": \"bun lint --apply\",\n    \"lint:fix:unsafe\": \"bun lint --write --unsafe\",\n    \"lint:types\": \"tsc\",\n    \"codegen\": \"gql-gen --config codegen.yml\",\n    \"test\": \"vitest run -c ./vitest.config.ts\",\n    \"watch\": \"tsc -p ./tsconfig.build.json --watch\"\n  }\n}\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/yearn/vaults-app/dependency-graph/sbom"
+  ],
+  "commitSha": "71360bc9f433744a88ca72a5b130395aa4d050be",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 4,
+  "fileLimitReached": false
+}

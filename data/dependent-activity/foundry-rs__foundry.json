@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": {
+    "owner": "foundry-rs",
+    "repo": "foundry",
+    "fullName": "foundry-rs/foundry",
+    "url": "https://github.com/foundry-rs/foundry"
+  },
+  "collectedAt": "2026-08-03T15:23:27.391Z",
+  "selectedPackage": {
+    "name": "foundry-config",
+    "url": "https://github.com/foundry-rs/foundry/network/dependents?package_id=UGFja2FnZS00MDQ1MjcxODA4",
+    "repositoryCount": 497
+  },
+  "discoveredDependentCount": 161,
+  "dependents": [
+    {
+      "fullName": "dadadave80/hyperbridge",
+      "url": "https://github.com/dadadave80/hyperbridge",
+      "lastCommit": "2025-10-09T17:47:39Z",
+      "lastCommitUrl": "https://github.com/dadadave80/hyperbridge/commit/681e4cf11418a6add5d99b7e87cd6e2d3349c433",
+      "status": "ok"
+    },
+    {
+      "fullName": "tangle-network/eigensdk-rs",
+      "url": "https://github.com/tangle-network/eigensdk-rs",
+      "lastCommit": "2024-09-30T15:57:00Z",
+      "lastCommitUrl": "https://github.com/tangle-network/eigensdk-rs/commit/8262b74d08ef84ba2068a218c9a4b2e5f8ff9e83",
+      "status": "ok"
+    },
+    {
+      "fullName": "EnsoBuild/temper-tempo-mpp",
+      "url": "https://github.com/EnsoBuild/temper-tempo-mpp",
+      "lastCommit": "2026-03-19T20:16:54Z",
+      "lastCommitUrl": "https://github.com/EnsoBuild/temper-tempo-mpp/commit/9aeae6aa291858c5f452057b6bf7737ff4dc8a47",
+      "status": "ok"
+    },
+    {
+      "fullName": "formal-land/openvm",
+      "url": "https://github.com/formal-land/openvm",
+      "lastCommit": "2025-06-11T06:50:03Z",
+      "lastCommitUrl": "https://github.com/formal-land/openvm/commit/152b6b6c85eda34b367ec261f2f65b0457b9b2d9",
+      "status": "ok"
+    },
+    {
+      "fullName": "witchinghourartcollective/hypersnap",
+      "url": "https://github.com/witchinghourartcollective/hypersnap",
+      "lastCommit": "2026-02-14T03:07:30Z",
+      "lastCommitUrl": "https://github.com/witchinghourartcollective/hypersnap/commit/726dc34601f1fa42448b929e0117de6b9770ba5f",
+      "status": "ok"
+    },
+    {
+      "fullName": "uncurated-tests/LightDotSo",
+      "url": "https://github.com/uncurated-tests/LightDotSo",
+      "lastCommit": "2023-10-03T07:51:28Z",
+      "lastCommitUrl": "https://github.com/uncurated-tests/LightDotSo/commit/3ab395f5617954950e78fe616b6728ce7e534265",
+      "status": "ok"
+    },
+    {
+      "fullName": "propeller-heads/tycho",
+      "url": "https://github.com/propeller-heads/tycho",
+      "lastCommit": "2026-08-03T12:08:51Z",
+      "lastCommitUrl": "https://github.com/propeller-heads/tycho/commit/e8a386f739ed45181d4e7a9e2310f2ddc4a5bb04",
+      "status": "ok"
+    },
+    {
+      "fullName": "phylaxsystems/pcl",
+      "url": "https://github.com/phylaxsystems/pcl",
+      "lastCommit": "2026-07-29T10:29:38Z",
+      "lastCommitUrl": "https://github.com/phylaxsystems/pcl/commit/7c714426cdafa1f3d06e38e3aae5166e8e81068a",
+      "status": "ok"
+    },
+    {
+      "fullName": "LightDotSo/foundry-simulator",
+      "url": "https://github.com/LightDotSo/foundry-simulator",
+      "lastCommit": "2022-12-31T20:32:17Z",
+      "lastCommitUrl": "https://github.com/LightDotSo/foundry-simulator/commit/f7763e78baae0037242d4b3fdd854a1c8e86a911",
+      "status": "ok"
+    },
+    {
+      "fullName": "vlayer-xyz/vlayer",
+      "url": "https://github.com/vlayer-xyz/vlayer",
+      "lastCommit": "2025-12-19T14:15:30Z",
+      "lastCommitUrl": "https://github.com/vlayer-xyz/vlayer/commit/cd8a3d55f7763c04f48f5d8efd980de02b1b90e5",
+      "status": "ok"
+    },
+    {
+      "fullName": "Infrared-Trading-Technologies/tycho-bridge",
+      "url": "https://github.com/Infrared-Trading-Technologies/tycho-bridge",
+      "lastCommit": "2026-03-27T16:16:19Z",
+      "lastCommitUrl": "https://github.com/Infrared-Trading-Technologies/tycho-bridge/commit/b603e125987f1f1d02bd2bdb99a49532b25fdcdf",
+      "status": "ok"
+    },
+    {
+      "fullName": "NethermindEth/openvm",
+      "url": "https://github.com/NethermindEth/openvm",
+      "lastCommit": "2025-12-11T21:25:05Z",
+      "lastCommitUrl": "https://github.com/NethermindEth/openvm/commit/5668247d1f764bd1e080896a51d0b0ad1eb4192d",
+      "status": "ok"
+    },
+    {
+      "fullName": "scroll-tech/scroll-sc-tools",
+      "url": "https://github.com/scroll-tech/scroll-sc-tools",
+      "lastCommit": "2026-02-25T21:35:22Z",
+      "lastCommitUrl": "https://github.com/scroll-tech/scroll-sc-tools/commit/2f3ad82da0e7a387091f61579bbd10202cc3b744",
+      "status": "ok"
+    },
+    {
+      "fullName": "suissa/Chisel-GPT",
+      "url": "https://github.com/suissa/Chisel-GPT",
+      "lastCommit": "2023-04-27T01:00:14Z",
+      "lastCommitUrl": "https://github.com/suissa/Chisel-GPT/commit/9bffdef9c2d6eca10c822d6c0941f39084833c73",
+      "status": "ok"
+    },
+    {
+      "fullName": "defi-wonderland/bulloak",
+      "url": "https://github.com/defi-wonderland/bulloak",
+      "lastCommit": "2025-10-15T10:58:32Z",
+      "lastCommitUrl": "https://github.com/defi-wonderland/bulloak/commit/af720b9626cc67965f13a6bbbce059d864a43775",
+      "status": "ok"
+    },
+    {
+      "fullName": "GenesisCipher-Labs/aderyn",
+      "url": "https://github.com/GenesisCipher-Labs/aderyn",
+      "lastCommit": "2026-01-16T15:27:47Z",
+      "lastCommitUrl": "https://github.com/GenesisCipher-Labs/aderyn/commit/5c0c0b4a1e8ced81169366958ebc052cd56a1f23",
+      "status": "ok"
+    },
+    {
+      "fullName": "zianksm/Probe",
+      "url": "https://github.com/zianksm/Probe",
+      "lastCommit": "2025-10-08T11:01:21Z",
+      "lastCommitUrl": "https://github.com/zianksm/Probe/commit/a18a2f9e98f4a243b0eaed9d3f4c4e7b436e881c",
+      "status": "ok"
+    },
+    {
+      "fullName": "dewiz-xyz/dsolver-simulator",
+      "url": "https://github.com/dewiz-xyz/dsolver-simulator",
+      "lastCommit": "2026-07-28T01:46:24Z",
+      "lastCommitUrl": "https://github.com/dewiz-xyz/dsolver-simulator/commit/7fe5c5fdfeb7d724411ebc9e5fa2e446947a47e0",
+      "status": "ok"
+    },
+    {
+      "fullName": "axiom-crypto/openvm-eth",
+      "url": "https://github.com/axiom-crypto/openvm-eth",
+      "lastCommit": "2026-07-28T08:54:48Z",
+      "lastCommitUrl": "https://github.com/axiom-crypto/openvm-eth/commit/abb058540a5b2b43c325d8ad8cbe80a6953a037c",
+      "status": "ok"
+    },
+    {
+      "fullName": "openvm-org/openvm",
+      "url": "https://github.com/openvm-org/openvm",
+      "lastCommit": "2026-08-03T12:49:11Z",
+      "lastCommitUrl": "https://github.com/openvm-org/openvm/commit/f6595e3a66e6fd5c105fe9fbf336c9733932ba77",
+      "status": "ok"
+    },
+    {
+      "fullName": "calaxy-inc/farcasterxyz-snapchain",
+      "url": "https://github.com/calaxy-inc/farcasterxyz-snapchain",
+      "lastCommit": "2025-08-17T20:40:26Z",
+      "lastCommitUrl": "https://github.com/calaxy-inc/farcasterxyz-snapchain/commit/a4f98781d9ab6c82b84978636d98dc6b19c7faa1",
+      "status": "ok"
+    },
+    {
+      "fullName": "ferranbt/solstice",
+      "url": "https://github.com/ferranbt/solstice",
+      "lastCommit": "2025-08-26T14:15:01Z",
+      "lastCommitUrl": "https://github.com/ferranbt/solstice/commit/393a84b05fdba2d3eeb5eb96a94b4f31193fd6e7",
+      "status": "ok"
+    },
+    {
+      "fullName": "ex9-fyi/tycho-explorer",
+      "url": "https://github.com/ex9-fyi/tycho-explorer",
+      "lastCommit": "2025-06-11T19:15:29Z",
+      "lastCommitUrl": "https://github.com/ex9-fyi/tycho-explorer/commit/38251e37ffb3f30c02c72530d242c72bdd83b17a",
+      "status": "ok"
+    },
+    {
+      "fullName": "wilsoncusack/asset-discovery-simulator",
+      "url": "https://github.com/wilsoncusack/asset-discovery-simulator",
+      "lastCommit": "2025-05-27T16:15:44Z",
+      "lastCommitUrl": "https://github.com/wilsoncusack/asset-discovery-simulator/commit/85051b1e70124a8bbc1f0b7f0885861587632e73",
+      "status": "ok"
+    },
+    {
+      "fullName": "noty0daddy/ethglobal-lisbon",
+      "url": "https://github.com/noty0daddy/ethglobal-lisbon",
+      "lastCommit": "2024-10-09T19:18:31Z",
+      "lastCommitUrl": "https://github.com/noty0daddy/ethglobal-lisbon/commit/98498fd8abe24368587b05cf15e529d652856db7",
+      "status": "ok"
+    },
+    {
+      "fullName": "dznes/kakarot-rpc",
+      "url": "https://github.com/dznes/kakarot-rpc",
+      "lastCommit": "2024-07-17T09:35:44Z",
+      "lastCommitUrl": "https://github.com/dznes/kakarot-rpc/commit/3a760148872f4f4e5ca5663d47facdb4ffa619ae",
+      "status": "ok"
+    },
+    {
+      "fullName": "foameo/foundry-mcp",
+      "url": "https://github.com/foameo/foundry-mcp",
+      "lastCommit": "2025-08-06T22:14:38Z",
+      "lastCommitUrl": "https://github.com/foameo/foundry-mcp/commit/bfc5f9a52ecfb7f08cf4f9f3d2e49bd3704a044d",
+      "status": "ok"
+    },
+    {
+      "fullName": "Onurakdeniz/quoter",
+      "url": "https://github.com/Onurakdeniz/quoter",
+      "lastCommit": "2025-05-20T23:06:28Z",
+      "lastCommitUrl": "https://github.com/Onurakdeniz/quoter/commit/8cc7425dea7fd1708c814bbd43da2c80c8e1a29a",
+      "status": "ok"
+    },
+    {
+      "fullName": "ex9-fyi/tycho-api",
+      "url": "https://github.com/ex9-fyi/tycho-api",
+      "lastCommit": "2025-05-29T19:07:58Z",
+      "lastCommitUrl": "https://github.com/ex9-fyi/tycho-api/commit/2ab64cfd566d48ec0cf622cefcc1d155e2fb4500",
+      "status": "ok"
+    },
+    {
+      "fullName": "mud2monarch/liquidity-depth-cli",
+      "url": "https://github.com/mud2monarch/liquidity-depth-cli",
+      "lastCommit": "2025-07-03T21:58:27Z",
+      "lastCommitUrl": "https://github.com/mud2monarch/liquidity-depth-cli/commit/a9e6d5cc15a6fdd7da5c3dc8d5bfe00d3ac9325c",
+      "status": "ok"
+    },
+    {
+      "fullName": "louise-poole/tycho-api",
+      "url": "https://github.com/louise-poole/tycho-api",
+      "lastCommit": "2025-05-17T08:36:41Z",
+      "lastCommitUrl": "https://github.com/louise-poole/tycho-api/commit/e728cfe55c840c86260e29b4f345d27e8a906ea0",
+      "status": "ok"
+    },
+    {
+      "fullName": "CeciliaZ030/forge-mcp",
+      "url": "https://github.com/CeciliaZ030/forge-mcp",
+      "lastCommit": "2025-06-06T05:01:05Z",
+      "lastCommitUrl": "https://github.com/CeciliaZ030/forge-mcp/commit/95e57994ff01d06eb3d483c83a839c67c1f6ac42",
+      "status": "ok"
+    },
+    {
+      "fullName": "axiom-crypto/revm",
+      "url": "https://github.com/axiom-crypto/revm",
+      "lastCommit": "2025-08-19T23:17:21Z",
+      "lastCommitUrl": "https://github.com/axiom-crypto/revm/commit/9e07e3eabd6bb53e3de707af225dd44a88b8b2c5",
+      "status": "ok"
+    },
+    {
+      "fullName": "TilakMaddy/python-sol-ast",
+      "url": "https://github.com/TilakMaddy/python-sol-ast",
+      "lastCommit": "2025-05-08T13:37:30Z",
+      "lastCommitUrl": "https://github.com/TilakMaddy/python-sol-ast/commit/3ecd2dc45734a839f62fe4d0f5f248adabe55c72",
+      "status": "ok"
+    },
+    {
+      "fullName": "bharath-123/cross-chain-arb-bot",
+      "url": "https://github.com/bharath-123/cross-chain-arb-bot",
+      "lastCommit": "2025-05-19T18:16:31Z",
+      "lastCommitUrl": "https://github.com/bharath-123/cross-chain-arb-bot/commit/eb0da7040b00c0d3bbb80abe72d1975c9cbb5426",
+      "status": "ok"
+    },
+    {
+      "fullName": "whats-good/rpc-gateway",
+      "url": "https://github.com/whats-good/rpc-gateway",
+      "lastCommit": "2025-07-13T18:01:23Z",
+      "lastCommitUrl": "https://github.com/whats-good/rpc-gateway/commit/59a9f3bc727217fac93dd825560fce0a7ca3632e",
+      "status": "ok"
+    },
+    {
+      "fullName": "Cerebellum-Network/hyperbridge",
+      "url": "https://github.com/Cerebellum-Network/hyperbridge",
+      "lastCommit": "2025-04-09T22:58:00Z",
+      "lastCommitUrl": "https://github.com/Cerebellum-Network/hyperbridge/commit/c39c3da49384e3c37cb784ead9a39dd2ba521d4f",
+      "status": "ok"
+    },
+    {
+      "fullName": "solana-foundation/txtx",
+      "url": "https://github.com/solana-foundation/txtx",
+      "lastCommit": "2026-07-13T18:22:03Z",
+      "lastCommitUrl": "https://github.com/solana-foundation/txtx/commit/f5e711e2df51c73c276b5ee2e996670f0e770adc",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xMerso/tycho-orderbook-sdk",
+      "url": "https://github.com/0xMerso/tycho-orderbook-sdk",
+      "lastCommit": "2025-12-10T11:45:03Z",
+      "lastCommitUrl": "https://github.com/0xMerso/tycho-orderbook-sdk/commit/1b1beb32a94221232cf47f957072ea9432876703",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xMerso/tycho-orderbook-web",
+      "url": "https://github.com/0xMerso/tycho-orderbook-web",
+      "lastCommit": "2025-12-10T12:05:18Z",
+      "lastCommitUrl": "https://github.com/0xMerso/tycho-orderbook-web/commit/61a569a976d66a3c36f11bc54f451330b55e8d9c",
+      "status": "ok"
+    },
+    {
+      "fullName": "Cyfrin/aderyn",
+      "url": "https://github.com/Cyfrin/aderyn",
+      "lastCommit": "2026-05-03T16:43:40Z",
+      "lastCommitUrl": "https://github.com/Cyfrin/aderyn/commit/de6a0904a07ec20966b2b8f2ece4e89f0ada7bdb",
+      "status": "ok"
+    },
+    {
+      "fullName": "thehyve-ai/bion",
+      "url": "https://github.com/thehyve-ai/bion",
+      "lastCommit": "2025-04-10T15:34:41Z",
+      "lastCommitUrl": "https://github.com/thehyve-ai/bion/commit/3eaa8694db9da74261b73204b6f09e7e0d8740fb",
+      "status": "ok"
+    },
+    {
+      "fullName": "matter-labs/foundry-zksync",
+      "url": "https://github.com/matter-labs/foundry-zksync",
+      "lastCommit": "2026-04-01T13:17:01Z",
+      "lastCommitUrl": "https://github.com/matter-labs/foundry-zksync/commit/f9c79a8b0bcb483c201d42dfcb9135d6f6c385ef",
+      "status": "ok"
+    },
+    {
+      "fullName": "BaiHe7M/ityfuzz_changed",
+      "url": "https://github.com/BaiHe7M/ityfuzz_changed",
+      "lastCommit": "2025-03-10T20:46:17Z",
+      "lastCommitUrl": "https://github.com/BaiHe7M/ityfuzz_changed/commit/8a43a6b2d66a45ca7443cbe1345b793d1f6a3535",
+      "status": "ok"
+    },
+    {
+      "fullName": "Cyfrin/solidity-ast-rs",
+      "url": "https://github.com/Cyfrin/solidity-ast-rs",
+      "lastCommit": "2026-01-11T07:53:58Z",
+      "lastCommitUrl": "https://github.com/Cyfrin/solidity-ast-rs/commit/9927ecc803db84d49ba0516dd5aaa6f0b689cd7c",
+      "status": "ok"
+    },
+    {
+      "fullName": "wilsoncusack/evm-repl",
+      "url": "https://github.com/wilsoncusack/evm-repl",
+      "lastCommit": "2025-04-02T20:19:11Z",
+      "lastCommitUrl": "https://github.com/wilsoncusack/evm-repl/commit/c6254fd02fe25b436983bbaefbedfb19b1ff3b68",
+      "status": "ok"
+    },
+    {
+      "fullName": "angercrane/aztec-zkrollup",
+      "url": "https://github.com/angercrane/aztec-zkrollup",
+      "lastCommit": "2025-02-12T23:38:27Z",
+      "lastCommitUrl": "https://github.com/angercrane/aztec-zkrollup/commit/ce1d6ecb5eb637b3c04f8e5e2f0ce363977f18bd",
+      "status": "ok"
+    },
+    {
+      "fullName": "kellimoni/ne",
+      "url": "https://github.com/kellimoni/ne",
+      "lastCommit": "2023-05-13T23:53:01Z",
+      "lastCommitUrl": "https://github.com/kellimoni/ne/commit/e9e5bfb174e62a766b8c5d6a1b54c9336bb01c6e",
+      "status": "ok"
+    },
+    {
+      "fullName": "dewiz-xyz/tycho-simulation",
+      "url": "https://github.com/dewiz-xyz/tycho-simulation",
+      "lastCommit": "2025-01-30T16:43:17Z",
+      "lastCommitUrl": "https://github.com/dewiz-xyz/tycho-simulation/commit/7271ed91b770f5812e52b0acfa56bb85532fbb70",
+      "status": "ok"
+    },
+    {
+      "fullName": "solatrixer/TrustlessBridge",
+      "url": "https://github.com/solatrixer/TrustlessBridge",
+      "lastCommit": "2024-07-10T20:52:36Z",
+      "lastCommitUrl": "https://github.com/solatrixer/TrustlessBridge/commit/f39c3c798a9b41b9a5f4101f99c4248ca0e6e9e4",
+      "status": "ok"
+    },
+    {
+      "fullName": "TSMBullgari/etherium1",
+      "url": "https://github.com/TSMBullgari/etherium1",
+      "lastCommit": "2024-12-19T15:24:38Z",
+      "lastCommitUrl": "https://github.com/TSMBullgari/etherium1/commit/00ff51a62ff2052125bbb6c08727df8c0a67bb86",
+      "status": "ok"
+    },
+    {
+      "fullName": "farcasterxyz/snapchain",
+      "url": "https://github.com/farcasterxyz/snapchain",
+      "lastCommit": "2026-07-31T21:05:22Z",
+      "lastCommitUrl": "https://github.com/farcasterxyz/snapchain/commit/12d8e8183ebdba25ae98b4ce88353fbf5f7ad936",
+      "status": "ok"
+    },
+    {
+      "fullName": "Dvisacker/tx-executor",
+      "url": "https://github.com/Dvisacker/tx-executor",
+      "lastCommit": "2024-12-08T06:22:02Z",
+      "lastCommitUrl": "https://github.com/Dvisacker/tx-executor/commit/6a4e6f9a40470cebd777f9d331f22e81dc697ca5",
+      "status": "ok"
+    },
+    {
+      "fullName": "edsontolentino/pyrevm",
+      "url": "https://github.com/edsontolentino/pyrevm",
+      "lastCommit": "2023-12-13T17:01:10Z",
+      "lastCommitUrl": "https://github.com/edsontolentino/pyrevm/commit/1701bac50f273f8ee266339421a382dcbe826319",
+      "status": "ok"
+    },
+    {
+      "fullName": "ai-chen2050/causal-ledger",
+      "url": "https://github.com/ai-chen2050/causal-ledger",
+      "lastCommit": "2024-11-19T10:26:35Z",
+      "lastCommitUrl": "https://github.com/ai-chen2050/causal-ledger/commit/007d2cad518ce27e9e1021993d0788925c006be2",
+      "status": "ok"
+    },
+    {
+      "fullName": "rustdevlabs/pyrevm",
+      "url": "https://github.com/rustdevlabs/pyrevm",
+      "lastCommit": "2023-12-13T17:01:10Z",
+      "lastCommitUrl": "https://github.com/rustdevlabs/pyrevm/commit/0fd677532282137c7f15f854487ef7a5f4af8664",
+      "status": "ok"
+    },
+    {
+      "fullName": "liewhite/web3-rs",
+      "url": "https://github.com/liewhite/web3-rs",
+      "lastCommit": "2026-04-24T10:29:10Z",
+      "lastCommitUrl": "https://github.com/liewhite/web3-rs/commit/d3dc4d9724b2edeeb8f909e0c38de95e6cb9611b",
+      "status": "ok"
+    },
+    {
+      "fullName": "1xstj/tangle-hyperbridge-relayer-blueprint",
+      "url": "https://github.com/1xstj/tangle-hyperbridge-relayer-blueprint",
+      "lastCommit": "2024-10-23T14:35:59Z",
+      "lastCommitUrl": "https://github.com/1xstj/tangle-hyperbridge-relayer-blueprint/commit/325d577929da88b07d95f05ecdb338dd8d5fa940",
+      "status": "ok"
+    },
+    {
+      "fullName": "justinfrevert/zkvm-gadget",
+      "url": "https://github.com/justinfrevert/zkvm-gadget",
+      "lastCommit": "2024-10-03T12:51:44Z",
+      "lastCommitUrl": "https://github.com/justinfrevert/zkvm-gadget/commit/9651d086e3b9f2bd991461cf79d2e92a892c6400",
+      "status": "ok"
+    },
+    {
+      "fullName": "Humancyyborg/evm-simulation",
+      "url": "https://github.com/Humancyyborg/evm-simulation",
+      "lastCommit": "2024-09-28T17:42:02Z",
+      "lastCommitUrl": "https://github.com/Humancyyborg/evm-simulation/commit/0f744a830d6b20624b37f9fccdea57c222c5b8a9",
+      "status": "ok"
+    },
+    {
+      "fullName": "raardev/raar",
+      "url": "https://github.com/raardev/raar",
+      "lastCommit": "2025-08-27T09:33:18Z",
+      "lastCommitUrl": "https://github.com/raardev/raar/commit/1edf5901d2f6ec5b5dd579c0620148ed3cac1f12",
+      "status": "ok"
+    },
+    {
+      "fullName": "Dvisacker/evm-crates",
+      "url": "https://github.com/Dvisacker/evm-crates",
+      "lastCommit": "2025-06-15T20:29:43Z",
+      "lastCommitUrl": "https://github.com/Dvisacker/evm-crates/commit/7d6b6423ffa2eccc006a17ec30a1194aa3634e1a",
+      "status": "ok"
+    },
+    {
+      "fullName": "cryptoflashboy/arbiter",
+      "url": "https://github.com/cryptoflashboy/arbiter",
+      "lastCommit": "2024-01-26T18:59:55Z",
+      "lastCommitUrl": "https://github.com/cryptoflashboy/arbiter/commit/f5d54088a72a90dc12261c6d1dd9f446d1063de0",
+      "status": "ok"
+    },
+    {
+      "fullName": "greged93/proof-of-exploit",
+      "url": "https://github.com/greged93/proof-of-exploit",
+      "lastCommit": "2024-08-27T06:34:02Z",
+      "lastCommitUrl": "https://github.com/greged93/proof-of-exploit/commit/40a3e2069ea5d68ccea498524884aa6a89bd937c",
+      "status": "ok"
+    },
+    {
+      "fullName": "shadow-hq/shadow-cli",
+      "url": "https://github.com/shadow-hq/shadow-cli",
+      "lastCommit": "2024-11-25T16:37:08Z",
+      "lastCommitUrl": "https://github.com/shadow-hq/shadow-cli/commit/3e4d388b0ff6fa723df34385745cca9dc4281854",
+      "status": "ok"
+    },
+    {
+      "fullName": "danhper/eclair",
+      "url": "https://github.com/danhper/eclair",
+      "lastCommit": "2026-02-01T01:32:38Z",
+      "lastCommitUrl": "https://github.com/danhper/eclair/commit/e6436c3edc0c3d6fff7c5f4b23342d1522c6c85c",
+      "status": "ok"
+    },
+    {
+      "fullName": "lcfr-eth/simulat0r",
+      "url": "https://github.com/lcfr-eth/simulat0r",
+      "lastCommit": "2024-07-23T17:01:20Z",
+      "lastCommitUrl": "https://github.com/lcfr-eth/simulat0r/commit/6dc5549d4d5791993b9810db852bd613fd7122e8",
+      "status": "ok"
+    },
+    {
+      "fullName": "iankressin/eql",
+      "url": "https://github.com/iankressin/eql",
+      "lastCommit": "2026-07-23T18:39:17Z",
+      "lastCommitUrl": "https://github.com/iankressin/eql/commit/8c4ad62ada71633e8c4645e1f294fc414c3668b8",
+      "status": "ok"
+    },
+    {
+      "fullName": "Roaring0202/hyperbridge",
+      "url": "https://github.com/Roaring0202/hyperbridge",
+      "lastCommit": "2024-04-17T13:53:13Z",
+      "lastCommitUrl": "https://github.com/Roaring0202/hyperbridge/commit/156942a6e9b58389d065e2f7dc2af09c94cb5e3a",
+      "status": "ok"
+    },
+    {
+      "fullName": "wilsoncusack/evmrepl-server",
+      "url": "https://github.com/wilsoncusack/evmrepl-server",
+      "lastCommit": "2024-08-02T15:09:42Z",
+      "lastCommitUrl": "https://github.com/wilsoncusack/evmrepl-server/commit/e40c6b3b8ec63b8da5426aad2fc3277126fd5368",
+      "status": "ok"
+    },
+    {
+      "fullName": "Zacholme7/PoolSync",
+      "url": "https://github.com/Zacholme7/PoolSync",
+      "lastCommit": "2024-11-28T23:56:54Z",
+      "lastCommitUrl": "https://github.com/Zacholme7/PoolSync/commit/e69120b0f954ffe6543d1286c7de13c85edb1d0e",
+      "status": "ok"
+    },
+    {
+      "fullName": "sunnyStefi/aderyn-featured",
+      "url": "https://github.com/sunnyStefi/aderyn-featured",
+      "lastCommit": "2024-06-19T20:56:46Z",
+      "lastCommitUrl": "https://github.com/sunnyStefi/aderyn-featured/commit/8995805a1bfdf4a4bb5353483a845dced68c223c",
+      "status": "ok"
+    },
+    {
+      "fullName": "spherex-xyz/trace_extractor",
+      "url": "https://github.com/spherex-xyz/trace_extractor",
+      "lastCommit": "2024-06-09T08:36:27Z",
+      "lastCommitUrl": "https://github.com/spherex-xyz/trace_extractor/commit/91a3ebb4f0bfe57ea574adbf3e53fe1e4100b6a5",
+      "status": "ok"
+    },
+    {
+      "fullName": "AnomalyFi/nodekit-zk",
+      "url": "https://github.com/AnomalyFi/nodekit-zk",
+      "lastCommit": "2023-08-27T19:10:13Z",
+      "lastCommitUrl": "https://github.com/AnomalyFi/nodekit-zk/commit/bbb2e096d9b1d04eb6319266847769461dfffdc5",
+      "status": "ok"
+    },
+    {
+      "fullName": "Inkvisto/thisel",
+      "url": "https://github.com/Inkvisto/thisel",
+      "lastCommit": "2024-05-07T11:59:51Z",
+      "lastCommitUrl": "https://github.com/Inkvisto/thisel/commit/1e3c479fa1a648ea90fb11d7b57f83418b8a050b",
+      "status": "ok"
+    },
+    {
+      "fullName": "Flamebom/revm_e",
+      "url": "https://github.com/Flamebom/revm_e",
+      "lastCommit": "2024-05-05T21:08:14Z",
+      "lastCommitUrl": "https://github.com/Flamebom/revm_e/commit/344986d20789bf70cc4521894218855416fe9100",
+      "status": "ok"
+    },
+    {
+      "fullName": "Decurity/tx-coverage",
+      "url": "https://github.com/Decurity/tx-coverage",
+      "lastCommit": "2024-04-16T10:26:17Z",
+      "lastCommitUrl": "https://github.com/Decurity/tx-coverage/commit/0bebb56b6791992bbbd6e46f1ffe6b328a8a29f9",
+      "status": "ok"
+    },
+    {
+      "fullName": "fuzzland/ityfuzz",
+      "url": "https://github.com/fuzzland/ityfuzz",
+      "lastCommit": "2025-12-09T08:14:49Z",
+      "lastCommitUrl": "https://github.com/fuzzland/ityfuzz/commit/80e3b44170573b592cd53b2c5ee9f36b21032b16",
+      "status": "ok"
+    },
+    {
+      "fullName": "BitFancy/Eth-Call-ZKEVM",
+      "url": "https://github.com/BitFancy/Eth-Call-ZKEVM",
+      "lastCommit": "2023-10-12T14:20:10Z",
+      "lastCommitUrl": "https://github.com/BitFancy/Eth-Call-ZKEVM/commit/01a292f16d453785c6afb1cce2ac68b111e14ca2",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xstormblessed/ethlift_rs",
+      "url": "https://github.com/0xstormblessed/ethlift_rs",
+      "lastCommit": "2024-02-15T22:13:31Z",
+      "lastCommitUrl": "https://github.com/0xstormblessed/ethlift_rs/commit/e8af9b6e0c0a90de750e12071881db571acaff38",
+      "status": "ok"
+    },
+    {
+      "fullName": "Tudmotu/forgery-rs",
+      "url": "https://github.com/Tudmotu/forgery-rs",
+      "lastCommit": "2024-02-15T10:21:31Z",
+      "lastCommitUrl": "https://github.com/Tudmotu/forgery-rs/commit/e351d9929a5438bc6772b74b9bb0b8c0a9a1ad88",
+      "status": "ok"
+    },
+    {
+      "fullName": "rainlanguage/rainlang",
+      "url": "https://github.com/rainlanguage/rainlang",
+      "lastCommit": "2026-07-16T06:33:27Z",
+      "lastCommitUrl": "https://github.com/rainlanguage/rainlang/commit/a6b7ad7386be6dd7907072f7f36d7fce74a33bdb",
+      "status": "ok"
+    },
+    {
+      "fullName": "EisenLabs/sherpa-aggregator",
+      "url": "https://github.com/EisenLabs/sherpa-aggregator",
+      "lastCommit": "2024-02-08T20:05:52Z",
+      "lastCommitUrl": "https://github.com/EisenLabs/sherpa-aggregator/commit/36b06515774123983e900b624e66737022ed5d58",
+      "status": "ok"
+    },
+    {
+      "fullName": "khurshhh1999/EVM-Simulation",
+      "url": "https://github.com/khurshhh1999/EVM-Simulation",
+      "lastCommit": "2024-02-09T07:43:44Z",
+      "lastCommitUrl": "https://github.com/khurshhh1999/EVM-Simulation/commit/14dea0797bb09c5c1c18ddfdaf5aba6a01ca146e",
+      "status": "ok"
+    },
+    {
+      "fullName": "Qhodlr/squaint",
+      "url": "https://github.com/Qhodlr/squaint",
+      "lastCommit": "2023-08-26T15:56:41Z",
+      "lastCommitUrl": "https://github.com/Qhodlr/squaint/commit/fed9728d64063cffb4eb786f32aaa9b58f6e798d",
+      "status": "ok"
+    },
+    {
+      "fullName": "rainlanguage/raindex",
+      "url": "https://github.com/rainlanguage/raindex",
+      "lastCommit": "2026-07-25T17:33:50Z",
+      "lastCommitUrl": "https://github.com/rainlanguage/raindex/commit/a665ea9f7af49b163dcddecd8e5f0ce2f3a8d45e",
+      "status": "ok"
+    },
+    {
+      "fullName": "paxoslabs/ion-liquidator",
+      "url": "https://github.com/paxoslabs/ion-liquidator",
+      "lastCommit": "2024-05-10T02:01:55Z",
+      "lastCommitUrl": "https://github.com/paxoslabs/ion-liquidator/commit/0e7976b3e2eec903b95bf495e27ad190448bc236",
+      "status": "ok"
+    },
+    {
+      "fullName": "rainlanguage/forker",
+      "url": "https://github.com/rainlanguage/forker",
+      "lastCommit": "2024-01-27T16:22:58Z",
+      "lastCommitUrl": "https://github.com/rainlanguage/forker/commit/0649c401d8ec489b13bf7bc4a8a05f0950b4b5e0",
+      "status": "ok"
+    },
+    {
+      "fullName": "Synthexlab/Symunix",
+      "url": "https://github.com/Synthexlab/Symunix",
+      "lastCommit": "2024-01-03T11:13:33Z",
+      "lastCommitUrl": "https://github.com/Synthexlab/Symunix/commit/5ebfc373d9dad9e127efa16b6a40aba71e823a5c",
+      "status": "ok"
+    },
+    {
+      "fullName": "tfok10166/LightDotSo",
+      "url": "https://github.com/tfok10166/LightDotSo",
+      "lastCommit": "2023-12-25T23:37:26Z",
+      "lastCommitUrl": "https://github.com/tfok10166/LightDotSo/commit/cd9f40579259fb1f18e3619f3a88e4572810e53a",
+      "status": "ok"
+    },
+    {
+      "fullName": "MaanavKhaitan/weld",
+      "url": "https://github.com/MaanavKhaitan/weld",
+      "lastCommit": "2023-08-24T19:25:06Z",
+      "lastCommitUrl": "https://github.com/MaanavKhaitan/weld/commit/dd32eb6913122960d33db790809d81160c1b2923",
+      "status": "ok"
+    },
+    {
+      "fullName": "naps62/test-macos-usb-ledger",
+      "url": "https://github.com/naps62/test-macos-usb-ledger",
+      "lastCommit": "2023-11-24T09:22:34Z",
+      "lastCommitUrl": "https://github.com/naps62/test-macos-usb-ledger/commit/346d9cb2446f03737fef148c486fbab7ea11c900",
+      "status": "ok"
+    },
+    {
+      "fullName": "alexfertel/bulloak",
+      "url": "https://github.com/alexfertel/bulloak",
+      "lastCommit": "2026-03-14T15:40:12Z",
+      "lastCommitUrl": "https://github.com/alexfertel/bulloak/commit/6b2fb01d2bcd224bf07e6d8fb7249b3bd1b5a0b0",
+      "status": "ok"
+    },
+    {
+      "fullName": "darwinia-network/create3-deploy",
+      "url": "https://github.com/darwinia-network/create3-deploy",
+      "lastCommit": "2024-11-25T03:00:20Z",
+      "lastCommitUrl": "https://github.com/darwinia-network/create3-deploy/commit/4d490bee2d4e8aeca4027bc0dfe2ee0ed9c5b789",
+      "status": "ok"
+    },
+    {
+      "fullName": "llacqie/ethers_bug_0",
+      "url": "https://github.com/llacqie/ethers_bug_0",
+      "lastCommit": "2023-10-23T15:42:22Z",
+      "lastCommitUrl": "https://github.com/llacqie/ethers_bug_0/commit/e698529e52fd605a437717d168d61aeeed558447",
+      "status": "ok"
+    },
+    {
+      "fullName": "zemse/zk-static-call",
+      "url": "https://github.com/zemse/zk-static-call",
+      "lastCommit": "2023-10-12T14:20:10Z",
+      "lastCommitUrl": "https://github.com/zemse/zk-static-call/commit/f57741ed8d3fb172a4079cafe3631e6f8f8f00dc",
+      "status": "ok"
+    },
+    {
+      "fullName": "ComposableFi/composable-ibc-private",
+      "url": "https://github.com/ComposableFi/composable-ibc-private",
+      "lastCommit": "2024-08-13T06:36:47Z",
+      "lastCommitUrl": "https://github.com/ComposableFi/composable-ibc-private/commit/9d27ddd1d7b12bf50ac5d628090f2c5c721d7bb3",
+      "status": "ok"
+    },
+    {
+      "fullName": "spherex-xyz/log3",
+      "url": "https://github.com/spherex-xyz/log3",
+      "lastCommit": "2023-11-01T10:32:32Z",
+      "lastCommitUrl": "https://github.com/spherex-xyz/log3/commit/7ddc1c7a075ba9b1234e041d4d558dd3aa850f16",
+      "status": "ok"
+    },
+    {
+      "fullName": "phureewat29/sandwich-maker",
+      "url": "https://github.com/phureewat29/sandwich-maker",
+      "lastCommit": "2023-09-30T07:39:36Z",
+      "lastCommitUrl": "https://github.com/phureewat29/sandwich-maker/commit/5fc9e238b28fb53eff5b32fed08596b45f37dd6f",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xfuturistic/zkUniswap",
+      "url": "https://github.com/0xfuturistic/zkUniswap",
+      "lastCommit": "2023-10-24T17:53:25Z",
+      "lastCommitUrl": "https://github.com/0xfuturistic/zkUniswap/commit/20f4c8ae35d5f0099c59354853e04ca819018ab9",
+      "status": "ok"
+    },
+    {
+      "fullName": "monodev-eth/revm-is-all-you-need",
+      "url": "https://github.com/monodev-eth/revm-is-all-you-need",
+      "lastCommit": "2023-09-17T15:31:04Z",
+      "lastCommitUrl": "https://github.com/monodev-eth/revm-is-all-you-need/commit/eeb612cc9a28c553458d41bbfad49b6572e8f0e4",
+      "status": "ok"
+    },
+    {
+      "fullName": "monodev-eth/revm-playground",
+      "url": "https://github.com/monodev-eth/revm-playground",
+      "lastCommit": "2023-09-12T02:16:25Z",
+      "lastCommitUrl": "https://github.com/monodev-eth/revm-playground/commit/2ab07c312155b3938188e6708921ef31b7ca76c3",
+      "status": "ok"
+    },
+    {
+      "fullName": "solidquant/revm-is-all-you-need",
+      "url": "https://github.com/solidquant/revm-is-all-you-need",
+      "lastCommit": "2023-11-20T01:16:30Z",
+      "lastCommitUrl": "https://github.com/solidquant/revm-is-all-you-need/commit/fe9712ace7ccec6c80d33fab1d5771863ab36425",
+      "status": "ok"
+    },
+    {
+      "fullName": "solidquant/evm-simulation",
+      "url": "https://github.com/solidquant/evm-simulation",
+      "lastCommit": "2023-09-07T16:44:01Z",
+      "lastCommitUrl": "https://github.com/solidquant/evm-simulation/commit/1159d033ec9aae8597287d09bba66972aad8a71c",
+      "status": "ok"
+    },
+    {
+      "fullName": "valo/eth-sim",
+      "url": "https://github.com/valo/eth-sim",
+      "lastCommit": "2023-09-29T08:46:14Z",
+      "lastCommitUrl": "https://github.com/valo/eth-sim/commit/c9242a4d1f24eb1caab68b6f5edb8812b50c7e41",
+      "status": "ok"
+    },
+    {
+      "fullName": "ayomidebajo/test-solidity-in-rust",
+      "url": "https://github.com/ayomidebajo/test-solidity-in-rust",
+      "lastCommit": "2023-09-05T09:12:11Z",
+      "lastCommitUrl": "https://github.com/ayomidebajo/test-solidity-in-rust/commit/1f3781f2ae5d88af27176ac1be03e3b9c2a5ef0d",
+      "status": "ok"
+    },
+    {
+      "fullName": "Paulius0112/mev_searcher",
+      "url": "https://github.com/Paulius0112/mev_searcher",
+      "lastCommit": "2023-09-03T19:53:59Z",
+      "lastCommitUrl": "https://github.com/Paulius0112/mev_searcher/commit/9cd9799dd5d5f1d461a15965e0ac865173314d96",
+      "status": "ok"
+    },
+    {
+      "fullName": "austinabell/bonsai-chess",
+      "url": "https://github.com/austinabell/bonsai-chess",
+      "lastCommit": "2023-11-07T21:52:47Z",
+      "lastCommitUrl": "https://github.com/austinabell/bonsai-chess/commit/b6c4be3f0a3b0666fbb6afc6045862c8e2efd6ef",
+      "status": "ok"
+    },
+    {
+      "fullName": "siddhantsharma301/weld",
+      "url": "https://github.com/siddhantsharma301/weld",
+      "lastCommit": "2023-08-24T19:25:06Z",
+      "lastCommitUrl": "https://github.com/siddhantsharma301/weld/commit/dd32eb6913122960d33db790809d81160c1b2923",
+      "status": "ok"
+    },
+    {
+      "fullName": "solidityFrance/mev",
+      "url": "https://github.com/solidityFrance/mev",
+      "lastCommit": "2023-08-18T13:46:48Z",
+      "lastCommitUrl": "https://github.com/solidityFrance/mev/commit/5247987f2a0356c197a79357a32138d54f0ec282",
+      "status": "ok"
+    },
+    {
+      "fullName": "martyall/risc0-ttc",
+      "url": "https://github.com/martyall/risc0-ttc",
+      "lastCommit": "2023-10-08T16:50:56Z",
+      "lastCommitUrl": "https://github.com/martyall/risc0-ttc/commit/75a0ed8b1b42a6199cfdbe5c3a3da0be6dcca2dd",
+      "status": "ok"
+    },
+    {
+      "fullName": "pedrostraydog/Mev",
+      "url": "https://github.com/pedrostraydog/Mev",
+      "lastCommit": "2023-08-18T13:46:48Z",
+      "lastCommitUrl": "https://github.com/pedrostraydog/Mev/commit/5247987f2a0356c197a79357a32138d54f0ec282",
+      "status": "ok"
+    },
+    {
+      "fullName": "JackG-eth/mev_template",
+      "url": "https://github.com/JackG-eth/mev_template",
+      "lastCommit": "2023-08-19T13:04:38Z",
+      "lastCommitUrl": "https://github.com/JackG-eth/mev_template/commit/1e360610c8b36a01bf0c5e0067fc1b7cd66064d1",
+      "status": "ok"
+    },
+    {
+      "fullName": "JackG-eth/Tracing",
+      "url": "https://github.com/JackG-eth/Tracing",
+      "lastCommit": "2023-08-17T21:35:21Z",
+      "lastCommitUrl": "https://github.com/JackG-eth/Tracing/commit/72292054e6eed083ad93f8633a5b7e09fe825979",
+      "status": "ok"
+    },
+    {
+      "fullName": "solidquant/mev-templates",
+      "url": "https://github.com/solidquant/mev-templates",
+      "lastCommit": "2023-10-31T08:41:22Z",
+      "lastCommitUrl": "https://github.com/solidquant/mev-templates/commit/67c46cca4337f8ba4e781e6ac152ebe2e59dd672",
+      "status": "ok"
+    },
+    {
+      "fullName": "solidquant/evm-tracing-samples",
+      "url": "https://github.com/solidquant/evm-tracing-samples",
+      "lastCommit": "2023-10-12T08:27:34Z",
+      "lastCommitUrl": "https://github.com/solidquant/evm-tracing-samples/commit/3445911b6406deaa27fc5c5293f9f5fb7eb3d0f7",
+      "status": "ok"
+    },
+    {
+      "fullName": "shadow-hq/shadow-starter-pack",
+      "url": "https://github.com/shadow-hq/shadow-starter-pack",
+      "lastCommit": "2023-09-21T20:14:30Z",
+      "lastCommitUrl": "https://github.com/shadow-hq/shadow-starter-pack/commit/96aeaba8ec9ed574188dace1367e59e2b29241bd",
+      "status": "ok"
+    },
+    {
+      "fullName": "parmanuxyz/solidity-analyzer",
+      "url": "https://github.com/parmanuxyz/solidity-analyzer",
+      "lastCommit": "2025-02-25T12:17:07Z",
+      "lastCommitUrl": "https://github.com/parmanuxyz/solidity-analyzer/commit/696ebdaaf166abbfba5c8f24436ec6fcdb3d3b36",
+      "status": "ok"
+    },
+    {
+      "fullName": "bchainhub/foxar",
+      "url": "https://github.com/bchainhub/foxar",
+      "lastCommit": "2026-02-26T17:09:27Z",
+      "lastCommitUrl": "https://github.com/bchainhub/foxar/commit/37622af9e175b0c2769066e98feed00579b5081c",
+      "status": "ok"
+    },
+    {
+      "fullName": "naps62/ethglobal-lisbon",
+      "url": "https://github.com/naps62/ethglobal-lisbon",
+      "lastCommit": "2023-05-13T23:53:01Z",
+      "lastCommitUrl": "https://github.com/naps62/ethglobal-lisbon/commit/e9e5bfb174e62a766b8c5d6a1b54c9336bb01c6e",
+      "status": "ok"
+    },
+    {
+      "fullName": "EnsoBuild/temper",
+      "url": "https://github.com/EnsoBuild/temper",
+      "lastCommit": "2023-12-20T21:55:50Z",
+      "lastCommitUrl": "https://github.com/EnsoBuild/temper/commit/ee12a28c0e3d0610c826c72b0e99ca213aa43e58",
+      "status": "ok"
+    },
+    {
+      "fullName": "shaunstanislauslau/foundry",
+      "url": "https://github.com/shaunstanislauslau/foundry",
+      "lastCommit": "2022-06-18T22:40:08Z",
+      "lastCommitUrl": "https://github.com/shaunstanislauslau/foundry/commit/e4a29157b04ada49d7e21e339b5ed6cf131d58e9",
+      "status": "ok"
+    },
+    {
+      "fullName": "sarvex/foundry",
+      "url": "https://github.com/sarvex/foundry",
+      "lastCommit": "2023-02-05T21:52:55Z",
+      "lastCommitUrl": "https://github.com/sarvex/foundry/commit/b45456717ffae1af65acdc71099f8cb95e6683a0",
+      "status": "ok"
+    },
+    {
+      "fullName": "max-taylor/Chisel-GPT",
+      "url": "https://github.com/max-taylor/Chisel-GPT",
+      "lastCommit": "2023-04-27T01:00:14Z",
+      "lastCommitUrl": "https://github.com/max-taylor/Chisel-GPT/commit/9bffdef9c2d6eca10c822d6c0941f39084833c73",
+      "status": "ok"
+    },
+    {
+      "fullName": "Rjected/gather-blocks",
+      "url": "https://github.com/Rjected/gather-blocks",
+      "lastCommit": "2022-10-06T03:14:53Z",
+      "lastCommitUrl": "https://github.com/Rjected/gather-blocks/commit/b692496f3f7482842afa50adbede459802d8a75c",
+      "status": "ok"
+    },
+    {
+      "fullName": "leonardoalt/fusion",
+      "url": "https://github.com/leonardoalt/fusion",
+      "lastCommit": "2023-05-15T13:51:52Z",
+      "lastCommitUrl": "https://github.com/leonardoalt/fusion/commit/51c12b13d8b40fa953b342d2fad4e9e2b5176bc5",
+      "status": "ok"
+    },
+    {
+      "fullName": "zkonduit/ezkl",
+      "url": "https://github.com/zkonduit/ezkl",
+      "lastCommit": "2026-02-20T14:40:34Z",
+      "lastCommitUrl": "https://github.com/zkonduit/ezkl/commit/e196b111c1bafaa61b92ae431cd3c3fe9371da05",
+      "status": "ok"
+    },
+    {
+      "fullName": "privacy-ethereum/maze",
+      "url": "https://github.com/privacy-ethereum/maze",
+      "lastCommit": "2023-05-02T08:28:21Z",
+      "lastCommitUrl": "https://github.com/privacy-ethereum/maze/commit/1bf92f7ee9fa58ea15086026068b19d94a96724f",
+      "status": "ok"
+    },
+    {
+      "fullName": "paradigmxyz/pyrevm",
+      "url": "https://github.com/paradigmxyz/pyrevm",
+      "lastCommit": "2026-01-28T22:41:41Z",
+      "lastCommitUrl": "https://github.com/paradigmxyz/pyrevm/commit/2da5e2c8750e73f4be520dfc4927ad4ead1c1a55",
+      "status": "ok"
+    },
+    {
+      "fullName": "sea-edge/foundry",
+      "url": "https://github.com/sea-edge/foundry",
+      "lastCommit": "2023-03-27T16:28:41Z",
+      "lastCommitUrl": "https://github.com/sea-edge/foundry/commit/518e8919f93a09497f778843baed797be23a6c2a",
+      "status": "ok"
+    },
+    {
+      "fullName": "marktoda/gaspipe",
+      "url": "https://github.com/marktoda/gaspipe",
+      "lastCommit": "2023-06-16T16:32:59Z",
+      "lastCommitUrl": "https://github.com/marktoda/gaspipe/commit/a145213ccdac517f2653a8fe84d499a62c6c6042",
+      "status": "ok"
+    },
+    {
+      "fullName": "gakonst/narwhal-abci-evm",
+      "url": "https://github.com/gakonst/narwhal-abci-evm",
+      "lastCommit": "2022-07-13T21:16:26Z",
+      "lastCommitUrl": "https://github.com/gakonst/narwhal-abci-evm/commit/72d31a9bea78d6883a38c4ab61b1f926cb135ea7",
+      "status": "ok"
+    },
+    {
+      "fullName": "nhtyy/foundry",
+      "url": "https://github.com/nhtyy/foundry",
+      "lastCommit": "2024-09-22T14:52:20Z",
+      "lastCommitUrl": "https://github.com/nhtyy/foundry/commit/a592f7a9b93c7cc099341e6e9dfee3f2bb0b8748",
+      "status": "ok"
+    },
+    {
+      "fullName": "emo-eth/foundry",
+      "url": "https://github.com/emo-eth/foundry",
+      "lastCommit": "2024-02-08T21:01:14Z",
+      "lastCommitUrl": "https://github.com/emo-eth/foundry/commit/b174c3a4f80938636f18b3c9e49d45e6643f64a9",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xvv/foundry",
+      "url": "https://github.com/0xvv/foundry",
+      "lastCommit": "2025-01-14T12:31:45Z",
+      "lastCommitUrl": "https://github.com/0xvv/foundry/commit/41c6653e2adee0354ba6cdf7233c58294bcea3bf",
+      "status": "ok"
+    },
+    {
+      "fullName": "wiasliaw/foundry",
+      "url": "https://github.com/wiasliaw/foundry",
+      "lastCommit": "2025-05-15T11:04:14Z",
+      "lastCommitUrl": "https://github.com/wiasliaw/foundry/commit/b47cf78425f6d28bae5c90870eacbeea93c1a0e0",
+      "status": "ok"
+    },
+    {
+      "fullName": "aureliusbtc/foundry",
+      "url": "https://github.com/aureliusbtc/foundry",
+      "lastCommit": "2022-04-17T10:17:50Z",
+      "lastCommitUrl": "https://github.com/aureliusbtc/foundry/commit/35d313fec0d4eb410f039e0196ae7984b6ca2e9d",
+      "status": "ok"
+    },
+    {
+      "fullName": "Certora/FoundryIntegration",
+      "url": "https://github.com/Certora/FoundryIntegration",
+      "lastCommit": "2022-04-20T13:23:06Z",
+      "lastCommitUrl": "https://github.com/Certora/FoundryIntegration/commit/0df41089c3605f9c4918a8e9b7652625fbba7c53",
+      "status": "ok"
+    },
+    {
+      "fullName": "ckoopmann/foundry",
+      "url": "https://github.com/ckoopmann/foundry",
+      "lastCommit": "2025-06-17T10:54:30Z",
+      "lastCommitUrl": "https://github.com/ckoopmann/foundry/commit/b515c90b9be9645b844943fc6d54f2304b83f75f",
+      "status": "ok"
+    },
+    {
+      "fullName": "mattsse/defi-bindings",
+      "url": "https://github.com/mattsse/defi-bindings",
+      "lastCommit": "2022-08-14T17:45:54Z",
+      "lastCommitUrl": "https://github.com/mattsse/defi-bindings/commit/28cea0d2c814a1503dce09e39fc9a2cda876e2b7",
+      "status": "ok"
+    },
+    {
+      "fullName": "cassc/foundry",
+      "url": "https://github.com/cassc/foundry",
+      "lastCommit": "2024-06-24T03:54:52Z",
+      "lastCommitUrl": "https://github.com/cassc/foundry/commit/e142238f0af43d0072b795e1c239134c81695c06",
+      "status": "ok"
+    },
+    {
+      "fullName": "Uncommon-Dev/foundry",
+      "url": "https://github.com/Uncommon-Dev/foundry",
+      "lastCommit": "2022-04-05T20:21:34Z",
+      "lastCommitUrl": "https://github.com/Uncommon-Dev/foundry/commit/6130af7d3fd581c22b42d232011fa1576bfc6ac0",
+      "status": "ok"
+    },
+    {
+      "fullName": "grandizzy/foundry",
+      "url": "https://github.com/grandizzy/foundry",
+      "lastCommit": "2026-01-22T18:24:15Z",
+      "lastCommitUrl": "https://github.com/grandizzy/foundry/commit/3b3ae8bc7b1505ad12a32b819687e4a5477765cc",
+      "status": "ok"
+    },
+    {
+      "fullName": "PaulRBerg/foundry",
+      "url": "https://github.com/PaulRBerg/foundry",
+      "lastCommit": "2023-05-28T12:58:57Z",
+      "lastCommitUrl": "https://github.com/PaulRBerg/foundry/commit/50756e510dcc83c2faf4e102d0ca96a2433bb107",
+      "status": "ok"
+    },
+    {
+      "fullName": "definevalues/foundry",
+      "url": "https://github.com/definevalues/foundry",
+      "lastCommit": "2022-03-13T19:02:57Z",
+      "lastCommitUrl": "https://github.com/definevalues/foundry/commit/0f58c52d53be7f05cdf0c5d75491f1fa035eab83",
+      "status": "ok"
+    },
+    {
+      "fullName": "justonelov/foundry",
+      "url": "https://github.com/justonelov/foundry",
+      "lastCommit": "2022-03-11T21:47:40Z",
+      "lastCommitUrl": "https://github.com/justonelov/foundry/commit/9cf315021963407bee808e1aa10a8578abed6ff6",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xKitsune/foundry",
+      "url": "https://github.com/0xKitsune/foundry",
+      "lastCommit": "2025-08-15T13:24:21Z",
+      "lastCommitUrl": "https://github.com/0xKitsune/foundry/commit/575bf62c19fcb50047ee880807947c07076f0798",
+      "status": "ok"
+    },
+    {
+      "fullName": "samparsky/foundry",
+      "url": "https://github.com/samparsky/foundry",
+      "lastCommit": "2024-08-17T15:35:37Z",
+      "lastCommitUrl": "https://github.com/samparsky/foundry/commit/eb9f26aa26fcf87e23d4e413d7388798529d4c17",
+      "status": "ok"
+    },
+    {
+      "fullName": "kevin-fruitful/foundry",
+      "url": "https://github.com/kevin-fruitful/foundry",
+      "lastCommit": "2024-02-23T15:18:51Z",
+      "lastCommitUrl": "https://github.com/kevin-fruitful/foundry/commit/ac802618e15039b31e464ae6d1fe3ee39f87cefd",
+      "status": "ok"
+    },
+    {
+      "fullName": "shuklaayush/foundry",
+      "url": "https://github.com/shuklaayush/foundry",
+      "lastCommit": "2024-03-07T17:45:36Z",
+      "lastCommitUrl": "https://github.com/shuklaayush/foundry/commit/ebb71622b4720908d4b7aa3b82362fbb78984495",
+      "status": "ok"
+    },
+    {
+      "fullName": "Boda805/foundry",
+      "url": "https://github.com/Boda805/foundry",
+      "lastCommit": "2022-02-03T10:51:36Z",
+      "lastCommitUrl": "https://github.com/Boda805/foundry/commit/fe2dbfed620222f806f23f16511c85173480f8d3",
+      "status": "ok"
+    },
+    {
+      "fullName": "DrakeEvans/foundry",
+      "url": "https://github.com/DrakeEvans/foundry",
+      "lastCommit": "2025-01-13T13:43:49Z",
+      "lastCommitUrl": "https://github.com/DrakeEvans/foundry/commit/92fefaf6a138af5357138ef700f02303a61d581f",
+      "status": "ok"
+    },
+    {
+      "fullName": "calldata/foundry",
+      "url": "https://github.com/calldata/foundry",
+      "lastCommit": "2024-09-23T07:59:18Z",
+      "lastCommitUrl": "https://github.com/calldata/foundry/commit/04a92ee1554bd16047628a66bc0d117ab9a3266e",
+      "status": "ok"
+    },
+    {
+      "fullName": "ZeroEkkusu/foundry",
+      "url": "https://github.com/ZeroEkkusu/foundry",
+      "lastCommit": "2022-07-05T10:12:07Z",
+      "lastCommitUrl": "https://github.com/ZeroEkkusu/foundry/commit/4a6d9de2ebd5240f81a727ece9a7bd8ff3838c35",
+      "status": "ok"
+    },
+    {
+      "fullName": "Inphi/foundry",
+      "url": "https://github.com/Inphi/foundry",
+      "lastCommit": "2022-01-25T17:31:22Z",
+      "lastCommitUrl": "https://github.com/Inphi/foundry/commit/5516d50266037c4141034b1cf894fa15b857f21e",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xca11/foundry",
+      "url": "https://github.com/0xca11/foundry",
+      "lastCommit": "2023-09-10T10:05:35Z",
+      "lastCommitUrl": "https://github.com/0xca11/foundry/commit/5cfed63071ef1bb06f90190d2f678f546bfc971c",
+      "status": "ok"
+    },
+    {
+      "fullName": "shawnharmsen/foundry",
+      "url": "https://github.com/shawnharmsen/foundry",
+      "lastCommit": "2024-06-21T22:23:13Z",
+      "lastCommitUrl": "https://github.com/shawnharmsen/foundry/commit/0c3657e3c83f3c0b40ada4956c0f2d9fb3d178eb",
+      "status": "ok"
+    },
+    {
+      "fullName": "sambacha/foundry",
+      "url": "https://github.com/sambacha/foundry",
+      "lastCommit": "2024-05-24T20:22:52Z",
+      "lastCommitUrl": "https://github.com/sambacha/foundry/commit/10f1402b9dc7c4d0fdffd47d5c842cf416f656ea",
+      "status": "ok"
+    },
+    {
+      "fullName": "shekhirin/foundry",
+      "url": "https://github.com/shekhirin/foundry",
+      "lastCommit": "2022-10-21T08:14:31Z",
+      "lastCommitUrl": "https://github.com/shekhirin/foundry/commit/afcfdfae6cc21c80b59408c2eec11a1d71f8f701",
+      "status": "ok"
+    },
+    {
+      "fullName": "Rjected/foundry",
+      "url": "https://github.com/Rjected/foundry",
+      "lastCommit": "2025-07-29T10:17:03Z",
+      "lastCommitUrl": "https://github.com/Rjected/foundry/commit/54d256113bd5ecdc284ee43a5aa968c20b1eb28e",
+      "status": "ok"
+    },
+    {
+      "fullName": "roynalnaruto/dapptools-rs",
+      "url": "https://github.com/roynalnaruto/dapptools-rs",
+      "lastCommit": "2025-10-08T12:34:38Z",
+      "lastCommitUrl": "https://github.com/roynalnaruto/dapptools-rs/commit/dae1a1224a830a737d069b05da7bf98563176427",
+      "status": "ok"
+    }
+  ]
+}

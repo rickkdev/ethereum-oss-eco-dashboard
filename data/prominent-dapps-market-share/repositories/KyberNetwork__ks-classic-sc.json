@@ -1,0 +1,60 @@
+{
+  "repository": "KyberNetwork/ks-classic-sc",
+  "url": "https://github.com/KyberNetwork/ks-classic-sc",
+  "role": "contracts",
+  "protocols": [
+    "KyberSwap"
+  ],
+  "scannedAt": "2026-08-10T14:21:05.074Z",
+  "directPackages": [
+    "npm:@nomiclabs/hardhat-ethers",
+    "npm:@nomiclabs/hardhat-etherscan",
+    "npm:@nomiclabs/hardhat-ganache",
+    "npm:@nomiclabs/hardhat-truffle5",
+    "npm:@nomiclabs/hardhat-web3",
+    "npm:@openzeppelin/contracts",
+    "npm:@openzeppelin/test-helpers",
+    "npm:@uniswap/lib",
+    "npm:@uniswap/v2-core",
+    "npm:@uniswap/v2-periphery",
+    "npm:chai",
+    "npm:chai-as-promised",
+    "npm:chai-bn",
+    "npm:dotenv",
+    "npm:ethers",
+    "npm:hardhat",
+    "npm:hardhat-contract-sizer",
+    "npm:husky",
+    "npm:prettier",
+    "npm:prettier-plugin-solidity",
+    "npm:solhint",
+    "npm:solhint-plugin-prettier",
+    "npm:solidity-coverage",
+    "npm:typescript",
+    "npm:web3",
+    "npm:web3-eth-abi"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": "hardhat.config.js",
+      "foundry": false,
+      "hardhat": true,
+      "text": "require('@nomiclabs/hardhat-truffle5');\nrequire('@nomiclabs/hardhat-ethers');\nrequire('@nomiclabs/hardhat-web3');\nrequire('@nomiclabs/hardhat-etherscan');\nrequire('hardhat-contract-sizer');\nrequire('solidity-coverage');\n\nrequire('dotenv').config();\n\ntask('accounts', 'Prints the list of accounts', async () => {\n  const accounts = await web3.eth.getAccounts();\n\n  for (const account of accounts) {\n    console.log(account);\n  }\n});\n\nmodule.exports = {\n  solidity: {\n    compilers: [\n      {\n        version: '0.6.12',\n        settings: {\n          optimizer: {\n            enabled: true,\n            runs: 999999,\n          },\n        },\n      },\n    ],\n    overrides: {\n      'contracts/periphery/KSRouter02.sol': {\n        version: '0.6.12',\n        settings: {\n          optimizer: {\n            enabled: true,\n            runs: 9999,\n          },\n        },\n      },\n    },\n  },\n  defaultNetwork: 'hardhat',\n  networks: {\n    hardhat: {\n      blockGasLimit: 12500000,\n      accounts: [\n        // 20 accounts with 10^14 ETH each\n        // Addresses:\n        //   0xc783df8a850f42e7f7e57013759c285caa701eb6\n        //   0xead9c93b79ae7c1591b1fb5323bd777e86e150d4\n        //   0xe5904695748fe4a84b40b3fc79de2277660bd1d3\n        //   0x92561f28ec438ee9831d00d1d59fbdc981b762b2\n        //   0x2ffd013aaa7b5a7da93336c2251075202b33fb2b\n        //   0x9fc9c2dfba3b6cf204c37a5f690619772b926e39\n        //   0xfbc51a9582d031f2ceaad3959256596c5d3a5468\n        //   0x84fae3d3cba24a97817b2a18c2421d462dbbce9f\n        //   0xfa3bdc8709226da0da13a4d904c8b66f16c3c8ba\n        //   0x6c365935ca8710200c7595f0a72eb6023a7706cd\n        //   0xd7de703d9bbc4602242d0f3149e5ffcd30eb3adf\n        //   0x532792b73c0c6e7565912e7039c59986f7e1dd1f\n        //   0xea960515f8b4c237730f028cbacf0a28e7f45de0\n        //   0x3d91185a02774c70287f6c74dd26d13dfb58ff16\n        //   0x5585738127d12542a8fd6c71c19d2e4cecdab08a\n        //   0x0e0b5a3f244686cf9e7811754379b9114d42f78b\n        //   0x704cf59b16fd50efd575342b46ce9c5e07076a4a\n        //   0x0a057a7172d0466aef80976d7e8c80647dfd35e3\n        //   0x68dfc526037e9030c8f813d014919cc89e7d4d74\n        //   0x26c43a1d431a4e5ee86cd55ed7ef9edf3641e901\n        {\n          privateKey: '7cdacbed2bb84ba6d76819ef2e9ac18829c6b45d06ae57592e855fa212b4428f',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0xd49743deccbccc5dc7baa8e69e5be03298da8688a15dd202e20f15d5e0e9a9fb',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x23c601ae397441f3ef6f1075dcb0031ff17fb079837beadaf3c84d96c6f3e569',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0xee9d129c1997549ee09c0757af5939b2483d80ad649a0eda68e8b0357ad11131',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x87630b2d1de0fbd5044eb6891b3d9d98c34c8d310c852f98550ba774480e47cc',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x275cc4a2bfd4f612625204a20a2280ab53a6da2d14860c47a9f5affe58ad86d4',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x7f307c41137d1ed409f0a7b028f6c7596f12734b1d289b58099b99d60a96efff',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x2a8aede924268f84156a00761de73998dac7bf703408754b776ff3f873bcec60',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x8b24fd94f1ce869d81a34b95351e7f97b2cd88a891d5c00abc33d0ec9501902e',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b29085',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b29086',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b29087',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b29088',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b29089',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b2908a',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b2908b',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b2908c',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b2908d',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b2908e',\n          balance: '100000000000000000000000000000000',\n        },\n        {\n          privateKey: '0x28d1bfbbafe9d1d4f5a11c3c16ab6bf9084de48d99fbac4058bdfa3c80b2908f',\n          balance: '100000000000000000000000000000000',\n        },\n      ],\n    },\n  },\n  mocha: {\n    enableTimeouts: false,\n  },\n  paths: {\n    sources: './contracts',\n    tests: './test',\n  },\n};\n\nconst INFURA_API_KEY = process.env.INFURA_API_KEY;\nconst PRIVATE_KEY = process.env.PRIVATE_KEY;\nconst MATIC_VIGIL_KEY = process.env.MATIC_VIGIL_KEY;\n\nif (INFURA_API_KEY != undefined && PRIVATE_KEY != undefined) {\n  module.exports.networks.kovan = {\n    url: `https://kovan.infura.io/v3/${INFURA_API_KEY}`,\n    accounts: [PRIVATE_KEY],\n    timeout: 20000,\n  };\n\n  module.exports.networks.rinkeby = {\n    url: `https://rinkeby.infura.io/v3/${INFURA_API_KEY}`,\n    accounts: [PRIVATE_KEY],\n    timeout: 20000,\n  };\n\n  module.exports.networks.ropsten = {\n    url: `https://ropsten.infura.io/v3/${INFURA_API_KEY}`,\n    accounts: [PRIVATE_KEY],\n    timeout: 20000,\n  };\n\n  module.exports.networks.mainnet = {\n    url: `https://mainnet.infura.io/v3/${INFURA_API_KEY}`,\n    accounts: [PRIVATE_KEY],\n    timeout: 20000,\n  };\n}\n\nif (MATIC_VIGIL_KEY != undefined && PRIVATE_KEY != undefined) {\n  module.exports.networks.mumbai = {\n    url: `https://rpc-mumbai.maticvigil.com/v1/${MATIC_VIGIL_KEY}`,\n    accounts: [PRIVATE_KEY],\n    timeout: 20000,\n  };\n  module.exports.networks.matic = {\n    url: `https://rpc-mainnet.maticvigil.com/v1/${MATIC_VIGIL_KEY}`,\n    accounts: [PRIVATE_KEY],\n    timeout: 20000,\n  };\n}\n\nmodule.exports.networks.bsctestnet = {\n  url: `https://data-seed-prebsc-1-s2.binance.org:8545/`,\n  accounts: [PRIVATE_KEY],\n  timeout: 20000,\n};\n\nmodule.exports.networks.bsc = {\n  url: `https://bsc-dataseed1.ninicoin.io/`,\n  accounts: [PRIVATE_KEY],\n  timeout: 20000,\n};\n\nmodule.exports.networks.avaxtestnet = {\n  url: `https://api.avax-test.network/ext/bc/C/rpc`,\n  accounts: [PRIVATE_KEY],\n  timeout: 20000,\n};\n\nmodule.exports.networks.avax = {\n  url: `https://api.avax.network/ext/bc/C/rpc`,\n  accounts: [PRIVATE_KEY],\n  timeout: 20000,\n};\n\nmodule.exports.networks.fantom = {\n  url: `https://rpc.ftm.tools/`,\n  accounts: [PRIVATE_KEY],\n  timeout: 20000,\n};\n\nmodule.exports.networks.arbitrum = {\n  url: 'https://rinkeby.arbitrum.io/rpc',\n  accounts: [PRIVATE_KEY],\n  timeout: 20000,\n};\n\nif (process.env.ETHERSCAN_API_KEY != undefined) {\n  module.exports.etherscan = {\n    // Your API key for Etherscan\n    // Obtain one at https://etherscan.io/\n    apiKey: `${process.env.ETHERSCAN_API_KEY}`,\n  };\n}\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@dynamic-amm/smart-contracts\",\n  \"version\": \"1.0.1\",\n  \"description\": \"This repository has the contracts for the Dynamic AMM protocol.\",\n  \"license\": \"BUSL-1.1\",\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"keywords\": [\n    \"smart-contracts\",\n    \"dynamic-amm\",\n    \"ethereum\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/dynamic-amm/smart-contracts.git\"\n  },\n  \"directories\": {\n    \"test\": \"test\"\n  },\n  \"files\": [\n    \"contracts/interfaces\",\n    \"contracts/libraries\",\n    \"artifacts/contracts/DMMPool.sol/DMMPool.json\",\n    \"artifacts/contracts/DMMFactory.sol/DMMFactory.json\",\n    \"artifacts/contracts/periphery/DMMRouter02.sol/DMMRouter02.json\",\n    \"artifacts/contracts/interfaces/**/*.json\",\n    \"!artifacts/contracts/interfaces/**/*.dbg.json\"\n  ],\n  \"scripts\": {\n    \"compile\": \"yarn hardhat compile && yarn hardhat size-contracts\",\n    \"test\": \"yarn hardhat test --no-compile\",\n    \"solhint\": \"./node_modules/.bin/solhint -f table 'contracts/**/*.sol'\",\n    \"prettier\": \"./node_modules/.bin/prettier --write contracts/\",\n    \"lint\": \"./node_modules/.bin/solhint -f table 'contracts/**/*.sol'\",\n    \"coverage\": \"./coverage.sh\"\n  },\n  \"devDependencies\": {\n    \"@nomiclabs/hardhat-ethers\": \"2.0.0\",\n    \"@nomiclabs/hardhat-etherscan\": \"^2.0.1\",\n    \"@nomiclabs/hardhat-ganache\": \"2.0.0\",\n    \"@nomiclabs/hardhat-truffle5\": \"2.0.0\",\n    \"@nomiclabs/hardhat-web3\": \"2.0.0\",\n    \"@openzeppelin/test-helpers\": \"0.5.6\",\n    \"chai\": \"4.2.0\",\n    \"chai-as-promised\": \"7.1.1\",\n    \"chai-bn\": \"0.2.1\",\n    \"dotenv\": \"8.2.0\",\n    \"hardhat\": \"2.0.3\",\n    \"hardhat-contract-sizer\": \"2.0.2\",\n    \"husky\": \"4.3.0\",\n    \"prettier\": \"2.0.2\",\n    \"prettier-plugin-solidity\": \"1.0.0-alpha.54\",\n    \"solhint\": \"3.2.0\",\n    \"solhint-plugin-prettier\": \"0.0.4\",\n    \"solidity-coverage\": \"0.7.12\",\n    \"typescript\": \"3.9.7\",\n    \"web3\": \"1.2.6\",\n    \"@uniswap/lib\": \"1.1.1\",\n    \"@uniswap/v2-core\": \"1.0.1\",\n    \"@uniswap/v2-periphery\": \"1.1.0-beta.0\",\n    \"ethers\": \"5.0.0\",\n    \"web3-eth-abi\": \"1.2.11\"\n  },\n  \"dependencies\": {\n    \"@openzeppelin/contracts\": \"3.4.1\"\n  }\n}\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/KyberNetwork/ks-classic-sc/dependency-graph/sbom"
+  ],
+  "commitSha": "e557b57d7e4ead84caa2ec039aef280584148116",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 2,
+  "fileLimitReached": false
+}

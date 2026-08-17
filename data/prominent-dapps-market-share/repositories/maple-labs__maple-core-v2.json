@@ -1,0 +1,59 @@
+{
+  "repository": "maple-labs/maple-core-v2",
+  "url": "https://github.com/maple-labs/maple-core-v2",
+  "role": "contracts",
+  "protocols": [
+    "Maple Finance"
+  ],
+  "scannedAt": "2026-08-10T14:20:06.250Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "actions/setup-node",
+    "foundry-rs/foundry-toolchain",
+    "maple-labs/maple-core-v2"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/ci.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: CI\n\non:\n  pull_request:\n  push:\n    branches:\n      - main\n\nenv:\n  BASE_RPC_URL: ${{secrets.BASE_RPC_URL}}\n  ETH_RPC_URL: ${{secrets.ETH_RPC_URL}}\n\n  FOUNDRY_PROFILE: ${{ github.event_name == 'push' && 'production' || 'default' }}\n  FUZZ_PROFILE: ${{ github.event_name == 'push' && 'super_deep' || 'deep' }}\n\njobs:\n  integration-tests:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n      - name: Update submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n      - name: Run integration tests\n        run: ./test.sh -d tests/integration -p $FOUNDRY_PROFILE\n\n  e2e-tests:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n      - name: Update submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n      - name: Run end to end tests\n        run: ./test.sh -d tests/e2e -p $FOUNDRY_PROFILE\n\n  fuzz-tests:\n    runs-on:\n      group: SC-HighMemory\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n      - name: Update submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n      - name: Run fuzz tests\n        run: ./test.sh -t testFuzz -p $FUZZ_PROFILE\n\n  invariant-tests:\n    runs-on:\n        group: SC-HighMemory\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n      - name: Update submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n      - name: Run invariant tests\n        run: ./test.sh -d tests/invariants -p $FUZZ_PROFILE\n\n  scenario-tests:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: \"nightly-0dceb536da7129c8e58b2c30c7059e247467838f\"\n      - name: Install Node\n        uses: actions/setup-node@v4\n      - name: Update submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n      - name: Run Scenarios\n        run: ./scenarios.sh\n\n  protocol-upgrade-tests:\n    runs-on:\n        group: SC-HighMemory\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n      - name: Update submodules\n        run: |\n          git config --global url.\"https://github.com/\".insteadOf \"git@github.com:\"\n          git submodule update --init --recursive\n      - name: Run Protocol Upgrade tests\n        run: ./test.sh -d tests/protocol-upgrade -p $FOUNDRY_PROFILE\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"modules/erc20\"]\n\tpath = modules/erc20\n\turl = git@github.com:maple-labs/erc20.git\n[submodule \"modules/fixed-term-loan\"]\n\tpath = modules/fixed-term-loan\n\turl = git@github.com:maple-labs/fixed-term-loan.git\n[submodule \"modules/fixed-term-loan-manager\"]\n\tpath = modules/fixed-term-loan-manager\n\turl = git@github.com:maple-labs/fixed-term-loan-manager.git\n[submodule \"modules/globals\"]\n\tpath = modules/globals\n\turl = git@github.com:maple-labs/globals-v2.git\n[submodule \"modules/liquidations\"]\n\tpath = modules/liquidations\n\turl = git@github.com:maple-labs/liquidations.git\n[submodule \"modules/pool\"]\n\tpath = modules/pool\n\turl = git@github.com:maple-labs/pool-v2.git\n[submodule \"modules/open-term-loan-manager\"]\n\tpath = modules/open-term-loan-manager\n\turl = git@github.com:maple-labs/open-term-loan-manager.git\n[submodule \"modules/open-term-loan\"]\n\tpath = modules/open-term-loan\n\turl = git@github.com:maple-labs/open-term-loan.git\n[submodule \"modules/forge-std\"]\n\tpath = modules/forge-std\n\turl = git@github.com:foundry-rs/forge-std.git\n[submodule \"modules/address-registry\"]\n\tpath = modules/address-registry\n\turl = git@github.com:maple-labs/address-registry.git\n[submodule \"modules/erc20-helper\"]\n\tpath = modules/erc20-helper\n\turl = git@github.com:maple-labs/erc20-helper.git\n[submodule \"modules/pool-permission-manager\"]\n\tpath = modules/pool-permission-manager\n\turl = git@github.com:maple-labs/pool-permission-manager.git\n[submodule \"modules/withdrawal-manager-cyclical\"]\n\tpath = modules/withdrawal-manager-cyclical\n\turl = git@github.com:maple-labs/withdrawal-manager-cyclical.git\n[submodule \"modules/withdrawal-manager-queue\"]\n\tpath = modules/withdrawal-manager-queue\n\turl = git@github.com:maple-labs/withdrawal-manager-queue.git\n[submodule \"modules/syrup-utils\"]\n\tpath = modules/syrup-utils\n\turl = git@github.com:maple-labs/syrup-utils.git\n[submodule \"modules/strategies\"]\n\tpath = modules/strategies\n\turl = git@github.com:maple-labs/maple-strategies.git\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\ncontracts       = 'contracts'             # The source directory\ntest            = 'tests'                 # The test directory\nlibs            = ['modules']             # A list of library directories\noptimizer       = false                   # Enable or disable the solc optimizer\nverbosity       = 3                       # The verbosity of tests\nblock_timestamp = 1_685_721_539           # Timestamp for tests (non-zero)\ngas_limit       = \"18446744073709551615\"  # Gas limit for tests\nevm_version     = \"cancun\"                # EVM version for tests\n\n[profile.production]\noptimizer      = true  # Enable or disable the solc optimizer\noptimizer_runs = 200   # The number of optimizer runs\n\n[fuzz]\nruns = 100\n\n[invariant]\nruns           = 10     # The number of calls to make in the invariant tests\ndepth          = 100    # The number of times to run the invariant tests\ncall_override  = false  # Override calls\nfail_on_revert = true   # Fail the test if the contract reverts\n\n[profile.mainnet_simulations]\ntest                = 'simulations/mainnet'  # The test directory\nblock_number        = 17386767               # Block number for tests Note: Update in CI when changed\nfork_block_number   = 17386767\nrpc_storage_caching = { chains = [\"mainnet\"], endpoints = \"all\" }\n\n[profile.bytecode_checks]\noptimizer = true               # Enable or disable the solc optimizer\ntest      = 'bytecode-checks'  # The test directory\n\n[profile.shallow.fuzz]\nruns = 20\n\n[profile.deep.fuzz]\noptimizer = true\nruns      = 1_000\n\n[profile.deep.invariant]\noptimizer      = true\nruns           = 10     # The number of times to run the invariant tests\ndepth          = 250    # The number of calls to make in the invariant tests\ncall_override  = false  # Override calls\nfail_on_revert = true   # Fail the test if the contract reverts\n\n[profile.super_deep.fuzz]\noptimizer = true\nruns      = 10_000\n\n[profile.super_deep.invariant]\noptimizer = true\nruns      = 200  # The number of calls to make in the invariant tests\ndepth     = 250  # The number of times to run the invariant tests\n\n[profile.scenarios]\ntest           = 'scenarios'\nfs_permissions = [{ access = \"read\", path = \"./\" }]\nverbosity      = 2\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "f59f30c691fa0b831426d15832ee642f5ce38a42",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "modules/address-registry",
+    "modules/erc20",
+    "modules/erc20-helper",
+    "modules/fixed-term-loan",
+    "modules/fixed-term-loan-manager",
+    "modules/forge-std",
+    "modules/globals",
+    "modules/liquidations",
+    "modules/open-term-loan",
+    "modules/open-term-loan-manager",
+    "modules/pool",
+    "modules/pool-permission-manager",
+    "modules/strategies",
+    "modules/syrup-utils",
+    "modules/withdrawal-manager-cyclical",
+    "modules/withdrawal-manager-queue"
+  ],
+  "matchedFileCount": 3,
+  "fileLimitReached": false
+}

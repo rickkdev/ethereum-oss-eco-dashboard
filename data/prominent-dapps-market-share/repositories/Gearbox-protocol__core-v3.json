@@ -1,0 +1,73 @@
+{
+  "repository": "Gearbox-protocol/core-v3",
+  "url": "https://github.com/Gearbox-protocol/core-v3",
+  "role": "contracts",
+  "protocols": [
+    "Gearbox"
+  ],
+  "scannedAt": "2026-08-10T14:20:26.428Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "amannn/action-semantic-pull-request",
+    "cycjimmy/semantic-release-action",
+    "foundry-rs/foundry-toolchain",
+    "gearbox-protocol/core-v3"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/lint_pr.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Lint PR\n\non:\n  pull_request_target:\n    types: [opened, reopened, edited, synchronize]\n\njobs:\n  main:\n    name: Validate PR title\n    runs-on: ubuntu-latest\n    steps:\n      - uses: amannn/action-semantic-pull-request@v4\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Release\n\non:\n  push:\n    branches: [main, next]\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Install dependencies\n        run: forge install\n\n      - name: Compile contracts\n        run: forge build\n        timeout-minutes: 10\n\n      - name: Semantic Release\n        uses: cycjimmy/semantic-release-action@v3\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n"
+    },
+    {
+      "path": ".github/workflows/test_pr.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Test PR\n\non:\n  pull_request:\n    types: [opened, reopened, synchronize]\n\njobs:\n  tests:\n    name: Run Foundry tests\n    runs-on: ubuntu-latest\n\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Install dependencies\n        run: forge install\n\n      - name: Compile contracts\n        run: forge build\n\n      - name: Run unit tests\n        run: forge test --mt test_U\n        timeout-minutes: 10\n\n      - name: Run integration tests\n        run: forge test --mt test_I\n        timeout-minutes: 10\n\n      - name: Run gas tests\n        run: forge test --mt test_G -vv\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/@gearbox-protocol/sdk-gov\"]\n\tpath = lib/@gearbox-protocol/sdk-gov\n\turl = https://github.com/Gearbox-protocol/sdk-gov\n[submodule \"lib/@1inch/solidity-utils\"]\n\tpath = lib/@1inch/solidity-utils\n\turl = https://github.com/1inch/solidity-utils\n[submodule \"lib/@openzeppelin\"]\n\tpath = lib/@openzeppelin\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsrc = 'contracts'\nlibs = ['lib']\nout = 'out'\nsolc_version = '0.8.23'\nevm_version = 'shanghai'\noptimizer_runs = 1000\nbytecode_hash = 'none'\n\nblock_number = 120000 \nblock_timestamp = 16400000 \ngas_limit = 9223372036854775807 # the gas limit in tests\nblock_base_fee_per_gas = 100\nfs_permissions = [{ access = \"read-write\", path = \"./\"}]\n\n[fuzz]\nmax_test_rejects = 200000\n\n[invariant]\nfail_on_revert = true\nruns = 200\ndepth = 10\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "ds-test/=lib/forge-std/lib/ds-test/src/\nforge-std/=lib/forge-std/src/\n@1inch=lib/@1inch/\n@openzeppelin/=lib/@openzeppelin/\n@gearbox-protocol=lib/@gearbox-protocol/\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "510fc6541c3767ce825929b4c311826fe81d6fa5",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "contracts/test/lib/AddressList.sol",
+    "contracts/test/lib/MultiCallBuilder.sol",
+    "contracts/test/lib/ParseLib.sol",
+    "contracts/test/lib/constants.sol",
+    "contracts/test/lib/helper.sol",
+    "lib/@1inch",
+    "lib/@1inch/solidity-utils",
+    "lib/@gearbox-protocol",
+    "lib/@gearbox-protocol/sdk-gov",
+    "lib/@openzeppelin",
+    "lib/forge-std"
+  ],
+  "matchedFileCount": 6,
+  "fileLimitReached": false
+}

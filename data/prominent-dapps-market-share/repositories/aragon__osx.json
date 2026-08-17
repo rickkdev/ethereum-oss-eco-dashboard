@@ -1,0 +1,124 @@
+{
+  "repository": "aragon/osx",
+  "url": "https://github.com/aragon/osx",
+  "role": "contracts",
+  "protocols": [
+    "Aragon"
+  ],
+  "scannedAt": "2026-08-10T14:20:44.664Z",
+  "directPackages": [
+    "npm:typescript"
+  ],
+  "sbomPackages": [
+    "actions/checkout",
+    "aragon/osx",
+    "extractions/setup-just",
+    "foundry-rs/foundry-toolchain",
+    "oven-sh/setup-bun",
+    "typescript"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/check-artifacts.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Generated artifacts in sync\n\n# This workflow validates that auto-generated content committed to the repo\n# is in sync with its sources:\n#  - docs/modules/api/         ← forge-doc Asciidoc (consumed by aragon/developer-portal)\n#  - npm-artifacts/src/abi.ts  ← extracted ABIs (shipped via @aragon/osx-artifacts)\n#\n# If a PR changes a contract but forgets to regenerate either, CI fails with\n# a clear message telling the contributor what to run.\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    paths:\n      - 'src/**'\n      - 'scripts/build-docs.py'\n      - 'foundry.toml'\n      - 'remappings.txt'\n      - 'docs/**'\n      - 'npm-artifacts/prepare-abi.sh'\n\njobs:\n  check:\n    name: Generated artifacts\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          submodules: recursive\n          persist-credentials: false\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: v1.5.0\n\n      - name: Install just\n        uses: extractions/setup-just@v2\n\n      - name: Build docs\n        run: just build-docs main\n\n      - name: Verify docs are committed in sync\n        run: |\n          if ! git diff --exit-code -- docs/modules/api/; then\n            echo \"::error::Generated API docs are out of date.\"\n            echo \"::error::Run \\`just build-docs\\` locally and commit the diff.\"\n            exit 1\n          fi\n\n      - name: Verify ABI is in sync with contracts\n        run: |\n          (cd npm-artifacts && just abi)\n          if ! git diff --exit-code -- npm-artifacts/src/abi.ts; then\n            echo \"::error::npm-artifacts/src/abi.ts is out of date.\"\n            echo \"::error::Run 'just abi' from npm-artifacts/ locally and commit the diff.\"\n            exit 1\n          fi\n"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Release\n\n# Releases @aragon/osx-artifacts.\n#\n# Flow:\n# 1. A PR bumps `npm-artifacts/package.json#version`.\n# 2. On merge to main, this workflow runs.\n# 3. If the version is new (no tag `vX.Y.Z` yet), it builds, tags, pushes the\n#    tag, and publishes to NPM. Otherwise it exits cleanly.\n\non:\n  push:\n    branches: [main]\n    paths: ['npm-artifacts/package.json']\n\npermissions:\n  contents: write    # to push the tag\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          fetch-tags: true                     # need existing tags for the version-already-released check\n          submodules: recursive\n          persist-credentials: true            # needed to push the tag\n\n      - uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: v1.5.0\n      - uses: extractions/setup-just@v2\n      - uses: oven-sh/setup-bun@v2\n      - run: sudo apt-get update && sudo apt-get install -y jq\n\n      - name: Resolve version + skip flag\n        id: meta\n        run: |\n          set -euo pipefail\n          version=$(jq -r '.version' npm-artifacts/package.json)\n          [[ \"$version\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-z0-9]+(\\.[0-9]+)?)?$ ]] || { echo \"::error::Bad semver in package.json: $version\"; exit 1; }\n          tag=\"v$version\"\n\n          if git rev-parse \"$tag\" >/dev/null 2>&1; then\n            echo \"Tag $tag already exists — version is unchanged or was previously released. Skipping.\"\n            echo \"skip=true\" >> \"$GITHUB_OUTPUT\"\n            exit 0\n          fi\n          echo \"skip=false\" >> \"$GITHUB_OUTPUT\"\n          echo \"tag=$tag\" >> \"$GITHUB_OUTPUT\"\n\n      - name: Build\n        if: steps.meta.outputs.skip != 'true'\n        run: cd npm-artifacts && just build\n\n      - name: Tag\n        if: steps.meta.outputs.skip != 'true'\n        run: |\n          git tag \"${{ steps.meta.outputs.tag }}\"\n          git push origin \"${{ steps.meta.outputs.tag }}\"\n\n      - name: Publish to NPM\n        if: steps.meta.outputs.skip != 'true'\n        env:\n          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}\n        run: cd npm-artifacts && bun publish --access public\n"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: CI\n\npermissions: {}\n\n# Triggers are arranged so each commit produces exactly one CI run:\n# - push to main always runs (post-merge or direct push)\n# - pull_request events always run (PRs always have CI before merge)\n# - feature-branch pushes outside a PR don't trigger anything\non:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\n\nenv:\n  FOUNDRY_PROFILE: ci\n\njobs:\n  check:\n    name: Foundry project\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          persist-credentials: false\n          submodules: recursive\n          # Full history so the pinned v1.0.0 / v1.3.0 commits resolve for the\n          # upgrade-regression worktrees below.\n          fetch-depth: 0\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: v1.5.0\n\n      - name: Show Forge version\n        run: forge --version\n\n      # TODO: re-enable after main lands; one-shot `forge fmt` to follow.\n      # Disabled now to preserve byte-identical audited Solidity.\n      # - name: Run Forge fmt\n      #   run: forge fmt --check\n\n      - name: Run Forge build\n        run: forge build --sizes\n\n      - name: Run Forge tests\n        run: forge test -vvv --no-match-path '**/fork/**'\n\n      # The upgrade-regression suite lives in a separate dir (test-upgrade/) run\n      # under the `upgrade` profile, against historical source pinned as git\n      # worktrees. Mirrors `just test-upgrade-setup` without needing `just`.\n      - name: Set up historical worktrees\n        run: |\n          git worktree add lib/osx-v1.0.0 c2b9d23a96654e81f22fbf91e6f334ef26a370af\n          git worktree add lib/osx-v1.3.0 6f35a85f6159ae62c68776c5cff57d4e8cfe1549\n\n      - name: Run upgrade-regression tests\n        run: FOUNDRY_PROFILE=upgrade forge test -vvv\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n[submodule \"lib/openzeppelin-contracts-upgradeable\"]\n\tpath = lib/openzeppelin-contracts-upgradeable\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable\n[submodule \"lib/ens-contracts\"]\n\tpath = lib/ens-contracts\n\turl = https://github.com/ensdomains/ens-contracts\n[submodule \"lib/just-foundry\"]\n\tpath = lib/just-foundry\n\turl = https://github.com/aragon/just-foundry\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsrc = \"src\"\ntest = \"test\"\nscript = \"scripts\"\nout = \"out\"\nlibs = [\"lib\"]\nsolc = \"0.8.17\"\noptimizer = true\noptimizer-runs = 2000\nextra_output = [\"storageLayout\"]\n# Allow forge scripts to write to ./deployments/ (deployment JSON outputs).\nfs_permissions = [{ access = \"write\", path = \"./deployments\" }]\n\n[profile.ci]\nfuzz = { runs = 512 }\n\n# Opt-in profile for the DAO upgrade test (v1.0.0 → v1.3.0 → v1.4.0).\n# Historic sources are git worktrees at `lib/osx-v{1.0.0,1.3.0}`; run\n# `just test-upgrade-setup` once to create them\n[profile.upgrade]\ntest = \"test-upgrade\"\n"
+    },
+    {
+      "path": "npm-artifacts/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@aragon/osx-artifacts\",\n  \"version\": \"1.5.0\",\n  \"description\": \"The ABI definitions and addresses for Aragon OSx\",\n  \"typings\": \"dist/index.d.ts\",\n  \"main\": \"dist/index.js\",\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"files\": [\n    \"dist\"\n  ],\n  \"scripts\": {},\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/aragon/osx\"\n  },\n  \"author\": \"Aragon X\",\n  \"license\": \"AGPL-3.0-or-later\",\n  \"bugs\": {\n    \"url\": \"https://github.com/aragon/osx/issues\"\n  },\n  \"homepage\": \"https://github.com/aragon/osx/tree/main/npm-artifacts#readme\",\n  \"devDependencies\": {\n    \"typescript\": \"^5.7.3\"\n  }\n}\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/\n@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/\n@ensdomains/ens-contracts/=lib/ens-contracts/\nforge-std/=lib/forge-std/src/\n@aragon/osx-commons-contracts/src/=src/common/\n@aragon/osx-v1.0.0/=lib/osx-v1.0.0/packages/contracts/src/\n@aragon/osx-v1.3.0/=lib/osx-v1.3.0/packages/contracts/src/\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "f7c7508f4ceb2b685ee037ffe87df17340fc4aef",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "docs/modules/ROOT",
+    "docs/modules/ROOT/images",
+    "docs/modules/ROOT/images/aragon-os-framework-overview.drawio.svg",
+    "docs/modules/ROOT/images/aragon-os-infrastructure-core-overview.drawio.svg",
+    "docs/modules/ROOT/images/dao-plugin.drawio.svg",
+    "docs/modules/ROOT/images/plugin-installation.drawio.svg",
+    "docs/modules/ROOT/images/plugin-repo-overview.drawio.svg",
+    "docs/modules/ROOT/images/plugin-uninstallation.drawio.svg",
+    "docs/modules/ROOT/images/plugin-update.drawio.svg",
+    "docs/modules/ROOT/images/plugin-version.drawio.svg",
+    "docs/modules/ROOT/images/what_is_a_plugin.png",
+    "docs/modules/ROOT/nav.adoc",
+    "docs/modules/ROOT/pages",
+    "docs/modules/ROOT/pages/core",
+    "docs/modules/ROOT/pages/core/actions.adoc",
+    "docs/modules/ROOT/pages/core/dao.adoc",
+    "docs/modules/ROOT/pages/core/index.adoc",
+    "docs/modules/ROOT/pages/core/permissions.adoc",
+    "docs/modules/ROOT/pages/core/plugins.adoc",
+    "docs/modules/ROOT/pages/framework",
+    "docs/modules/ROOT/pages/framework/dao-factory-registry.adoc",
+    "docs/modules/ROOT/pages/framework/ens-registrar.adoc",
+    "docs/modules/ROOT/pages/framework/index.adoc",
+    "docs/modules/ROOT/pages/framework/plugin-repos.adoc",
+    "docs/modules/ROOT/pages/framework/plugin-setup-processor.adoc",
+    "docs/modules/ROOT/pages/framework/repo-factory-registry.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin",
+    "docs/modules/ROOT/pages/guide-develop-plugin/design-your-plugin.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin/follow-best-practices.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin/index.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin/publishing-plugin.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin/upgrade-plugin.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin/write-plugin-contract.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin/write-plugin-setup-contract.adoc",
+    "docs/modules/ROOT/pages/guide-develop-plugin/write-upgradeable-plugin.adoc",
+    "docs/modules/ROOT/pages/guide-set-up-dao",
+    "docs/modules/ROOT/pages/guide-set-up-dao/custom-permission-condition.adoc",
+    "docs/modules/ROOT/pages/guide-set-up-dao/execute-actions.adoc",
+    "docs/modules/ROOT/pages/guide-set-up-dao/index.adoc",
+    "docs/modules/ROOT/pages/guide-set-up-dao/keep-dao-safe.adoc",
+    "docs/modules/ROOT/pages/guide-set-up-dao/manage-dao-plugins.adoc",
+    "docs/modules/ROOT/pages/guide-set-up-dao/upgrade-dao.adoc",
+    "docs/modules/ROOT/pages/index.adoc",
+    "docs/modules/api",
+    "docs/modules/api/nav.adoc",
+    "docs/modules/api/pages",
+    "docs/modules/api/pages/core.adoc",
+    "docs/modules/api/pages/framework.adoc",
+    "lib/ens-contracts",
+    "lib/forge-std",
+    "lib/just-foundry",
+    "lib/openzeppelin-contracts",
+    "lib/openzeppelin-contracts-upgradeable"
+  ],
+  "matchedFileCount": 7,
+  "fileLimitReached": false
+}

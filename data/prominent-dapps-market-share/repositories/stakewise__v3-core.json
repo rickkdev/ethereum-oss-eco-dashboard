@@ -1,0 +1,91 @@
+{
+  "repository": "stakewise/v3-core",
+  "url": "https://github.com/stakewise/v3-core",
+  "role": "contracts",
+  "protocols": [
+    "StakeWise"
+  ],
+  "scannedAt": "2026-08-10T14:20:14.469Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "actions/github-script",
+    "actions/setup-python",
+    "foundry-rs/foundry-toolchain",
+    "stakewise/v3-core"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/coverage.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: code coverage\n\non:\n  pull_request:\n\njobs:\n  comment-forge-coverage:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      pull-requests: write\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n        with:\n          submodules: recursive\n\n      - name: Install foundry\n        uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10\n        with:\n          version: v1.5.1\n\n      - name: Run forge coverage\n        id: coverage\n        run: |\n          {\n          echo 'COVERAGE<<EOF'\n          echo \"| File | % Lines | % Statements | % Branches | % Funcs |\"\n          echo \"|------|---------|--------------|------------|---------|\"\n          forge coverage --skip script --no-match-coverage \"(keeper|mocks|test|script|VaultsRegistry|DepositDataRegistry)\" 2>/dev/null | \n            grep '^|' | \n            grep -v 'test/' | \n            grep -v '^|--' | \n            grep -v 'File' |\n            sed 's/-*+//g'\n          echo EOF\n          } >> \"$GITHUB_OUTPUT\"\n        env:\n          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n          GNOSIS_RPC_URL: ${{ secrets.GNOSIS_RPC_URL }}\n          TEST_SKIP_SNAPSHOTS: true\n          TEST_USE_FORK_VAULTS: false\n\n      - name: Check coverage is updated\n        uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410\n        with:\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          script: |\n            const fs = require('fs');\n            const file = \"coverage.txt\"\n            if(!fs.existsSync(file)) {\n              console.log(\"Nothing to check\");\n              return\n            }\n            const currentCoverage = fs.readFileSync(file, \"utf8\").trim();\n            const newCoverage = (`${{ steps.coverage.outputs.COVERAGE }}`).trim();\n            if (newCoverage != currentCoverage) {\n              core.setFailed(`Code coverage not updated. Run : forge coverage | grep '^|' | grep -v 'test/'  > coverage.txt`);\n            }\n\n      - name: Comment on PR\n        id: comment\n        uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410\n        with:\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          script: |\n            const {data: comments} = await github.rest.issues.listComments({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                issue_number: context.issue.number,\n              })\n\n            const botComment = comments.find(comment => comment.user.id === 41898282)\n\n            const output = `${{ steps.coverage.outputs.COVERAGE }}`;\n            const commentBody = `Forge code coverage:\\n${output}\\n`;\n\n            if (botComment) {\n              github.rest.issues.updateComment({\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                comment_id: botComment.id,\n                body: commentBody\n              })\n            } else {\n              github.rest.issues.createComment({\n                issue_number: context.issue.number,\n                owner: context.repo.owner,\n                repo: context.repo.repo,\n                body: commentBody\n              });\n            }\n"
+    },
+    {
+      "path": ".github/workflows/lint.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Lint\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n\njobs:\n  run-linters:\n    name: Run linters\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Check out Git repository\n        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10\n        with:\n          version: v1.5.1\n\n      - name: Lint\n        run: forge fmt --check\n"
+    },
+    {
+      "path": ".github/workflows/slither.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Slither\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n\njobs:\n  slither:\n    name: Slither analysis\n    runs-on: ubuntu-latest\n\n    steps:\n      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10\n        with:\n          version: v1.5.1\n\n      - name: Setup Python\n        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405\n        with:\n          python-version: '3.10'\n\n      - name: Install pip3\n        run: |\n          python -m pip install --upgrade pip\n\n      - name: Install Slither\n        run: |\n          pip3 install slither-analyzer\n\n      - name: Build\n        run: forge compile --skip test\n\n      - name: Run Slither\n        run: |\n          slither --fail-high --skip-clean .\n"
+    },
+    {
+      "path": ".github/workflows/test-fork.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Tests\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n\njobs:\n  forge-fork-tests:\n    name: Forge Fork Tests\n    runs-on: ubuntu-latest\n\n    steps:\n      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10\n        with:\n          version: v1.5.1\n\n      - name: Run tests\n        run: forge test --isolate -vvv\n        env:\n          FORGE_SNAPSHOT_CHECK: false\n          TEST_USE_FORK_VAULTS: true\n          TEST_SKIP_SNAPSHOTS: true\n          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n          GNOSIS_RPC_URL: ${{ secrets.GNOSIS_RPC_URL }}\n          FOUNDRY_PROFILE: test\n"
+    },
+    {
+      "path": ".github/workflows/test.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Tests\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n\njobs:\n  forge-tests:\n    name: Forge Tests\n    runs-on: ubuntu-latest\n\n    steps:\n      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10\n        with:\n          version: v1.5.1\n\n      - name: Run tests\n        run: forge test --isolate --gas-snapshot-check=true -vvv\n        env:\n          TEST_USE_FORK_VAULTS: false\n          TEST_SKIP_SNAPSHOTS: false\n          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}\n          GNOSIS_RPC_URL: ${{ secrets.GNOSIS_RPC_URL }}\n          FOUNDRY_PROFILE: test\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/openzeppelin-contracts-upgradeable\"]\n\tpath = lib/openzeppelin-contracts-upgradeable\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsrc = 'contracts'\nfs_permissions = [{ access = \"read-write\", path = \"./deployments\"}]\nsolc = \"0.8.26\"\nevm_version = \"cancun\"\noptimizer = true\noptimizer_runs = 200\nvia_ir = true\nffi = true\nbytecode_hash = 'none'\n\n[lint]\nlint_on_build = false\n\n[profile.test]\nvia_ir = false\n\n[profile.gnosis]\noptimizer_runs = 120\n\n[rpc_endpoints]\nmainnet = \"${MAINNET_RPC_URL}\"\nhoodi = \"${HOODI_RPC_URL}\"\nchiado = \"${CHIADO_RPC_URL}\"\ngnosis = \"${GNOSIS_RPC_URL}\"\n\n[etherscan]\nmainnet = { key = \"${ETHERSCAN_API_KEY}\" }\nhoodi = { key = \"${ETHERSCAN_API_KEY}\", chain = 560048, url = \"https://api-hoodi.etherscan.io/api\" }\nchiado = { key = \"${GNOSISSCAN_API_KEY}\" }\ngnosis = { key = \"${GNOSISSCAN_API_KEY}\" }\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@openzeppelin/contracts/=lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/\n@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/"
+    }
+  ],
+  "errors": [],
+  "commitSha": "fc70cbe1b3d41bc5f78434830d837aa270ca33bc",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "contracts/vaults/modules/VaultAdmin.sol",
+    "contracts/vaults/modules/VaultBlocklist.sol",
+    "contracts/vaults/modules/VaultEnterExit.sol",
+    "contracts/vaults/modules/VaultEthStaking.sol",
+    "contracts/vaults/modules/VaultFee.sol",
+    "contracts/vaults/modules/VaultGnoStaking.sol",
+    "contracts/vaults/modules/VaultImmutables.sol",
+    "contracts/vaults/modules/VaultMev.sol",
+    "contracts/vaults/modules/VaultOsToken.sol",
+    "contracts/vaults/modules/VaultState.sol",
+    "contracts/vaults/modules/VaultSubVaults.sol",
+    "contracts/vaults/modules/VaultToken.sol",
+    "contracts/vaults/modules/VaultValidators.sol",
+    "contracts/vaults/modules/VaultVersion.sol",
+    "contracts/vaults/modules/VaultWhitelist.sol",
+    "lib/forge-std",
+    "lib/openzeppelin-contracts-upgradeable"
+  ],
+  "matchedFileCount": 8,
+  "fileLimitReached": false
+}

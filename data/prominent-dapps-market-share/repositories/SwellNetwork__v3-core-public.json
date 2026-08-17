@@ -1,0 +1,30 @@
+{
+  "repository": "SwellNetwork/v3-core-public",
+  "url": "https://github.com/SwellNetwork/v3-core-public",
+  "role": "contracts",
+  "protocols": [
+    "Swell"
+  ],
+  "scannedAt": "2026-08-10T14:20:26.410Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "swellnetwork/v3-core-public"
+  ],
+  "evidenceFiles": [],
+  "errors": [],
+  "commitSha": "5827c4f1294b00f2939e582b1d3ac448f87fa218",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "contracts/lrt/contracts/vendors/AggregatorV3Interface.sol",
+    "contracts/lrt/contracts/vendors/EigenLayer.sol",
+    "contracts/lrt/contracts/vendors/IDepositContract.sol",
+    "contracts/lrt/contracts/vendors/IPoRAddresses.sol",
+    "contracts/lrt/contracts/vendors/IRateProvider.sol",
+    "contracts/lst/contracts/vendors/AggregatorV3Interface.sol",
+    "contracts/lst/contracts/vendors/IDepositContract.sol",
+    "contracts/lst/contracts/vendors/IPoRAddresses.sol",
+    "contracts/lst/contracts/vendors/IRateProvider.sol"
+  ],
+  "matchedFileCount": 0,
+  "fileLimitReached": false
+}

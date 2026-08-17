@@ -1,0 +1,56 @@
+{
+  "repository": "euler-xyz/ethereum-vault-connector",
+  "url": "https://github.com/euler-xyz/ethereum-vault-connector",
+  "role": "contracts",
+  "protocols": [
+    "Euler"
+  ],
+  "scannedAt": "2026-08-10T14:20:58.461Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "euler-xyz/ethereum-vault-connector",
+    "foundry-rs/foundry-toolchain"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/checkrules.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: checkrules\n\non:\n  push:\n    branches:\n      - certora\n  pull_request:\n\njobs:\n  checkrules:\n    name: Run Certora prover on all configs\n    runs-on: ubuntu-latest\n    concurrency:\n      group: ${{ github.workflow }}-${{ github.ref }}\n      cancel-in-progress: true\n    steps:\n      - uses: actions/checkout@v3\n        with:\n          submodules: recursive\n\n      - name: setup cvt\n        run: |\n          pip install certora-cli\n          echo \"`pwd`/.github/executables\" >> $GITHUB_PATH\n\n      - name: run certora prover on conf files\n        run: .github/executables/checkAllSpecs\n        env:\n          CERTORAKEY: ${{ secrets.CERTORAKEY }}\n"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: test\n\non:\n  push:\n      branches:\n          - master\n  pull_request:\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n        - uses: actions/checkout@v3\n          with:\n              submodules: recursive\n\n        - name: Install foundry\n          uses: foundry-rs/foundry-toolchain@v1\n          with:\n              version: nightly\n\n        - name: Run foundry build\n          run: |\n              forge --version\n              forge build\n          id: build\n\n  lint-check:\n      runs-on: ubuntu-latest\n      needs: build\n      steps:\n          - uses: actions/checkout@v3\n            with:\n                submodules: recursive\n          - uses: foundry-rs/foundry-toolchain@v1\n            with:\n                version: nightly-c99854277c346fa6de7a8f9837230b36fd85850e\n\n          - name: Run foundry fmt check\n            run: |\n                forge fmt --check\n            id: fmt\n\n  test:\n      runs-on: ubuntu-latest\n      needs: lint-check\n      steps:\n          - uses: actions/checkout@v3\n            with:\n                submodules: recursive\n          - uses: foundry-rs/foundry-toolchain@v1\n            with:\n                version: nightly-c99854277c346fa6de7a8f9837230b36fd85850e\n          - name: Run foundry tests\n            # --ast tests enables inline configs to work https://github.com/foundry-rs/foundry/issues/7310#issuecomment-1978088200\n            run: |\n                forge test -vvv --gas-report --ast \n            id: test\n\n  coverage:\n      runs-on: ubuntu-latest\n      needs: lint-check\n      steps:\n          - uses: actions/checkout@v3\n            with:\n                submodules: recursive\n          - uses: foundry-rs/foundry-toolchain@v1\n            with:\n                version: nightly-c99854277c346fa6de7a8f9837230b36fd85850e\n          - name: Run foundry coverage\n            run: |\n                FOUNDRY_PROFILE=coverage forge coverage --report summary\n            id: coverage\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/OpenZeppelin/openzeppelin-contracts\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsrc = \"src\"\nout = \"out\"\nlibs = [\"lib\"]\nsolc = \"0.8.24\"\noptimizer_runs = 10000\nignored_error_codes = [\"unreachable\"]\ngas_reports = [\n    \"EthereumVaultConnector\"\n]\nremappings = [\n    \"forge-std/=lib/forge-std/src/\",\n    \"openzeppelin/=lib/openzeppelin-contracts/contracts\"\n]\n\n\n[profile.default.fuzz]\nmax_test_rejects = 1_000_000\nseed = \"0xee1d0f7d9556539a9c0e26aed5e63555\"\nruns = 1000\n\n[profile.default.invariant]\ncall_override = false # Override unsafe external calls to perform reentrancy checks\ndepth = 20\nruns = 1000\n\n\n[profile.default.fmt]\nline_length = 120\ntab_width = 4\nbracket_spacing = false\nint_types = \"long\"\nmultiline_func_header = \"params_first\"\nquote_style = \"double\"\nnumber_underscore = \"preserve\"\noverride_spacing = true\nwrap_comments = true\nignore = [\n    \"test/evc/EthereumVaultConnectorScribble.sol\"\n]\n\n\n[profile.default.doc]\nout = \"forgedoc\"\ntitle = \"Ethereum Vault Connector (EVC)\"\nrepository = \"https://github.com/euler-xyz/ethereum-vault-connector\"\n\n\n[profile.smt.model_checker]\nengine = \"chc\"\ntimeout = 100_000\ncontracts = {\"./src/EthereumVaultConnector.sol\" = [\"EthereumVaultConnector\"]}\ninvariants = [\"contract\", \"reentrancy\"]\ntargets = [\n    \"assert\",\n    \"constantCondition\",\n    \"divByZero\",\n    \"outOfBounds\",\n    \"overflow\",\n    \"underflow\",\n]\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"ethereum-vault-connector\",\n  \"version\": \"1.0.0\",\n  \"main\": \"index.js\",\n  \"repository\": \"https://github.com/euler-xyz/ethereum-vault-connector.git\",\n  \"author\": \"Euler Labs\",\n  \"license\": \"GPL-2.0-or-later\",\n  \"scripts\": {},\n  \"dependencies\": {},\n  \"devDependencies\": {}\n}\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "b9d557a8ebcd3db1fbeef4aa60282aa4059a7bbf",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/forge-std",
+    "lib/openzeppelin-contracts"
+  ],
+  "matchedFileCount": 5,
+  "fileLimitReached": false
+}

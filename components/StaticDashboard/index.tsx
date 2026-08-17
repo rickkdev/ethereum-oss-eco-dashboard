@@ -1,14 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
-
 import dynamic from "next/dynamic";
-import CommitSquaresChart from "./CommitSquareChart";
 import { DependenciesBarChart } from "./DependenciesBarChart";
-import LightDashboard from "./LightDashboard";
 import RankInsights from "./RankInsights";
-import TeamsActivityChart from "./TeamsActivityChart";
-import TeamsAndUsersActivityChart from "./TeamsAndUsersActivityChart";
 import TopDevelopersChart from "./TopDevelopersChart";
 import TopDevelopersByStarsChart from "./TopDevelopersByStarsChart";
 import TopRepositoriesChart from "./TopRepositoriesChart";
@@ -20,64 +14,20 @@ import Top50DevelopersByStarsTable from "./Top50DevelopersByStarsTable";
 import Top50RepositoriesTable from "./Top50RepositoriesTable";
 import Top50StarredRepositoriesTable from "./Top50StarredRepositoriesTable";
 import LanguageDistributionChart from "./LanguageDistributionChart";
+import DeveloperToolsCatalog from "./DeveloperToolsCatalog";
+import ToolEvidenceTable from "./ToolEvidenceTable";
+import ProminentDappsMarketShare from "./ProminentDappsMarketShare";
 
 const UsersMap = dynamic(() => import("./UsersMap"), {
   ssr: false,
 });
 
-const getMonths = (avgListEvaluationEndTime?: null | number) => {
-  const mostRecentMonth = avgListEvaluationEndTime
-    ? new Date(avgListEvaluationEndTime).toISOString().slice(0, 7)
-    : new Date().toISOString().slice(0, 7);
-  const getLast12Months = (mostRecentMonth: string) => {
-    const lastMonth = new Date(mostRecentMonth);
-    const months = [];
-    for (let i = 0; i < 12; i++) {
-      months.push(
-        new Date(lastMonth.getFullYear(), lastMonth.getMonth() - i, 1)
-          .toISOString()
-          .slice(0, 7)
-      );
-    }
-    return months.reverse();
-  };
-  const months = getLast12Months(mostRecentMonth);
-  return months;
-};
-
 export default function Dashboard() {
-  const avgListEvaluationEndTime = useMemo(() => Date.now(), []);
-  const months = getMonths(avgListEvaluationEndTime);
-
   const usersLocations = Data.usersLocations;
   return (
     <div className="space-y-6 sm:space-y-8 px-2 sm:px-4 md:px-6">
       <RankInsights />
-      <TeamsAndUsersActivityChart
-        title={`Monthly Active Developers`}
-        months={months}
-      />
-      <TeamsActivityChart title={`Monthly Active Teams`} months={months} />
-      <CommitSquaresChart
-        commitSquares={
-          Data.commitSquares as Record<
-            string,
-            Record<string, { count: number; percentage: number }>
-          >
-        }
-        months={months}
-      />
-      <DependenciesBarChart
-        dependencies={Data.topDependencies.map((elem) => {
-          return {
-            dependency_name: elem.dependency_name,
-            count: parseInt(elem.count.toString()),
-          };
-        })}
-        title="Top Dependencies"
-        description="Showing the top dependencies found in this list by repositories using them"
-        top={50}
-      />
+      <ProminentDappsMarketShare />
       <DependenciesBarChart
         dependencies={Data.topBlockchains.map((elem) => {
           return {
@@ -169,6 +119,8 @@ export default function Dashboard() {
         )}
       /> */}
       </div>
+      <ToolEvidenceTable />
+      <DeveloperToolsCatalog />
     </div>
   );
 }

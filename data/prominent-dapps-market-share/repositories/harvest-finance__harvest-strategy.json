@@ -1,0 +1,58 @@
+{
+  "repository": "harvest-finance/harvest-strategy",
+  "url": "https://github.com/harvest-finance/harvest-strategy",
+  "role": "contracts",
+  "protocols": [
+    "Harvest Finance"
+  ],
+  "scannedAt": "2026-08-10T14:20:27.779Z",
+  "directPackages": [
+    "npm:@nomiclabs/hardhat-ethers",
+    "npm:@nomiclabs/hardhat-etherscan",
+    "npm:@nomiclabs/hardhat-truffle5",
+    "npm:@nomiclabs/hardhat-waffle",
+    "npm:@nomiclabs/hardhat-web3",
+    "npm:@openzeppelin/contracts",
+    "npm:@openzeppelin/contracts-ethereum-package",
+    "npm:@openzeppelin/test-helpers",
+    "npm:@openzeppelin/upgrades",
+    "npm:hardhat",
+    "npm:hardhat-gas-reporter",
+    "npm:prompt"
+  ],
+  "sbomPackages": [
+    "hardhat",
+    "hardhat-gas-reporter",
+    "harvest-finance/harvest-strategy",
+    "nomiclabs/hardhat-ethers",
+    "nomiclabs/hardhat-etherscan",
+    "nomiclabs/hardhat-truffle5",
+    "nomiclabs/hardhat-waffle",
+    "nomiclabs/hardhat-web3",
+    "openzeppelin/contracts",
+    "openzeppelin/contracts-ethereum-package",
+    "openzeppelin/test-helpers",
+    "openzeppelin/upgrades",
+    "prompt"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "hardhat.config.js",
+      "foundry": false,
+      "hardhat": true,
+      "text": "require(\"@nomiclabs/hardhat-waffle\");\nrequire(\"@nomiclabs/hardhat-etherscan\");\nrequire(\"@nomiclabs/hardhat-truffle5\");\nrequire(\"@nomiclabs/hardhat-ethers\");\nrequire(\"hardhat-gas-reporter\");\n\nconst keys = require('./dev-keys.json');\n\n/**\n * @type import('hardhat/config').HardhatUserConfig\n */\nmodule.exports = {\n  defaultNetwork: \"hardhat\",\n  networks: {\n    hardhat: {\n      accounts: {\n        mnemonic: keys.mnemonic,\n      },\n      allowUnlimitedContractSize: true,\n      forking: {\n        //url: \"https://mainnet.infura.io/v3/\" + keys.infuraKey,\n        url: \"https://eth-mainnet.alchemyapi.io/v2/\" + keys.alchemyKeyMainnet,\n        // blockNumber: 13984950, // <-- edit here\n      },\n    },\n    mainnet: {\n      url: \"https://eth-mainnet.alchemyapi.io/v2/\" + keys.alchemyKeyMainnet,\n      accounts: {\n        mnemonic: keys.mnemonic,\n      },\n    },\n  },\n  solidity: {\n    compilers: [{\n        version: \"0.5.16\",\n        settings: {\n          optimizer: {\n            enabled: true,\n            runs: 200\n          },\n        },\n      },\n    ],\n  },\n  mocha: {\n    timeout: 2000000,\n  },\n  gasReporter: {\n    enabled: (process.env.REPORT_GAS) ? true : false,\n    currency: 'USD',\n  },\n  etherscan: {\n    apiKey: keys.etherscanAPI,\n  },\n};\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"harvest-strategy\",\n  \"version\": \"1.0.0\",\n  \"description\": \"The Hardhat environment is configured to use Mainnet fork by default and provides templates and utilities for strategy development and testing.\",\n  \"main\": \"hardhat.config.js\",\n  \"directories\": {\n    \"test\": \"test\"\n  },\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: please run tests individually\\\" && exit 1\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/harvest-finance/harvest-strategy.git\"\n  },\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"bugs\": {\n    \"url\": \"https://github.com/harvest-finance/harvest-strategy/issues\"\n  },\n  \"homepage\": \"https://github.com/harvest-finance/harvest-strategy#readme\",\n  \"devDependencies\": {\n    \"@nomiclabs/hardhat-ethers\": \"^2.0.4\",\n    \"@nomiclabs/hardhat-etherscan\": \"^2.1.0\",\n    \"@nomiclabs/hardhat-waffle\": \"^2.0.1\",\n    \"@openzeppelin/test-helpers\": \"0.5.10\",\n    \"hardhat\": \"^2.8.2\",\n    \"hardhat-gas-reporter\": \"1.0.4\"\n  },\n  \"dependencies\": {\n    \"@nomiclabs/hardhat-truffle5\": \"^2.0.0\",\n    \"@nomiclabs/hardhat-web3\": \"^2.0.0\",\n    \"@openzeppelin/contracts\": \"2.5.1\",\n    \"@openzeppelin/contracts-ethereum-package\": \"2.5.0\",\n    \"@openzeppelin/upgrades\": \"2.8.0\",\n    \"prompt\": \"1.2.0\"\n  }\n}\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "31d599b9053ed119fd04b76d2f7990eabd2573b7",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 2,
+  "fileLimitReached": false
+}

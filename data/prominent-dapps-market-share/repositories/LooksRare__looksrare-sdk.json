@@ -1,0 +1,74 @@
+{
+  "repository": "LooksRare/looksrare-sdk",
+  "url": "https://github.com/LooksRare/looksrare-sdk",
+  "role": "sdk",
+  "protocols": [
+    "LooksRare"
+  ],
+  "scannedAt": "2026-08-10T14:21:08.980Z",
+  "directPackages": [
+    "npm:@commitlint/cli",
+    "npm:@commitlint/config-conventional",
+    "npm:@rollup/plugin-json",
+    "npm:@rollup/plugin-typescript",
+    "npm:@types/jest",
+    "npm:@typescript-eslint/eslint-plugin",
+    "npm:@typescript-eslint/parser",
+    "npm:dotenv",
+    "npm:eslint",
+    "npm:ethers",
+    "npm:husky",
+    "npm:jest",
+    "npm:lint-staged",
+    "npm:prettier",
+    "npm:release-it",
+    "npm:rollup",
+    "npm:rollup-plugin-copy",
+    "npm:ts-jest",
+    "npm:typescript"
+  ],
+  "sbomPackages": [
+    "actions/cache",
+    "actions/checkout",
+    "actions/setup-node",
+    "looksrare/looksrare-sdk"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/build.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Build\n\non:\n  pull_request:\n  push:\n    branches:\n      - master\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Setup Node\n        uses: actions/setup-node@v3\n        with:\n          node-version: 16.x\n\n      - name: Get yarn cache directory path\n        id: yarn-cache-dir-path\n        run: echo \"::set-output name=dir::$(yarn cache dir)\"\n\n      - uses: actions/cache@v2\n        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)\n        with:\n          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}\n          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}\n          restore-keys: |\n            ${{ runner.os }}-yarn-\n\n      - name: Install dependencies\n        run: yarn install --frozen-lockfile\n\n      - name: Build\n        run: yarn build\n"
+    },
+    {
+      "path": ".github/workflows/format.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Format\n\non:\n  pull_request:\n  push:\n    branches:\n      - master\n\njobs:\n  code-format:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Setup Node\n        uses: actions/setup-node@v3\n        with:\n          node-version: 16.x\n\n      - name: Get yarn cache directory path\n        id: yarn-cache-dir-path\n        run: echo \"::set-output name=dir::$(yarn cache dir)\"\n\n      - uses: actions/cache@v2\n        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)\n        with:\n          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}\n          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}\n          restore-keys: |\n            ${{ runner.os }}-yarn-\n\n      - name: Install dependencies\n        run: yarn install --frozen-lockfile\n\n      - name: Run Prettier\n        run: yarn format:check\n"
+    },
+    {
+      "path": ".github/workflows/lint.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Lint\n\non:\n  pull_request:\n  push:\n    branches:\n      - master\n\njobs:\n  eslint:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Setup Node\n        uses: actions/setup-node@v3\n        with:\n          node-version: 16.x\n\n      - name: Get yarn cache directory path\n        id: yarn-cache-dir-path\n        run: echo \"::set-output name=dir::$(yarn cache dir)\"\n\n      - uses: actions/cache@v2\n        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)\n        with:\n          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}\n          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}\n          restore-keys: |\n            ${{ runner.os }}-yarn-\n\n      - name: Install dependencies\n        run: yarn install --frozen-lockfile\n\n      - name: Run ESLint\n        run: yarn lint\n"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Tests\n\non:\n  pull_request:\n  push:\n    branches:\n      - master\n\njobs:\n  tests-unit:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Setup Node\n        uses: actions/setup-node@v3\n        with:\n          node-version: 16.x\n\n      - name: Get yarn cache directory path\n        id: yarn-cache-dir-path\n        run: echo \"::set-output name=dir::$(yarn cache dir)\"\n\n      - uses: actions/cache@v2\n        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)\n        with:\n          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}\n          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}\n          restore-keys: |\n            ${{ runner.os }}-yarn-\n\n      - name: Install dependencies\n        run: yarn install --frozen-lockfile\n\n      - name: Run Unit tests\n        run: yarn test\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@looksrare/sdk\",\n  \"version\": \"0.12.1\",\n  \"license\": \"MIT\",\n  \"main\": \"dist/index.cjs.js\",\n  \"module\": \"dist/index.esm.js\",\n  \"types\": \"dist/index.d.ts\",\n  \"files\": [\n    \"/dist\"\n  ],\n  \"exports\": {\n    \".\": {\n      \"require\": \"./dist/index.cjs.js\",\n      \"import\": \"./dist/index.esm.js\"\n    },\n    \"./abis\": {\n      \"module\": \"./dist/abis/index.esm.js\",\n      \"require\": \"./dist/abis/index.cjs.js\"\n    }\n  },\n  \"typesVersions\": {\n    \"*\": {\n      \"*\": [\n        \"dist/index.d.ts\"\n      ],\n      \"abis\": [\n        \"dist/abis/ts/index.d.ts\"\n      ]\n    }\n  },\n  \"publishConfig\": {\n    \"access\": \"public\",\n    \"registry\": \"https://registry.npmjs.org\"\n  },\n  \"keywords\": [\n    \"looksrare\"\n  ],\n  \"homepage\": \"https://looksrare.org/\",\n  \"bugs\": \"https://github.com/LooksRare/looksrare-sdk/issues\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/LooksRare/looksrare-sdk.git\"\n  },\n  \"scripts\": {\n    \"prebuild\": \"rm -rf ./dist\",\n    \"prepublishOnly\": \"yarn build\",\n    \"build\": \"rollup -c && tsc -d\",\n    \"dev\": \"rollup -c -w\",\n    \"lint\": \"eslint --max-warnings 0 'src/**/*.{js,jsx,ts,tsx}'\",\n    \"test\": \"jest\",\n    \"test:watch\": \"jest --watch\",\n    \"format:check\": \"prettier --check 'src/**/*.{js,jsx,ts,tsx,json,yaml,yml,md}'\",\n    \"format:write\": \"prettier --write 'src/**/*.{js,jsx,ts,tsx,json,yaml,yml,md}'\",\n    \"release\": \"release-it --only-version --set-upstream\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,yaml,yml}\": \"yarn format:write\"\n  },\n  \"peerDependencies\": {\n    \"ethers\": \"^5.5.4\"\n  },\n  \"devDependencies\": {\n    \"@commitlint/cli\": \"^16.2.1\",\n    \"@commitlint/config-conventional\": \"^16.2.1\",\n    \"@rollup/plugin-json\": \"^4.1.0\",\n    \"@rollup/plugin-typescript\": \"^8.3.1\",\n    \"@types/jest\": \"^27.5.1\",\n    \"@typescript-eslint/eslint-plugin\": \"^5.13.0\",\n    \"@typescript-eslint/parser\": \"^5.13.0\",\n    \"dotenv\": \"^16.0.0\",\n    \"eslint\": \"^8.10.0\",\n    \"ethers\": \"^5.5.4\",\n    \"husky\": \"^7.0.4\",\n    \"jest\": \"^28.1.0\",\n    \"lint-staged\": \"^12.3.4\",\n    \"prettier\": \"^2.5.1\",\n    \"release-it\": \"^15.5.0\",\n    \"rollup\": \"^2.69.0\",\n    \"rollup-plugin-copy\": \"^3.4.0\",\n    \"ts-jest\": \"^28.0.2\",\n    \"typescript\": \"^4.6.2\"\n  }\n}\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "2eb5616bf620e3265c2ea0f960b07c6c35356145",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 5,
+  "fileLimitReached": false
+}

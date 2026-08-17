@@ -1,0 +1,101 @@
+{
+  "repository": "sparkdotfi/sparklend-v1-core",
+  "url": "https://github.com/sparkdotfi/sparklend-v1-core",
+  "role": "contracts",
+  "protocols": [
+    "Spark"
+  ],
+  "scannedAt": "2026-08-10T14:20:02.133Z",
+  "directPackages": [
+    "npm:@aave/deploy-v3",
+    "npm:@aave/periphery-v3",
+    "npm:@ethersproject/bignumber",
+    "npm:@nomicfoundation/hardhat-chai-matchers",
+    "npm:@nomicfoundation/hardhat-toolbox",
+    "npm:@tenderly/hardhat-tenderly",
+    "npm:@types/chai",
+    "npm:@types/lowdb",
+    "npm:@types/node",
+    "npm:bluebird",
+    "npm:dotenv",
+    "npm:eth-sig-util",
+    "npm:ethereumjs-util",
+    "npm:ethers",
+    "npm:hardhat",
+    "npm:hardhat-contract-sizer",
+    "npm:hardhat-dependency-compiler",
+    "npm:hardhat-deploy",
+    "npm:hardhat-gas-reporter",
+    "npm:husky",
+    "npm:lint-staged",
+    "npm:prettier",
+    "npm:prettier-plugin-solidity",
+    "npm:ts-node",
+    "npm:tslint",
+    "npm:tslint-config-prettier",
+    "npm:tslint-plugin-prettier",
+    "npm:typescript"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/node.js.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Test\n\non:\n  push:\n    branches: [master]\n  pull_request:\n    branches: [master]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n\n    strategy:\n      matrix:\n        node-version: [16.x]\n\n    steps:\n      - uses: actions/checkout@v2\n      - name: Use Node.js ${{ matrix.node-version }}\n        uses: actions/setup-node@v3\n        with:\n          node-version: ${{ matrix.node-version }}\n          scope: '@aave'\n      - name: Install dependencies\n        run: npm ci\n      - name: Lint\n        run: npm run prettier:check\n      - name: Test\n        run: npm run ci:test\n"
+    },
+    {
+      "path": "hardhat.config.ts",
+      "foundry": false,
+      "hardhat": true,
+      "text": "import path from 'path';\nimport { HardhatUserConfig } from 'hardhat/types';\n// @ts-ignore\nimport { accounts } from './test-wallets.js';\nimport { COVERAGE_CHAINID, HARDHAT_CHAINID } from './helpers/constants';\nimport { buildForkConfig } from './helper-hardhat-config';\n\nrequire('dotenv').config();\n\nimport '@nomicfoundation/hardhat-toolbox';\nimport 'hardhat-deploy';\nimport '@tenderly/hardhat-tenderly';\nimport 'hardhat-contract-sizer';\nimport 'hardhat-dependency-compiler';\nimport '@nomicfoundation/hardhat-chai-matchers';\n\nimport { DEFAULT_NAMED_ACCOUNTS } from '@aave/deploy-v3';\n\nconst DEFAULT_BLOCK_GAS_LIMIT = 12450000;\nconst HARDFORK = 'london';\n\nconst hardhatConfig = {\n  gasReporter: {\n    enabled: true,\n  },\n  contractSizer: {\n    alphaSort: true,\n    runOnCompile: false,\n    disambiguatePaths: false,\n  },\n  solidity: {\n    // Docs for the compiler https://docs.soliditylang.org/en/v0.8.10/using-the-compiler.html\n    version: '0.8.10',\n    settings: {\n      optimizer: {\n        enabled: true,\n        runs: 100000,\n      },\n      evmVersion: 'london',\n    },\n  },\n  typechain: {\n    outDir: 'types',\n    target: 'ethers-v5',\n  },\n  mocha: {\n    timeout: 0,\n    bail: true,\n  },\n  tenderly: {\n    project: process.env.TENDERLY_PROJECT || '',\n    username: process.env.TENDERLY_USERNAME || '',\n    forkNetwork: '1', //Network id of the network we want to fork\n  },\n  networks: {\n    coverage: {\n      url: 'http://localhost:8555',\n      chainId: COVERAGE_CHAINID,\n      throwOnTransactionFailures: true,\n      throwOnCallFailures: true,\n    },\n    hardhat: {\n      hardfork: HARDFORK,\n      blockGasLimit: DEFAULT_BLOCK_GAS_LIMIT,\n      gas: DEFAULT_BLOCK_GAS_LIMIT,\n      gasPrice: 8000000000,\n      chainId: HARDHAT_CHAINID,\n      throwOnTransactionFailures: true,\n      throwOnCallFailures: true,\n      forking: buildForkConfig(),\n      allowUnlimitedContractSize: true,\n      accounts: accounts.map(({ secretKey, balance }: { secretKey: string; balance: string }) => ({\n        privateKey: secretKey,\n        balance,\n      })),\n    },\n    ganache: {\n      url: 'http://ganache:8545',\n      accounts: {\n        mnemonic: 'fox sight canyon orphan hotel grow hedgehog build bless august weather swarm',\n        path: \"m/44'/60'/0'/0\",\n        initialIndex: 0,\n        count: 20,\n      },\n    },\n  },\n  namedAccounts: {\n    ...DEFAULT_NAMED_ACCOUNTS,\n  },\n  external: {\n    contracts: [\n      {\n        artifacts: './temp-artifacts',\n        deploy: 'node_modules/@aave/deploy-v3/dist/deploy',\n      },\n    ],\n  },\n};\n\nexport default hardhatConfig;\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@aave/core-v3\",\n  \"version\": \"1.19.2\",\n  \"description\": \"Aave Protocol V3 core smart contracts\",\n  \"files\": [\n    \"contracts\",\n    \"artifacts\",\n    \"types\",\n    \"dist\"\n  ],\n  \"main\": \"dist/helpers/index.js\",\n  \"engines\": {\n    \"node\": \">=16.0.0\"\n  },\n  \"scripts\": {\n    \"size\": \"npm run compile && npm run hardhat size-contracts\",\n    \"run-env\": \"npm i && tail -f /dev/null\",\n    \"hardhat\": \"hardhat\",\n    \"compile\": \"SKIP_LOAD=true hardhat compile\",\n    \"compile:clean\": \"npm run ci:clean && npm run compile\",\n    \"console:fork\": \"FORK=main hardhat console\",\n    \"prettier:check\": \"prettier -c .\",\n    \"prettier:write\": \"prettier -w .\",\n    \"coverage\": \". ./setup-test-env.sh && COVERAGE=true npx hardhat coverage --temp temp-artifacts --testfiles test-suites/emptyrun.coverage.ts && rm -rf coverage.json coverage/ && COVERAGE=true npx hardhat coverage --temp temp-artifacts --testfiles 'test-suites/*.spec.ts'\",\n    \"test\": \". ./setup-test-env.sh && TS_NODE_TRANSPILE_ONLY=1 hardhat test test-suites/*.spec.ts\",\n    \"test-scenarios\": \". ./setup-test-env.sh && npx hardhat test test-suites/__setup.spec.ts test-suites/scenario.spec.ts\",\n    \"test-l2pool\": \". ./setup-test-env.sh && npx hardhat test test-suites/__setup.spec.ts test-suites/pool-l2.spec.ts\",\n    \"test-subgraph:scenarios\": \". ./setup-test-env.sh  && hardhat --network hardhatevm_docker test test-suites/__setup.spec.ts test-suites/subgraph-scenarios.spec.ts\",\n    \"ci:test\": \". ./setup-test-env.sh  && npm run test\",\n    \"ci:clean\": \"rm -rf ./artifacts ./cache ./types ./temp-artifacts\",\n    \"prepare\": \"husky install\",\n    \"build\": \"tsc --project lib.tsconfig.json\",\n    \"prepublish\": \"npm run compile && npm run build\"\n  },\n  \"devDependencies\": {\n    \"@aave/deploy-v3\": \"1.51.0\",\n    \"@aave/periphery-v3\": \"1.21.4\",\n    \"@ethersproject/bignumber\": \"^5.6.2\",\n    \"@nomicfoundation/hardhat-chai-matchers\": \"1.0.5\",\n    \"@nomicfoundation/hardhat-toolbox\": \"^2.0.0\",\n    \"@tenderly/hardhat-tenderly\": \"1.1.0-beta.5\",\n    \"@types/chai\": \"4.2.11\",\n    \"@types/lowdb\": \"1.0.9\",\n    \"@types/node\": \"14.0.5\",\n    \"bluebird\": \"^3.7.2\",\n    \"dotenv\": \"8.2.0\",\n    \"eth-sig-util\": \"2.5.3\",\n    \"ethereumjs-util\": \"7.0.2\",\n    \"ethers\": \"5.7.2\",\n    \"hardhat\": \"2.12.2\",\n    \"hardhat-contract-sizer\": \"2.0.3\",\n    \"hardhat-dependency-compiler\": \"1.1.2\",\n    \"hardhat-deploy\": \"0.11.12\",\n    \"hardhat-gas-reporter\": \"1.0.8\",\n    \"husky\": \"8.0.3\",\n    \"lint-staged\": \"13.1.0\",\n    \"prettier\": \"2.8.4\",\n    \"prettier-plugin-solidity\": \"1.1.3\",\n    \"ts-node\": \"8.10.2\",\n    \"tslint\": \"6.1.2\",\n    \"tslint-config-prettier\": \"1.18.0\",\n    \"tslint-plugin-prettier\": \"2.3.0\",\n    \"typescript\": \"^4.5.0\"\n  },\n  \"author\": \"Aave\",\n  \"contributors\": [\n    \"Emilio Frangella <emilio@aave.com>\",\n    \"Miguel Martinez <miguel@aave.com>\",\n    \"Steven Valeri <steven@aave.com>\",\n    \"David Racero <david.k@aave.com>\",\n    \"Lasse Herskind <lasse@aave.com>\",\n    \"Mark Hinschberger <mark@aave.com>\",\n    \"Peter Michael <peter.dev@aave.com>\",\n    \"Pol Sendra <pol@aave.com>\"\n  ],\n  \"license\": \"BUSL-1.1\",\n  \"keywords\": [\n    \"aave\",\n    \"protocol\",\n    \"protocol-v3\",\n    \"core-v3\",\n    \"ethereum\",\n    \"solidity\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git://github.com/aave/aave-v3-core\"\n  },\n  \"lint-staged\": {\n    \"*.{ts,js,md,sol}\": \"prettier --write\"\n  }\n}\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/sparkdotfi/sparklend-v1-core/dependency-graph/sbom"
+  ],
+  "commitSha": "ace6546a0af51b9a6104030cdd5f288ebe30e130",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "contracts/dependencies/chainlink",
+    "contracts/dependencies/chainlink/AggregatorInterface.sol",
+    "contracts/dependencies/gnosis",
+    "contracts/dependencies/gnosis/contracts",
+    "contracts/dependencies/gnosis/contracts/GPv2SafeERC20.sol",
+    "contracts/dependencies/openzeppelin",
+    "contracts/dependencies/openzeppelin/contracts",
+    "contracts/dependencies/openzeppelin/contracts/AccessControl.sol",
+    "contracts/dependencies/openzeppelin/contracts/Address.sol",
+    "contracts/dependencies/openzeppelin/contracts/Context.sol",
+    "contracts/dependencies/openzeppelin/contracts/ERC165.sol",
+    "contracts/dependencies/openzeppelin/contracts/ERC20.sol",
+    "contracts/dependencies/openzeppelin/contracts/IAccessControl.sol",
+    "contracts/dependencies/openzeppelin/contracts/IERC165.sol",
+    "contracts/dependencies/openzeppelin/contracts/IERC20.sol",
+    "contracts/dependencies/openzeppelin/contracts/IERC20Detailed.sol",
+    "contracts/dependencies/openzeppelin/contracts/Ownable.sol",
+    "contracts/dependencies/openzeppelin/contracts/SafeCast.sol",
+    "contracts/dependencies/openzeppelin/contracts/SafeERC20.sol",
+    "contracts/dependencies/openzeppelin/contracts/SafeMath.sol",
+    "contracts/dependencies/openzeppelin/contracts/Strings.sol",
+    "contracts/dependencies/openzeppelin/upgradeability",
+    "contracts/dependencies/openzeppelin/upgradeability/AdminUpgradeabilityProxy.sol",
+    "contracts/dependencies/openzeppelin/upgradeability/BaseAdminUpgradeabilityProxy.sol",
+    "contracts/dependencies/openzeppelin/upgradeability/BaseUpgradeabilityProxy.sol",
+    "contracts/dependencies/openzeppelin/upgradeability/Initializable.sol",
+    "contracts/dependencies/openzeppelin/upgradeability/InitializableAdminUpgradeabilityProxy.sol",
+    "contracts/dependencies/openzeppelin/upgradeability/InitializableUpgradeabilityProxy.sol",
+    "contracts/dependencies/openzeppelin/upgradeability/Proxy.sol",
+    "contracts/dependencies/openzeppelin/upgradeability/UpgradeabilityProxy.sol",
+    "contracts/dependencies/weth",
+    "contracts/dependencies/weth/WETH9.sol"
+  ],
+  "matchedFileCount": 3,
+  "fileLimitReached": false
+}

@@ -1,0 +1,2871 @@
+{
+  "title": "Ethereum dapps list",
+  "generated_at": "2026-08-10T13:39:26.352Z",
+  "scope": "Active, notable, open-source Ethereum-native protocols and dapps with a meaningful Ethereum mainnet deployment or Ethereum ecosystem role. Multichain projects are included when Ethereum is a core deployment; centralized exchanges, base-layer clients, developer tools, and projects with no identifiable canonical public repository are excluded.",
+  "methodology": {
+    "inclusion": [
+      "Ethereum-native or meaningfully deployed on Ethereum mainnet",
+      "notable usage/TVL or established ecosystem importance",
+      "at least one canonical public GitHub repository"
+    ],
+    "market_metric": "Current Ethereum TVL from DefiLlama where an unambiguous protocol-name match exists. ethereum_tvl_share_pct uses DefiLlama's latest Ethereum chain TVL as its denominator. Rank is among matched entries in this curated list, not every protocol on DefiLlama.",
+    "activity_metric": "github_last_push_at is the newest pushed_at timestamp among the listed repositories; archived is reported per repository. A recent push is evidence of repository activity, not proof of protocol safety.",
+    "repository_roles": [
+      "contracts",
+      "frontend",
+      "backend",
+      "sdk",
+      "monorepo"
+    ],
+    "caveats": [
+      "No finite list can contain every Ethereum dapp.",
+      "Some production frontends/backends are closed source; only canonical public repositories are listed.",
+      "TVL is unsuitable for wallets, governance, NFT, payments, identity, and infrastructure dapps.",
+      "Protocol TVL can be nested or reused through DeFi composability, so market-share percentages are not additive and may sum above 100%.",
+      "Repository activity and TVL do not imply endorsement or security."
+    ]
+  },
+  "sources": [
+    {
+      "name": "ethereum.org apps",
+      "url": "https://ethereum.org/apps/",
+      "purpose": "curated Ethereum application discovery"
+    },
+    {
+      "name": "DefiLlama Ethereum",
+      "url": "https://defillama.com/chain/ethereum",
+      "purpose": "Ethereum protocol discovery and TVL"
+    },
+    {
+      "name": "DefiLlama API",
+      "url": "https://api.llama.fi/protocols",
+      "purpose": "machine-readable Ethereum TVL"
+    },
+    {
+      "name": "GitHub REST API",
+      "url": "https://docs.github.com/en/rest/repos/repos#get-a-repository",
+      "purpose": "canonical repository metadata and activity timestamps"
+    }
+  ],
+  "ethereum_tvl_denominator_usd": 41762229388,
+  "count": 82,
+  "dapps": [
+    {
+      "name": "Lido",
+      "category": "liquid-staking",
+      "website": "https://lido.fi",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 18164443565,
+        "ethereum_tvl_share_pct": 43.4949,
+        "defillama_protocol_slugs": [
+          "lido"
+        ],
+        "ethereum_tvl_rank_in_list": 1
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core",
+          "description": "Lido DAO smart contracts",
+          "stars": 496,
+          "forks": 284,
+          "archived": false,
+          "pushed_at": "2026-08-10T11:47:39Z",
+          "default_branch": "master",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "contracts",
+          "name": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core",
+          "description": "Lido DAO smart contracts",
+          "stars": 496,
+          "forks": 284,
+          "archived": false,
+          "pushed_at": "2026-08-10T11:47:39Z",
+          "default_branch": "master",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "lidofinance/defi-interface",
+          "url": "https://github.com/lidofinance/defi-interface",
+          "description": "ERC4626-compliant vault infrastructure for DeFi integration",
+          "stars": 2,
+          "forks": 0,
+          "archived": false,
+          "pushed_at": "2026-01-15T15:03:16Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-10T11:47:39Z"
+    },
+    {
+      "name": "SSV Network",
+      "category": "distributed-validator",
+      "website": "https://ssv.network",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 9412534049,
+        "ethereum_tvl_share_pct": 22.5384,
+        "defillama_protocol_slugs": [
+          "ssv-network"
+        ],
+        "ethereum_tvl_rank_in_list": 2
+      },
+      "repositories": [
+        {
+          "role": "backend",
+          "name": "ssvlabs/ssv",
+          "url": "https://github.com/ssvlabs/ssv",
+          "description": "Secret-Shared-Validator(SSV) for ethereum staking",
+          "stars": 217,
+          "forks": 150,
+          "archived": false,
+          "pushed_at": "2026-08-10T13:09:33Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "sdk",
+          "name": "ssvlabs/ssv-sdk",
+          "url": "https://github.com/ssvlabs/ssv-sdk",
+          "description": "SSV-SDK",
+          "stars": 1,
+          "forks": 5,
+          "archived": false,
+          "pushed_at": "2026-08-10T12:49:02Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "contracts",
+          "name": "ssvlabs/ssv-network",
+          "url": "https://github.com/ssvlabs/ssv-network",
+          "description": "SSV Network's smart contracts",
+          "stars": 72,
+          "forks": 74,
+          "archived": false,
+          "pushed_at": "2026-08-09T07:02:32Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T13:09:33Z"
+    },
+    {
+      "name": "Spark",
+      "category": "lending",
+      "website": "https://spark.fi",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 6202226591,
+        "ethereum_tvl_share_pct": 14.8513,
+        "defillama_protocol_slugs": [
+          "spark-liquidity-layer",
+          "spark-savings",
+          "sparklend"
+        ],
+        "ethereum_tvl_rank_in_list": 3
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "sparkdotfi/sparklend-v1-core",
+          "url": "https://github.com/sparkdotfi/sparklend-v1-core",
+          "description": "This repository contains the core smart contracts of the Aave V3 protocol.",
+          "stars": 2,
+          "forks": 5,
+          "archived": false,
+          "pushed_at": "2026-08-09T23:42:58Z",
+          "default_branch": "dev",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "frontend",
+          "name": "sparkdotfi/spark-interface",
+          "url": "https://github.com/sparkdotfi/spark-interface",
+          "description": "UI for Spark Protocol",
+          "stars": 24,
+          "forks": 18,
+          "archived": false,
+          "pushed_at": "2025-06-12T07:53:36Z",
+          "default_branch": "spark",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-09T23:42:58Z"
+    },
+    {
+      "name": "Sky",
+      "category": "cdp-stablecoin",
+      "website": "https://sky.money",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 5764414862,
+        "ethereum_tvl_share_pct": 13.8029,
+        "defillama_protocol_slugs": [
+          "sky-lending",
+          "sky-money"
+        ],
+        "ethereum_tvl_rank_in_list": 4
+      },
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "sky-ecosystem/endgame-toolkit",
+          "url": "https://github.com/sky-ecosystem/endgame-toolkit",
+          "description": "Smart contract modules to enable MakerDAO Endgame.",
+          "stars": 52,
+          "forks": 25,
+          "archived": false,
+          "pushed_at": "2026-06-23T21:12:41Z",
+          "default_branch": "master",
+          "license": "AGPL-3.0"
+        },
+        {
+          "role": "contracts",
+          "name": "sky-ecosystem/dss",
+          "url": "https://github.com/sky-ecosystem/dss",
+          "description": "Dai Stablecoin System",
+          "stars": 838,
+          "forks": 449,
+          "archived": false,
+          "pushed_at": "2023-10-01T01:58:28Z",
+          "default_branch": "master",
+          "license": "AGPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-06-23T21:12:41Z"
+    },
+    {
+      "name": "EigenLayer",
+      "category": "restaking",
+      "website": "https://www.eigenlayer.xyz",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 5105550475,
+        "ethereum_tvl_share_pct": 12.2253,
+        "defillama_protocol_slugs": [
+          "eigencloud"
+        ],
+        "ethereum_tvl_rank_in_list": 5
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Layr-Labs/eigenlayer-contracts",
+          "url": "https://github.com/Layr-Labs/eigenlayer-contracts",
+          "description": "Contracts of EigenLayer",
+          "stars": 720,
+          "forks": 478,
+          "archived": false,
+          "pushed_at": "2026-07-16T16:13:43Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "sdk",
+          "name": "Layr-Labs/eigensdk-go",
+          "url": "https://github.com/Layr-Labs/eigensdk-go",
+          "description": "Go SDK for building AVSs on Eigenlayer",
+          "stars": 74,
+          "forks": 67,
+          "archived": false,
+          "pushed_at": "2025-10-30T17:15:11Z",
+          "default_branch": "dev",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-07-16T16:13:43Z"
+    },
+    {
+      "name": "Morpho",
+      "category": "lending",
+      "website": "https://morpho.org",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 3658075018,
+        "ethereum_tvl_share_pct": 8.7593,
+        "defillama_protocol_slugs": [
+          "morpho-blue"
+        ],
+        "ethereum_tvl_rank_in_list": 6
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "morpho-org/morpho-blue",
+          "url": "https://github.com/morpho-org/morpho-blue",
+          "description": "Morpho variable rate market",
+          "stars": 348,
+          "forks": 174,
+          "archived": false,
+          "pushed_at": "2026-07-31T18:20:34Z",
+          "default_branch": "main",
+          "license": "GPL-2.0"
+        },
+        {
+          "role": "sdk",
+          "name": "morpho-org/sdks",
+          "url": "https://github.com/morpho-org/sdks",
+          "description": "Collection of SDKs to ease interactions with the Morpho protocol and Morpho Vaults",
+          "stars": 38,
+          "forks": 45,
+          "archived": false,
+          "pushed_at": "2026-08-10T10:09:47Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T10:09:47Z"
+    },
+    {
+      "name": "ether.fi",
+      "category": "liquid-restaking",
+      "website": "https://ether.fi",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 3603778609,
+        "ethereum_tvl_share_pct": 8.6293,
+        "defillama_protocol_slugs": [
+          "ether.fi-liquid",
+          "ether.fi-stake"
+        ],
+        "ethereum_tvl_rank_in_list": 7
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "etherfi-protocol/smart-contracts",
+          "url": "https://github.com/etherfi-protocol/smart-contracts",
+          "description": "ether.fi protocol smart contracts",
+          "stars": 138,
+          "forks": 62,
+          "archived": false,
+          "pushed_at": "2026-08-07T19:21:33Z",
+          "default_branch": "master",
+          "license": null
+        },
+        {
+          "role": "backend",
+          "name": "etherfi-protocol/etherfi-avs-operator",
+          "url": "https://github.com/etherfi-protocol/etherfi-avs-operator",
+          "description": null,
+          "stars": 15,
+          "forks": 19,
+          "archived": false,
+          "pushed_at": "2025-03-19T01:13:56Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-07T19:21:33Z"
+    },
+    {
+      "name": "Maple Finance",
+      "category": "lending",
+      "website": "https://maple.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 2469258365,
+        "ethereum_tvl_share_pct": 5.9127,
+        "defillama_protocol_slugs": [
+          "maple"
+        ],
+        "ethereum_tvl_rank_in_list": 8
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "maple-labs/maple-core-v2",
+          "url": "https://github.com/maple-labs/maple-core-v2",
+          "description": null,
+          "stars": 163,
+          "forks": 33,
+          "archived": false,
+          "pushed_at": "2026-05-28T12:29:52Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "maple-labs/maple-proxy-factory",
+          "url": "https://github.com/maple-labs/maple-proxy-factory",
+          "description": "A Maple flavored proxy factory",
+          "stars": 12,
+          "forks": 2,
+          "archived": false,
+          "pushed_at": "2024-10-10T08:58:35Z",
+          "default_branch": "main",
+          "license": "AGPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-05-28T12:29:52Z"
+    },
+    {
+      "name": "Uniswap",
+      "category": "dex",
+      "website": "https://uniswap.org",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 2125312624,
+        "ethereum_tvl_share_pct": 5.0891,
+        "defillama_protocol_slugs": [
+          "uniswap-v2",
+          "uniswap-v3",
+          "uniswap-v4"
+        ],
+        "ethereum_tvl_rank_in_list": 9
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Uniswap/v4-core",
+          "url": "https://github.com/Uniswap/v4-core",
+          "description": "🦄 🦄 🦄 🦄 Core smart contracts of Uniswap v4",
+          "stars": 2527,
+          "forks": 1309,
+          "archived": false,
+          "pushed_at": "2026-04-24T19:50:04Z",
+          "default_branch": "main",
+          "license": null
+        },
+        {
+          "role": "contracts",
+          "name": "Uniswap/v3-core",
+          "url": "https://github.com/Uniswap/v3-core",
+          "description": "🦄 🦄 🦄 Core smart contracts of Uniswap v3",
+          "stars": 5020,
+          "forks": 3028,
+          "archived": false,
+          "pushed_at": "2026-07-30T19:37:39Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "frontend",
+          "name": "Uniswap/interface",
+          "url": "https://github.com/Uniswap/interface",
+          "description": "🦄 Open source interfaces for the Uniswap protocol",
+          "stars": 5526,
+          "forks": 5370,
+          "archived": false,
+          "pushed_at": "2026-08-08T00:54:06Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "sdk",
+          "name": "Uniswap/sdks",
+          "url": "https://github.com/Uniswap/sdks",
+          "description": "Monorepo for Uniswap SDK's",
+          "stars": 135,
+          "forks": 174,
+          "archived": false,
+          "pushed_at": "2026-08-07T19:29:37Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-08T00:54:06Z"
+    },
+    {
+      "name": "Curve Finance",
+      "category": "dex",
+      "website": "https://curve.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 1227497652,
+        "ethereum_tvl_share_pct": 2.9393,
+        "defillama_protocol_slugs": [
+          "curve-dex"
+        ],
+        "ethereum_tvl_rank_in_list": 10
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "curvefi/curve-contract",
+          "url": "https://github.com/curvefi/curve-contract",
+          "description": "Vyper contracts used in Curve.fi exchange pools.",
+          "stars": 1109,
+          "forks": 420,
+          "archived": false,
+          "pushed_at": "2025-05-29T17:30:37Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "frontend",
+          "name": "curvefi/curve-frontend",
+          "url": "https://github.com/curvefi/curve-frontend",
+          "description": "Curve-frontend is a user-interface DApp designed to connect to Curve's deployment of smart contracts.",
+          "stars": 40,
+          "forks": 53,
+          "archived": false,
+          "pushed_at": "2026-08-10T13:31:54Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T13:31:54Z"
+    },
+    {
+      "name": "Compound",
+      "category": "lending",
+      "website": "https://compound.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 1137652227,
+        "ethereum_tvl_share_pct": 2.7241,
+        "defillama_protocol_slugs": [
+          "compound-v2",
+          "compound-v3"
+        ],
+        "ethereum_tvl_rank_in_list": 11
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "compound-finance/comet",
+          "url": "https://github.com/compound-finance/comet",
+          "description": "An efficient money market protocol for Ethereum and compatible chains (aka Compound III, Compound v3).",
+          "stars": 312,
+          "forks": 200,
+          "archived": false,
+          "pushed_at": "2026-06-23T21:24:14Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "compound-finance/compound-protocol",
+          "url": "https://github.com/compound-finance/compound-protocol",
+          "description": "The Compound On-Chain Protocol",
+          "stars": 2040,
+          "forks": 1266,
+          "archived": false,
+          "pushed_at": "2024-06-10T04:19:47Z",
+          "default_branch": "master",
+          "license": "BSD-3-Clause"
+        }
+      ],
+      "github_last_push_at": "2026-06-23T21:24:14Z"
+    },
+    {
+      "name": "Rocket Pool",
+      "category": "liquid-staking",
+      "website": "https://rocketpool.net",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 1010448519,
+        "ethereum_tvl_share_pct": 2.4195,
+        "defillama_protocol_slugs": [
+          "rocket-pool"
+        ],
+        "ethereum_tvl_rank_in_list": 12
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "rocket-pool/rocketpool",
+          "url": "https://github.com/rocket-pool/rocketpool",
+          "description": "Decentralised Ethereum Liquid Staking Protocol.",
+          "stars": 985,
+          "forks": 257,
+          "archived": false,
+          "pushed_at": "2026-08-06T02:28:36Z",
+          "default_branch": "master",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "backend",
+          "name": "rocket-pool/smartnode",
+          "url": "https://github.com/rocket-pool/smartnode",
+          "description": "The CLI package for Rocket Pool smart nodes.",
+          "stars": 179,
+          "forks": 172,
+          "archived": false,
+          "pushed_at": "2026-08-09T21:45:37Z",
+          "default_branch": "master",
+          "license": "GPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-08-09T21:45:37Z"
+    },
+    {
+      "name": "Kelp DAO",
+      "category": "liquid-restaking",
+      "website": "https://kelpdao.xyz",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 883260489,
+        "ethereum_tvl_share_pct": 2.115,
+        "defillama_protocol_slugs": [
+          "kelp"
+        ],
+        "ethereum_tvl_rank_in_list": 13
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Kelp-DAO/LRT-rsETH",
+          "url": "https://github.com/Kelp-DAO/LRT-rsETH",
+          "description": null,
+          "stars": 11,
+          "forks": 12,
+          "archived": false,
+          "pushed_at": "2026-02-10T11:52:47Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-02-10T11:52:47Z"
+    },
+    {
+      "name": "Fluid",
+      "category": "lending-dex",
+      "website": "https://fluid.io",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 798533958,
+        "ethereum_tvl_share_pct": 1.9121,
+        "defillama_protocol_slugs": [
+          "fluid-dex",
+          "fluid-lending",
+          "fluid-lite"
+        ],
+        "ethereum_tvl_rank_in_list": 14
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Instadapp/fluid-contracts-public",
+          "url": "https://github.com/Instadapp/fluid-contracts-public",
+          "description": "Public repository for the Fluid Contracts from Instadapp",
+          "stars": 76,
+          "forks": 49,
+          "archived": false,
+          "pushed_at": "2026-03-04T17:58:19Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-03-04T17:58:19Z"
+    },
+    {
+      "name": "StakeWise",
+      "category": "liquid-staking",
+      "website": "https://stakewise.io",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 713789732,
+        "ethereum_tvl_share_pct": 1.7092,
+        "defillama_protocol_slugs": [
+          "stakewise-v2"
+        ],
+        "ethereum_tvl_rank_in_list": 15
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "stakewise/v3-core",
+          "url": "https://github.com/stakewise/v3-core",
+          "description": "Liquid staking protocol for Ethereum and Gnosis",
+          "stars": 15,
+          "forks": 9,
+          "archived": false,
+          "pushed_at": "2026-06-25T12:44:05Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "stakewise/v3-periphery",
+          "url": "https://github.com/stakewise/v3-periphery",
+          "description": "Peripheral smart contracts for interacting with StakeWise v3",
+          "stars": 2,
+          "forks": 0,
+          "archived": false,
+          "pushed_at": "2026-03-27T11:22:35Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "frontend",
+          "name": "stakewise/vault-interface",
+          "url": "https://github.com/stakewise/vault-interface",
+          "description": "The interface that can be deployed for any StakeWise vault",
+          "stars": 4,
+          "forks": 5,
+          "archived": false,
+          "pushed_at": "2026-08-04T13:13:33Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-04T13:13:33Z"
+    },
+    {
+      "name": "Pendle",
+      "category": "yield-trading",
+      "website": "https://pendle.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 684750882,
+        "ethereum_tvl_share_pct": 1.6396,
+        "defillama_protocol_slugs": [
+          "pendle"
+        ],
+        "ethereum_tvl_rank_in_list": 16
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "pendle-finance/pendle-core-v2-public",
+          "url": "https://github.com/pendle-finance/pendle-core-v2-public",
+          "description": null,
+          "stars": 214,
+          "forks": 92,
+          "archived": false,
+          "pushed_at": "2026-08-06T14:34:07Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "sdk",
+          "name": "pendle-finance/pendle-sdk-core-v2-public",
+          "url": "https://github.com/pendle-finance/pendle-sdk-core-v2-public",
+          "description": null,
+          "stars": 3,
+          "forks": 0,
+          "archived": true,
+          "pushed_at": "2024-02-19T09:20:15Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-06T14:34:07Z"
+    },
+    {
+      "name": "Tornado Cash",
+      "category": "privacy",
+      "website": "https://tornado.cash",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 543923127,
+        "ethereum_tvl_share_pct": 1.3024,
+        "defillama_protocol_slugs": [
+          "tornado-cash"
+        ],
+        "ethereum_tvl_rank_in_list": 17
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "tornadocash/tornado-core",
+          "url": "https://github.com/tornadocash/tornado-core",
+          "description": "Tornado cash. Non-custodial private transactions on Ethereum. ",
+          "stars": 1678,
+          "forks": 629,
+          "archived": true,
+          "pushed_at": "2022-07-16T04:47:11Z",
+          "default_branch": "master",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "tornadocash/tornado-classic-ui",
+          "url": "https://github.com/tornadocash/tornado-classic-ui",
+          "description": "Tornado Cash Classic UI",
+          "stars": 98,
+          "forks": 121,
+          "archived": true,
+          "pushed_at": "2022-08-05T23:25:16Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2022-08-05T23:25:16Z"
+    },
+    {
+      "name": "Obol",
+      "category": "distributed-validator",
+      "website": "https://obol.org",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 480503910,
+        "ethereum_tvl_share_pct": 1.1506,
+        "defillama_protocol_slugs": [
+          "obol"
+        ],
+        "ethereum_tvl_rank_in_list": 18
+      },
+      "repositories": [
+        {
+          "role": "backend",
+          "name": "ObolNetwork/charon",
+          "url": "https://github.com/ObolNetwork/charon",
+          "description": "Charon (pronounced 'kharon') is a Proof of Stake Ethereum Distributed Validator Middleware Client",
+          "stars": 222,
+          "forks": 136,
+          "archived": false,
+          "pushed_at": "2026-08-10T11:13:54Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "monorepo",
+          "name": "ObolNetwork/obol-stack",
+          "url": "https://github.com/ObolNetwork/obol-stack",
+          "description": "Use the Obol Stack to deploy and sell your specialised AI agents",
+          "stars": 10,
+          "forks": 1,
+          "archived": false,
+          "pushed_at": "2026-08-10T10:36:40Z",
+          "default_branch": "main",
+          "license": "Apache-2.0"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T11:13:54Z"
+    },
+    {
+      "name": "Convex Finance",
+      "category": "yield",
+      "website": "https://www.convexfinance.com",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 476011765,
+        "ethereum_tvl_share_pct": 1.1398,
+        "defillama_protocol_slugs": [
+          "convex-finance"
+        ],
+        "ethereum_tvl_rank_in_list": 19
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "convex-eth/platform",
+          "url": "https://github.com/convex-eth/platform",
+          "description": "Convex Smart Contract Platform",
+          "stars": 189,
+          "forks": 97,
+          "archived": false,
+          "pushed_at": "2025-10-23T00:33:02Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2025-10-23T00:33:02Z"
+    },
+    {
+      "name": "Symbiotic",
+      "category": "restaking",
+      "website": "https://symbiotic.fi",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 342839208,
+        "ethereum_tvl_share_pct": 0.8209,
+        "defillama_protocol_slugs": [
+          "symbiotic"
+        ],
+        "ethereum_tvl_rank_in_list": 20
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "symbioticfi/core",
+          "url": "https://github.com/symbioticfi/core",
+          "description": "Symbiotic Core Smart Contracts",
+          "stars": 60,
+          "forks": 46,
+          "archived": false,
+          "pushed_at": "2026-08-07T22:27:08Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "symbioticfi/rewards",
+          "url": "https://github.com/symbioticfi/rewards",
+          "description": "Symbiotic Rewards Smart Contracts",
+          "stars": 18,
+          "forks": 13,
+          "archived": false,
+          "pushed_at": "2025-11-28T13:37:36Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-07T22:27:08Z"
+    },
+    {
+      "name": "M0",
+      "category": "stablecoin-infrastructure",
+      "website": "https://www.m0.org",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 289492248,
+        "ethereum_tvl_share_pct": 0.6932,
+        "defillama_protocol_slugs": [
+          "m0"
+        ],
+        "ethereum_tvl_rank_in_list": 21
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "m0-platform/protocol",
+          "url": "https://github.com/m0-platform/protocol",
+          "description": "M0 protocol",
+          "stars": 45,
+          "forks": 13,
+          "archived": false,
+          "pushed_at": "2026-05-30T15:37:51Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-05-30T15:37:51Z"
+    },
+    {
+      "name": "Frax",
+      "category": "stablecoin-liquid-staking",
+      "website": "https://frax.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 255600717,
+        "ethereum_tvl_share_pct": 0.612,
+        "defillama_protocol_slugs": [
+          "frax",
+          "frax-ether",
+          "frax-usd"
+        ],
+        "ethereum_tvl_rank_in_list": 22
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "FraxFinance/frax-solidity",
+          "url": "https://github.com/FraxFinance/frax-solidity",
+          "description": "Solidity implementation of the Frax Protocol",
+          "stars": 534,
+          "forks": 209,
+          "archived": false,
+          "pushed_at": "2025-10-03T05:17:55Z",
+          "default_branch": "master",
+          "license": "MIT"
+        },
+        {
+          "role": "contracts",
+          "name": "FraxFinance/frax-standard-solidity",
+          "url": "https://github.com/FraxFinance/frax-standard-solidity",
+          "description": null,
+          "stars": 25,
+          "forks": 19,
+          "archived": false,
+          "pushed_at": "2026-06-26T19:31:49Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-06-26T19:31:49Z"
+    },
+    {
+      "name": "Yearn",
+      "category": "yield-aggregator",
+      "website": "https://yearn.fi",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 154523039,
+        "ethereum_tvl_share_pct": 0.37,
+        "defillama_protocol_slugs": [
+          "yearn-finance"
+        ],
+        "ethereum_tvl_rank_in_list": 23
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "yearn/yearn-vaults-v3",
+          "url": "https://github.com/yearn/yearn-vaults-v3",
+          "description": null,
+          "stars": 181,
+          "forks": 74,
+          "archived": false,
+          "pushed_at": "2026-07-20T22:09:44Z",
+          "default_branch": "master",
+          "license": "AGPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "yearn/vaults-app",
+          "url": "https://github.com/yearn/vaults-app",
+          "description": "Basic app to interact with 4626 vaults",
+          "stars": 0,
+          "forks": 3,
+          "archived": false,
+          "pushed_at": "2026-05-14T10:00:10Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-07-20T22:09:44Z"
+    },
+    {
+      "name": "Stake DAO",
+      "category": "yield",
+      "website": "https://stakedao.org",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 109719656,
+        "ethereum_tvl_share_pct": 0.2627,
+        "defillama_protocol_slugs": [
+          "stake-dao"
+        ],
+        "ethereum_tvl_rank_in_list": 24
+      },
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "stake-dao/contracts-monorepo",
+          "url": "https://github.com/stake-dao/contracts-monorepo",
+          "description": "🤖 Monorepo of Stake DAO smart contracts",
+          "stars": 2,
+          "forks": 2,
+          "archived": false,
+          "pushed_at": "2026-08-05T13:43:46Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-05T13:43:46Z"
+    },
+    {
+      "name": "Nexus Mutual",
+      "category": "insurance",
+      "website": "https://nexusmutual.io",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 87734861,
+        "ethereum_tvl_share_pct": 0.2101,
+        "defillama_protocol_slugs": [
+          "nexus-mutual"
+        ],
+        "ethereum_tvl_rank_in_list": 25
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "NexusMutual/smart-contracts",
+          "url": "https://github.com/NexusMutual/smart-contracts",
+          "description": null,
+          "stars": 180,
+          "forks": 71,
+          "archived": false,
+          "pushed_at": "2026-08-06T14:21:58Z",
+          "default_branch": "release-candidate",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "sdk",
+          "name": "NexusMutual/sdk",
+          "url": "https://github.com/NexusMutual/sdk",
+          "description": null,
+          "stars": 4,
+          "forks": 4,
+          "archived": false,
+          "pushed_at": "2026-08-07T13:23:08Z",
+          "default_branch": "dev",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-07T13:23:08Z"
+    },
+    {
+      "name": "Renzo",
+      "category": "liquid-restaking",
+      "website": "https://www.renzoprotocol.com",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 64395269,
+        "ethereum_tvl_share_pct": 0.1542,
+        "defillama_protocol_slugs": [
+          "renzo"
+        ],
+        "ethereum_tvl_rank_in_list": 26
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Renzo-Protocol/contracts-public",
+          "url": "https://github.com/Renzo-Protocol/contracts-public",
+          "description": "Renzo Protocol Public",
+          "stars": 49,
+          "forks": 41,
+          "archived": false,
+          "pushed_at": "2025-12-10T14:12:32Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2025-12-10T14:12:32Z"
+    },
+    {
+      "name": "Origin Ether",
+      "category": "liquid-staking",
+      "website": "https://www.originprotocol.com/eth",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 47972020,
+        "ethereum_tvl_share_pct": 0.1149,
+        "defillama_protocol_slugs": [
+          "origin-ether"
+        ],
+        "ethereum_tvl_rank_in_list": 27
+      },
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "OriginProtocol/origin-dollar",
+          "url": "https://github.com/OriginProtocol/origin-dollar",
+          "description": "OUSD and OETH are stablecoins that passively accrue yield while you are holding it",
+          "stars": 150,
+          "forks": 113,
+          "archived": false,
+          "pushed_at": "2026-08-10T09:58:02Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T09:58:02Z"
+    },
+    {
+      "name": "Swell",
+      "category": "liquid-restaking",
+      "website": "https://www.swellnetwork.io",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 25255461,
+        "ethereum_tvl_share_pct": 0.0605,
+        "defillama_protocol_slugs": [
+          "swell-liquid-staking"
+        ],
+        "ethereum_tvl_rank_in_list": 28
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "SwellNetwork/v3-core-public",
+          "url": "https://github.com/SwellNetwork/v3-core-public",
+          "description": null,
+          "stars": 34,
+          "forks": 40,
+          "archived": false,
+          "pushed_at": "2026-07-08T06:09:10Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-07-08T06:09:10Z"
+    },
+    {
+      "name": "Gearbox",
+      "category": "leveraged-lending",
+      "website": "https://gearbox.fi",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 16453906,
+        "ethereum_tvl_share_pct": 0.0394,
+        "defillama_protocol_slugs": [
+          "gearbox"
+        ],
+        "ethereum_tvl_rank_in_list": 29
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Gearbox-protocol/core-v3",
+          "url": "https://github.com/Gearbox-protocol/core-v3",
+          "description": "Gearbox V3 core — credit accounts, execution layer, and protocol logic",
+          "stars": 34,
+          "forks": 15,
+          "archived": false,
+          "pushed_at": "2026-08-06T12:59:50Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "sdk",
+          "name": "Gearbox-protocol/sdk",
+          "url": "https://github.com/Gearbox-protocol/sdk",
+          "description": "Gearbox core types SDK",
+          "stars": 9,
+          "forks": 13,
+          "archived": false,
+          "pushed_at": "2026-08-10T12:49:47Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-10T12:49:47Z"
+    },
+    {
+      "name": "Set Protocol",
+      "category": "asset-management",
+      "website": "https://www.tokensets.com",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 10032936,
+        "ethereum_tvl_share_pct": 0.024,
+        "defillama_protocol_slugs": [
+          "set-protocol"
+        ],
+        "ethereum_tvl_rank_in_list": 30
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "SetProtocol/set-protocol-v2",
+          "url": "https://github.com/SetProtocol/set-protocol-v2",
+          "description": "Set Protocol V2",
+          "stars": 132,
+          "forks": 109,
+          "archived": false,
+          "pushed_at": "2024-07-26T15:14:39Z",
+          "default_branch": "master",
+          "license": null
+        },
+        {
+          "role": "contracts",
+          "name": "IndexCoop/index-coop-smart-contracts",
+          "url": "https://github.com/IndexCoop/index-coop-smart-contracts",
+          "description": "Repo housing contracts, deploys, and js library for Index Coop",
+          "stars": 115,
+          "forks": 54,
+          "archived": false,
+          "pushed_at": "2026-05-13T12:58:30Z",
+          "default_branch": "master",
+          "license": "Apache-2.0"
+        }
+      ],
+      "github_last_push_at": "2026-05-13T12:58:30Z"
+    },
+    {
+      "name": "Origin Dollar",
+      "category": "stablecoin-yield",
+      "website": "https://www.originprotocol.com/ousd",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 5728883,
+        "ethereum_tvl_share_pct": 0.0137,
+        "defillama_protocol_slugs": [
+          "origin-dollar"
+        ],
+        "ethereum_tvl_rank_in_list": 31
+      },
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "OriginProtocol/origin-dollar",
+          "url": "https://github.com/OriginProtocol/origin-dollar",
+          "description": "OUSD and OETH are stablecoins that passively accrue yield while you are holding it",
+          "stars": 150,
+          "forks": 113,
+          "archived": false,
+          "pushed_at": "2026-08-10T09:58:02Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T09:58:02Z"
+    },
+    {
+      "name": "Harvest Finance",
+      "category": "yield-aggregator",
+      "website": "https://harvest.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 3728495,
+        "ethereum_tvl_share_pct": 0.0089,
+        "defillama_protocol_slugs": [
+          "harvest-finance"
+        ],
+        "ethereum_tvl_rank_in_list": 32
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "harvest-finance/harvest-strategy",
+          "url": "https://github.com/harvest-finance/harvest-strategy",
+          "description": "The Hardhat environment for strategy development",
+          "stars": 107,
+          "forks": 42,
+          "archived": false,
+          "pushed_at": "2023-04-14T00:48:07Z",
+          "default_branch": "master",
+          "license": null
+        },
+        {
+          "role": "frontend",
+          "name": "harvest-finance/harvest-front",
+          "url": "https://github.com/harvest-finance/harvest-front",
+          "description": "Front-end for Harvest",
+          "stars": 0,
+          "forks": 6,
+          "archived": false,
+          "pushed_at": "2023-03-14T18:13:17Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2023-04-14T00:48:07Z"
+    },
+    {
+      "name": "Hop Protocol",
+      "category": "bridge",
+      "website": "https://hop.exchange",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 2417840,
+        "ethereum_tvl_share_pct": 0.0058,
+        "defillama_protocol_slugs": [
+          "hop-protocol"
+        ],
+        "ethereum_tvl_rank_in_list": 33
+      },
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "hop-protocol/hop",
+          "url": "https://github.com/hop-protocol/hop",
+          "description": "🐰 Hop Protocol Monorepo",
+          "stars": 2825,
+          "forks": 213,
+          "archived": false,
+          "pushed_at": "2025-10-29T16:38:04Z",
+          "default_branch": "develop",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2025-10-29T16:38:04Z"
+    },
+    {
+      "name": "Reflexer",
+      "category": "cdp-stablecoin",
+      "website": "https://reflexer.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 2089671,
+        "ethereum_tvl_share_pct": 0.005,
+        "defillama_protocol_slugs": [
+          "reflexer"
+        ],
+        "ethereum_tvl_rank_in_list": 34
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "reflexer-labs/geb",
+          "url": "https://github.com/reflexer-labs/geb",
+          "description": "Core smart contracts for GEB",
+          "stars": 142,
+          "forks": 35,
+          "archived": false,
+          "pushed_at": "2023-12-11T20:02:53Z",
+          "default_branch": "master",
+          "license": "AGPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "reflexer-labs/geb-app",
+          "url": "https://github.com/reflexer-labs/geb-app",
+          "description": "Open source dashboard for managing GEB Safes",
+          "stars": 2,
+          "forks": 3,
+          "archived": false,
+          "pushed_at": "2024-08-06T02:20:42Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2024-08-06T02:20:42Z"
+    },
+    {
+      "name": "Goldfinch",
+      "category": "lending-rwa",
+      "website": "https://goldfinch.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 1704321,
+        "ethereum_tvl_share_pct": 0.0041,
+        "defillama_protocol_slugs": [
+          "goldfinch"
+        ],
+        "ethereum_tvl_rank_in_list": 35
+      },
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "goldfinch-eng/mono",
+          "url": "https://github.com/goldfinch-eng/mono",
+          "description": "The main Goldfinch monorepo, including contracts, front-ends, etc.",
+          "stars": 66,
+          "forks": 45,
+          "archived": false,
+          "pushed_at": "2025-12-01T00:29:19Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2025-12-01T00:29:19Z"
+    },
+    {
+      "name": "Superfluid",
+      "category": "payments-streaming",
+      "website": "https://www.superfluid.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 1486363,
+        "ethereum_tvl_share_pct": 0.0036,
+        "defillama_protocol_slugs": [
+          "superfluid"
+        ],
+        "ethereum_tvl_rank_in_list": 36
+      },
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "superfluid-org/protocol-monorepo",
+          "url": "https://github.com/superfluid-org/protocol-monorepo",
+          "description": "Superfluid Protocol Monorepo: the specification, implementations, peripherals and development kits.",
+          "stars": 905,
+          "forks": 264,
+          "archived": false,
+          "pushed_at": "2026-08-07T14:27:02Z",
+          "default_branch": "dev",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-07T14:27:02Z"
+    },
+    {
+      "name": "Idle",
+      "category": "yield-aggregator",
+      "website": "https://idle.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 1407432,
+        "ethereum_tvl_share_pct": 0.0034,
+        "defillama_protocol_slugs": [
+          "idle"
+        ],
+        "ethereum_tvl_rank_in_list": 37
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Idle-Labs/idle-tranches",
+          "url": "https://github.com/Idle-Labs/idle-tranches",
+          "description": "Idle Perpertual Yield Tranches contract implementation / Pareto credit vaults",
+          "stars": 55,
+          "forks": 31,
+          "archived": false,
+          "pushed_at": "2026-08-05T15:25:22Z",
+          "default_branch": "master",
+          "license": null
+        },
+        {
+          "role": "frontend",
+          "name": "Idle-Labs/idle-dashboard-new",
+          "url": "https://github.com/Idle-Labs/idle-dashboard-new",
+          "description": null,
+          "stars": 0,
+          "forks": 0,
+          "archived": false,
+          "pushed_at": "2025-07-23T16:41:45Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-05T15:25:22Z"
+    },
+    {
+      "name": "Sommelier",
+      "category": "yield-aggregator",
+      "website": "https://www.sommelier.finance",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 750158,
+        "ethereum_tvl_share_pct": 0.0018,
+        "defillama_protocol_slugs": [
+          "sommelier"
+        ],
+        "ethereum_tvl_rank_in_list": 38
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "PeggyJV/cellar-contracts",
+          "url": "https://github.com/PeggyJV/cellar-contracts",
+          "description": "Cellar Contracts for Sommelier",
+          "stars": 85,
+          "forks": 43,
+          "archived": false,
+          "pushed_at": "2024-11-25T09:28:52Z",
+          "default_branch": "main",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "backend",
+          "name": "PeggyJV/steward-registry",
+          "url": "https://github.com/PeggyJV/steward-registry",
+          "description": "Temporary measure until pubsub module is complete",
+          "stars": 1,
+          "forks": 40,
+          "archived": true,
+          "pushed_at": "2024-05-28T16:21:29Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2024-11-25T09:28:52Z"
+    },
+    {
+      "name": "Sherlock",
+      "category": "insurance",
+      "website": "https://sherlock.xyz",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 501545,
+        "ethereum_tvl_share_pct": 0.0012,
+        "defillama_protocol_slugs": [
+          "sherlock"
+        ],
+        "ethereum_tvl_rank_in_list": 39
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "sherlock-protocol/sherlock-v2-core",
+          "url": "https://github.com/sherlock-protocol/sherlock-v2-core",
+          "description": " Core smart contracts of Sherlock V2",
+          "stars": 26,
+          "forks": 16,
+          "archived": false,
+          "pushed_at": "2025-07-02T13:24:54Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2025-07-02T13:24:54Z"
+    },
+    {
+      "name": "TrueFi",
+      "category": "lending",
+      "website": "https://truefi.io",
+      "ethereum_market": {
+        "ethereum_tvl_usd": 21654,
+        "ethereum_tvl_share_pct": 0.0001,
+        "defillama_protocol_slugs": [
+          "truefi"
+        ],
+        "ethereum_tvl_rank_in_list": 40
+      },
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "trusttoken/contracts-pre22",
+          "url": "https://github.com/trusttoken/contracts-pre22",
+          "description": "TrustToken smart contracts written pre 2022. Includes TrueCurrencies and TrueFi Pools.",
+          "stars": 318,
+          "forks": 132,
+          "archived": false,
+          "pushed_at": "2025-02-17T15:23:59Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "trusttoken/truefi-spec",
+          "url": "https://github.com/trusttoken/truefi-spec",
+          "description": "Under-collateralized lending and defi smart contracts",
+          "stars": 8,
+          "forks": 0,
+          "archived": false,
+          "pushed_at": "2021-10-27T00:14:08Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2025-02-17T15:23:59Z"
+    },
+    {
+      "name": "0x Protocol",
+      "category": "dex-infrastructure",
+      "website": "https://0x.org",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "0xProject/protocol",
+          "url": "https://github.com/0xProject/protocol",
+          "description": null,
+          "stars": 400,
+          "forks": 218,
+          "archived": false,
+          "pushed_at": "2026-08-01T22:52:49Z",
+          "default_branch": "development",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-01T22:52:49Z"
+    },
+    {
+      "name": "1inch",
+      "category": "dex-aggregator",
+      "website": "https://1inch.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "1inch/limit-order-protocol",
+          "url": "https://github.com/1inch/limit-order-protocol",
+          "description": null,
+          "stars": 307,
+          "forks": 164,
+          "archived": false,
+          "pushed_at": "2026-08-07T11:46:21Z",
+          "default_branch": "master",
+          "license": "MIT"
+        },
+        {
+          "role": "contracts",
+          "name": "1inch/spot-price-aggregator",
+          "url": "https://github.com/1inch/spot-price-aggregator",
+          "description": "Liquidity-weighted dex price oracle for offchain price discovery",
+          "stars": 311,
+          "forks": 89,
+          "archived": false,
+          "pushed_at": "2026-06-17T23:44:41Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-07T11:46:21Z"
+    },
+    {
+      "name": "Aave",
+      "category": "lending",
+      "website": "https://aave.com",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "aave/aave-v3-origin",
+          "url": "https://github.com/aave/aave-v3-origin",
+          "description": "Aave v3.1 protocol",
+          "stars": 7,
+          "forks": 8,
+          "archived": false,
+          "pushed_at": "2026-03-31T21:51:26Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "aave/aave-v3-core",
+          "url": "https://github.com/aave/aave-v3-core",
+          "description": "This repository contains the core smart contracts of the Aave V3 protocol.",
+          "stars": 1114,
+          "forks": 735,
+          "archived": true,
+          "pushed_at": "2024-09-03T13:56:47Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "frontend",
+          "name": "aave/interface",
+          "url": "https://github.com/aave/interface",
+          "description": "Interface to access the Aave Protocol",
+          "stars": 535,
+          "forks": 491,
+          "archived": false,
+          "pushed_at": "2026-08-06T11:47:42Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-06T11:47:42Z"
+    },
+    {
+      "name": "Across Protocol",
+      "category": "bridge",
+      "website": "https://across.to",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "across-protocol/contracts",
+          "url": "https://github.com/across-protocol/contracts",
+          "description": "Smart contracts for Across protocol",
+          "stars": 151,
+          "forks": 89,
+          "archived": false,
+          "pushed_at": "2026-08-10T02:40:57Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "sdk",
+          "name": "across-protocol/sdk",
+          "url": "https://github.com/across-protocol/sdk",
+          "description": "Repository for shared logic and useful utilities",
+          "stars": 28,
+          "forks": 26,
+          "archived": false,
+          "pushed_at": "2026-08-10T09:51:48Z",
+          "default_branch": "master",
+          "license": "AGPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T09:51:48Z"
+    },
+    {
+      "name": "AirSwap",
+      "category": "dex",
+      "website": "https://www.airswap.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "airswap/airswap-protocols",
+          "url": "https://github.com/airswap/airswap-protocols",
+          "description": "AirSwap DEX and DAO Smart Contracts and Developer Tools",
+          "stars": 243,
+          "forks": 98,
+          "archived": false,
+          "pushed_at": "2026-04-14T01:23:33Z",
+          "default_branch": "develop",
+          "license": "MIT"
+        },
+        {
+          "role": "frontend",
+          "name": "airswap/airswap-web",
+          "url": "https://github.com/airswap/airswap-web",
+          "description": "AirSwap Web App",
+          "stars": 153,
+          "forks": 76,
+          "archived": false,
+          "pushed_at": "2025-11-18T19:35:21Z",
+          "default_branch": "develop",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-04-14T01:23:33Z"
+    },
+    {
+      "name": "Ajna",
+      "category": "lending",
+      "website": "https://www.ajna.finance",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "ajna-finance/ajna-core",
+          "url": "https://github.com/ajna-finance/ajna-core",
+          "description": "The Ajna protocol is a non-custodial, peer-to-peer, permissionless lending, borrowing and trading system that requires no governance or external price feeds to function.",
+          "stars": 42,
+          "forks": 12,
+          "archived": false,
+          "pushed_at": "2026-03-09T19:39:45Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-03-09T19:39:45Z"
+    },
+    {
+      "name": "Angle Protocol",
+      "category": "stablecoin",
+      "website": "https://www.angle.money",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "AngleProtocol/angle-core",
+          "url": "https://github.com/AngleProtocol/angle-core",
+          "description": "🇪🇺 Smart contracts for the Core Module and the governance of the Angle Protocol",
+          "stars": 92,
+          "forks": 25,
+          "archived": false,
+          "pushed_at": "2024-02-17T10:27:58Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "contracts",
+          "name": "AngleProtocol/angle-transmuter",
+          "url": "https://github.com/AngleProtocol/angle-transmuter",
+          "description": "⚗️ Smart contracts for Transmuter, an autonomous and modular price stability module for decentralized stablecoin protocols",
+          "stars": 31,
+          "forks": 16,
+          "archived": false,
+          "pushed_at": "2024-11-20T15:41:02Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2024-11-20T15:41:02Z"
+    },
+    {
+      "name": "Aragon",
+      "category": "dao-tooling",
+      "website": "https://aragon.org",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "aragon/osx",
+          "url": "https://github.com/aragon/osx",
+          "description": "Aragon OSx Protocol",
+          "stars": 104,
+          "forks": 61,
+          "archived": false,
+          "pushed_at": "2026-08-04T13:57:08Z",
+          "default_branch": "main",
+          "license": "AGPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "aragon/app",
+          "url": "https://github.com/aragon/app",
+          "description": "Human-centered DAO infrastructure",
+          "stars": 4,
+          "forks": 14,
+          "archived": false,
+          "pushed_at": "2026-08-10T12:53:50Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-10T12:53:50Z"
+    },
+    {
+      "name": "Balancer",
+      "category": "dex",
+      "website": "https://balancer.fi",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "balancer/balancer-v3-monorepo",
+          "url": "https://github.com/balancer/balancer-v3-monorepo",
+          "description": null,
+          "stars": 140,
+          "forks": 114,
+          "archived": false,
+          "pushed_at": "2026-08-03T18:38:35Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "balancer/frontend-v3",
+          "url": "https://github.com/balancer/frontend-v3",
+          "description": "Deprecated, the app was moved into our frontend monorepo.",
+          "stars": 8,
+          "forks": 11,
+          "archived": true,
+          "pushed_at": "2024-10-14T13:01:56Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-03T18:38:35Z"
+    },
+    {
+      "name": "Bancor",
+      "category": "dex",
+      "website": "https://bancor.network",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "bancorprotocol/contracts-v3",
+          "url": "https://github.com/bancorprotocol/contracts-v3",
+          "description": "Bancor is a decentralized trading and yield protocol. Its network of on-chain automated market makers (AMMs) supports instant token-to-token trades, as well as single-sided liquidity provision, auto-compounding rewards and 100% impermanent loss protection for any listed asset.",
+          "stars": 148,
+          "forks": 49,
+          "archived": false,
+          "pushed_at": "2026-07-29T10:52:23Z",
+          "default_branch": "dev",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "frontend",
+          "name": "bancorprotocol/webapp",
+          "url": "https://github.com/bancorprotocol/webapp",
+          "description": "Bancor Swap/Analytics webapp",
+          "stars": 31,
+          "forks": 35,
+          "archived": true,
+          "pushed_at": "2021-11-03T10:02:40Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-07-29T10:52:23Z"
+    },
+    {
+      "name": "Bebop",
+      "category": "dex",
+      "website": "https://bebop.xyz",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "bebop-dex/bebop-jam-contracts",
+          "url": "https://github.com/bebop-dex/bebop-jam-contracts",
+          "description": null,
+          "stars": 5,
+          "forks": 1,
+          "archived": false,
+          "pushed_at": "2025-06-26T17:07:45Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2025-06-26T17:07:45Z"
+    },
+    {
+      "name": "Centrifuge",
+      "category": "rwa",
+      "website": "https://centrifuge.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "centrifuge/liquidity-pools",
+          "url": "https://github.com/centrifuge/liquidity-pools",
+          "description": "Liquidity Pools enable seamless deployment of Centrifuge pools on any EVM-compatible blockchain",
+          "stars": 28,
+          "forks": 16,
+          "archived": false,
+          "pushed_at": "2025-01-13T14:52:49Z",
+          "default_branch": "main",
+          "license": "LGPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "centrifuge/apps",
+          "url": "https://github.com/centrifuge/apps",
+          "description": "Monorepo for Centrifuge frontends, including Centrifuge App, onboarding api, and Fabric design system.",
+          "stars": 34,
+          "forks": 21,
+          "archived": false,
+          "pushed_at": "2025-10-01T00:23:28Z",
+          "default_branch": "main",
+          "license": "LGPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2025-10-01T00:23:28Z"
+    },
+    {
+      "name": "CoW Protocol",
+      "category": "dex-aggregator",
+      "website": "https://cow.fi",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "cowprotocol/contracts",
+          "url": "https://github.com/cowprotocol/contracts",
+          "description": "Smart contracts for CoW Protocol",
+          "stars": 158,
+          "forks": 56,
+          "archived": false,
+          "pushed_at": "2026-08-04T12:05:58Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "backend",
+          "name": "cowprotocol/services",
+          "url": "https://github.com/cowprotocol/services",
+          "description": "Off-chain services for CoW Protocol",
+          "stars": 312,
+          "forks": 183,
+          "archived": false,
+          "pushed_at": "2026-08-10T13:14:25Z",
+          "default_branch": "main",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "frontend",
+          "name": "cowprotocol/cowswap",
+          "url": "https://github.com/cowprotocol/cowswap",
+          "description": "🐮 CowSwap: First CoW Protocol UI",
+          "stars": 191,
+          "forks": 178,
+          "archived": false,
+          "pushed_at": "2026-08-10T13:12:31Z",
+          "default_branch": "develop",
+          "license": "GPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T13:14:25Z"
+    },
+    {
+      "name": "DODO",
+      "category": "dex",
+      "website": "https://dodoex.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "DODOEX/contractV2",
+          "url": "https://github.com/DODOEX/contractV2",
+          "description": "Smart contracts for DODOEX V2",
+          "stars": 166,
+          "forks": 101,
+          "archived": false,
+          "pushed_at": "2025-11-12T07:18:13Z",
+          "default_branch": "main",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "contracts",
+          "name": "DODOEX/dodo-route-contract",
+          "url": "https://github.com/DODOEX/dodo-route-contract",
+          "description": null,
+          "stars": 7,
+          "forks": 8,
+          "archived": false,
+          "pushed_at": "2024-11-14T16:37:17Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2025-11-12T07:18:13Z"
+    },
+    {
+      "name": "ENS",
+      "category": "identity",
+      "website": "https://ens.domains",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "ensdomains/ens-contracts",
+          "url": "https://github.com/ensdomains/ens-contracts",
+          "description": "The core contracts of the ENS protocol ",
+          "stars": 725,
+          "forks": 573,
+          "archived": false,
+          "pushed_at": "2026-07-31T10:37:26Z",
+          "default_branch": "staging",
+          "license": "MIT"
+        },
+        {
+          "role": "frontend",
+          "name": "ensdomains/ens-app-v3",
+          "url": "https://github.com/ensdomains/ens-app-v3",
+          "description": "The official ENS manager app. Register and manage your ENS names here. ",
+          "stars": 192,
+          "forks": 191,
+          "archived": false,
+          "pushed_at": "2026-08-06T11:35:26Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-06T11:35:26Z"
+    },
+    {
+      "name": "Enzyme",
+      "category": "asset-management",
+      "website": "https://enzyme.finance",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "enzymefinance/protocol",
+          "url": "https://github.com/enzymefinance/protocol",
+          "description": "Enzyme Protocol Implementation",
+          "stars": 550,
+          "forks": 226,
+          "archived": false,
+          "pushed_at": "2026-05-29T09:25:31Z",
+          "default_branch": "dev",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "sdk",
+          "name": "enzymefinance/sdk",
+          "url": "https://github.com/enzymefinance/sdk",
+          "description": null,
+          "stars": 18,
+          "forks": 6,
+          "archived": false,
+          "pushed_at": "2026-08-04T08:01:58Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-04T08:01:58Z"
+    },
+    {
+      "name": "Ethena",
+      "category": "synthetic-dollar",
+      "website": "https://www.ethena.fi",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "ethena-labs/ethena_sats_adapters",
+          "url": "https://github.com/ethena-labs/ethena_sats_adapters",
+          "description": "adapters for awarding Ethena points to users of integrating protocols",
+          "stars": 20,
+          "forks": 99,
+          "archived": false,
+          "pushed_at": "2026-08-10T13:31:27Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-10T13:31:27Z"
+    },
+    {
+      "name": "Euler",
+      "category": "lending",
+      "website": "https://www.euler.finance",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "euler-xyz/euler-vault-kit",
+          "url": "https://github.com/euler-xyz/euler-vault-kit",
+          "description": "Build lending vaults which connect through Ethereum Vault Connector",
+          "stars": 221,
+          "forks": 73,
+          "archived": false,
+          "pushed_at": "2026-03-13T13:21:31Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "euler-xyz/ethereum-vault-connector",
+          "url": "https://github.com/euler-xyz/ethereum-vault-connector",
+          "description": "The Ethereum Vault Connector (EVC) is a mediator between Vaults that may have borrowing functionality.",
+          "stars": 172,
+          "forks": 46,
+          "archived": false,
+          "pushed_at": "2026-05-15T18:59:29Z",
+          "default_branch": "master",
+          "license": "GPL-2.0"
+        },
+        {
+          "role": "frontend",
+          "name": "euler-xyz/euler-interfaces",
+          "url": "https://github.com/euler-xyz/euler-interfaces",
+          "description": "Addresses, ABIs and interfaces for the Euler protocols — every deployed contract bytecode-verified against its source commit and audited baseline",
+          "stars": 5,
+          "forks": 26,
+          "archived": false,
+          "pushed_at": "2026-08-10T11:23:30Z",
+          "default_branch": "master",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-10T11:23:30Z"
+    },
+    {
+      "name": "Gnosis Conditional Tokens",
+      "category": "prediction-market-infrastructure",
+      "website": "https://conditional-tokens.readthedocs.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "gnosis/conditional-tokens-contracts",
+          "url": "https://github.com/gnosis/conditional-tokens-contracts",
+          "description": "Smart contracts for conditional tokens.",
+          "stars": 305,
+          "forks": 122,
+          "archived": false,
+          "pushed_at": "2023-01-24T03:47:20Z",
+          "default_branch": "master",
+          "license": "LGPL-3.0"
+        },
+        {
+          "role": "contracts",
+          "name": "gnosis/conditional-tokens-market-makers",
+          "url": "https://github.com/gnosis/conditional-tokens-market-makers",
+          "description": " Automated Market Maker (AMM) smart contracts for Conditional Tokens Markets.",
+          "stars": 134,
+          "forks": 59,
+          "archived": false,
+          "pushed_at": "2023-01-03T15:23:30Z",
+          "default_branch": "master",
+          "license": "LGPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2023-01-24T03:47:20Z"
+    },
+    {
+      "name": "Juicebox",
+      "category": "crowdfunding",
+      "website": "https://juicebox.money",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "jbx-protocol/juice-contracts-v3",
+          "url": "https://github.com/jbx-protocol/juice-contracts-v3",
+          "description": "⚙️  Juicebox core V3 contracts.",
+          "stars": 15,
+          "forks": 9,
+          "archived": false,
+          "pushed_at": "2024-02-19T09:59:05Z",
+          "default_branch": "main",
+          "license": null
+        },
+        {
+          "role": "frontend",
+          "name": "jbx-protocol/juice-interface",
+          "url": "https://github.com/jbx-protocol/juice-interface",
+          "description": "🧃 An app for using the JBX protocol.",
+          "stars": 200,
+          "forks": 125,
+          "archived": false,
+          "pushed_at": "2026-07-15T02:10:43Z",
+          "default_branch": "dev",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-07-15T02:10:43Z"
+    },
+    {
+      "name": "KyberSwap",
+      "category": "dex-aggregator",
+      "website": "https://kyberswap.com",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "sdk",
+          "name": "KyberNetwork/ks-sdk-core",
+          "url": "https://github.com/KyberNetwork/ks-sdk-core",
+          "description": "core elements required by both v1 and v2 sdk",
+          "stars": 0,
+          "forks": 5,
+          "archived": false,
+          "pushed_at": "2026-07-09T18:03:20Z",
+          "default_branch": "main",
+          "license": null
+        },
+        {
+          "role": "contracts",
+          "name": "KyberNetwork/ks-classic-sc",
+          "url": "https://github.com/KyberNetwork/ks-classic-sc",
+          "description": "🎛 Core smart contracts of DMM protocol",
+          "stars": 23,
+          "forks": 7,
+          "archived": false,
+          "pushed_at": "2023-12-06T03:56:19Z",
+          "default_branch": "master",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-07-09T18:03:20Z"
+    },
+    {
+      "name": "LayerZero",
+      "category": "messaging-bridge",
+      "website": "https://layerzero.network",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "LayerZero-Labs/LayerZero-v2",
+          "url": "https://github.com/LayerZero-Labs/LayerZero-v2",
+          "description": null,
+          "stars": 788,
+          "forks": 496,
+          "archived": false,
+          "pushed_at": "2026-06-29T08:23:08Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-06-29T08:23:08Z"
+    },
+    {
+      "name": "Liquity",
+      "category": "cdp-stablecoin",
+      "website": "https://www.liquity.org",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "liquity/bold",
+          "url": "https://github.com/liquity/bold",
+          "description": "Liquity v2 monorepo containing the contracts, subgraph and frontend.",
+          "stars": 136,
+          "forks": 139,
+          "archived": false,
+          "pushed_at": "2026-07-13T11:20:09Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "monorepo",
+          "name": "liquity/dev",
+          "url": "https://github.com/liquity/dev",
+          "description": "Liquity v1 monorepo containing the contracts, SDK and Dev UI frontend.",
+          "stars": 359,
+          "forks": 341,
+          "archived": false,
+          "pushed_at": "2025-11-26T22:27:01Z",
+          "default_branch": "main",
+          "license": "GPL-3.0"
+        }
+      ],
+      "github_last_push_at": "2026-07-13T11:20:09Z"
+    },
+    {
+      "name": "LooksRare",
+      "category": "nft-marketplace",
+      "website": "https://looksrare.org",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "LooksRare/contracts-exchange-v2",
+          "url": "https://github.com/LooksRare/contracts-exchange-v2",
+          "description": "LooksRare exchange contracts (v2)",
+          "stars": 12,
+          "forks": 5,
+          "archived": false,
+          "pushed_at": "2023-10-16T15:13:11Z",
+          "default_branch": "master",
+          "license": "MIT"
+        },
+        {
+          "role": "sdk",
+          "name": "LooksRare/looksrare-sdk",
+          "url": "https://github.com/LooksRare/looksrare-sdk",
+          "description": "LooksRare TypeScript SDK",
+          "stars": 99,
+          "forks": 47,
+          "archived": true,
+          "pushed_at": "2023-04-20T14:49:52Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2023-10-16T15:13:11Z"
+    },
+    {
+      "name": "Manifold",
+      "category": "nft-creator",
+      "website": "https://manifold.xyz",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "manifoldxyz/creator-core-solidity",
+          "url": "https://github.com/manifoldxyz/creator-core-solidity",
+          "description": null,
+          "stars": 139,
+          "forks": 60,
+          "archived": false,
+          "pushed_at": "2024-11-25T23:10:00Z",
+          "default_branch": "main",
+          "license": null
+        },
+        {
+          "role": "sdk",
+          "name": "manifoldxyz/client-sdk",
+          "url": "https://github.com/manifoldxyz/client-sdk",
+          "description": null,
+          "stars": 6,
+          "forks": 1,
+          "archived": false,
+          "pushed_at": "2026-05-12T16:40:16Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-05-12T16:40:16Z"
+    },
+    {
+      "name": "Maverick Protocol",
+      "category": "dex",
+      "website": "https://www.mav.xyz",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "maverickprotocol/maverick-v2-examples",
+          "url": "https://github.com/maverickprotocol/maverick-v2-examples",
+          "description": null,
+          "stars": 5,
+          "forks": 2,
+          "archived": false,
+          "pushed_at": "2025-01-02T14:58:32Z",
+          "default_branch": "main",
+          "license": null
+        },
+        {
+          "role": "contracts",
+          "name": "maverickprotocol/maverick-v1-interfaces",
+          "url": "https://github.com/maverickprotocol/maverick-v1-interfaces",
+          "description": null,
+          "stars": 13,
+          "forks": 5,
+          "archived": false,
+          "pushed_at": "2024-06-05T16:08:36Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2025-01-02T14:58:32Z"
+    },
+    {
+      "name": "Notional",
+      "category": "fixed-rate-lending",
+      "website": "https://notional.finance",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "notional-finance/contracts-v3",
+          "url": "https://github.com/notional-finance/contracts-v3",
+          "description": null,
+          "stars": 7,
+          "forks": 6,
+          "archived": false,
+          "pushed_at": "2025-02-03T22:32:16Z",
+          "default_branch": "master-v3",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "monorepo",
+          "name": "notional-finance/notional-monorepo",
+          "url": "https://github.com/notional-finance/notional-monorepo",
+          "description": "Notional Finanace SDK Monorepo",
+          "stars": 14,
+          "forks": 4,
+          "archived": false,
+          "pushed_at": "2026-06-19T18:21:04Z",
+          "default_branch": "v4/dev",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-06-19T18:21:04Z"
+    },
+    {
+      "name": "Ondo Finance",
+      "category": "rwa",
+      "website": "https://ondo.finance",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "ondoprotocol/ondo-v1",
+          "url": "https://github.com/ondoprotocol/ondo-v1",
+          "description": null,
+          "stars": 37,
+          "forks": 30,
+          "archived": false,
+          "pushed_at": "2022-05-05T20:51:12Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2022-05-05T20:51:12Z"
+    },
+    {
+      "name": "OpenSea Seaport",
+      "category": "nft-marketplace-protocol",
+      "website": "https://opensea.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "ProjectOpenSea/seaport",
+          "url": "https://github.com/ProjectOpenSea/seaport",
+          "description": "Seaport is a marketplace protocol for safely and efficiently buying and selling NFTs.",
+          "stars": 2254,
+          "forks": 654,
+          "archived": false,
+          "pushed_at": "2026-07-31T23:41:15Z",
+          "default_branch": "main",
+          "license": "MIT"
+        },
+        {
+          "role": "sdk",
+          "name": "ProjectOpenSea/seaport-js",
+          "url": "https://github.com/ProjectOpenSea/seaport-js",
+          "description": "A TypeScript library to interface with the Seaport marketplace.",
+          "stars": 267,
+          "forks": 185,
+          "archived": false,
+          "pushed_at": "2026-08-10T11:57:12Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T11:57:12Z"
+    },
+    {
+      "name": "ParaSwap",
+      "category": "dex-aggregator",
+      "website": "https://www.paraswap.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "sdk",
+          "name": "VeloraDEX/paraswap-dex-lib",
+          "url": "https://github.com/VeloraDEX/paraswap-dex-lib",
+          "description": "DexLib is a library used by ParaSwap backend to integrate with decentralized exchanges. This library enables external DEX developers to integrate their DEX with ParaSwap by creating pull requests to this repository.",
+          "stars": 810,
+          "forks": 385,
+          "archived": false,
+          "pushed_at": "2026-08-10T11:58:56Z",
+          "default_branch": "master",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "contracts",
+          "name": "VeloraDEX/augustus-v5",
+          "url": "https://github.com/VeloraDEX/augustus-v5",
+          "description": null,
+          "stars": 4,
+          "forks": 4,
+          "archived": false,
+          "pushed_at": "2024-06-05T22:16:18Z",
+          "default_branch": "main",
+          "license": null
+        }
+      ],
+      "github_last_push_at": "2026-08-10T11:58:56Z"
+    },
+    {
+      "name": "Prisma Finance",
+      "category": "cdp-stablecoin",
+      "website": "https://prismafinance.com",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "prisma-fi/prisma-contracts",
+          "url": "https://github.com/prisma-fi/prisma-contracts",
+          "description": "A decentralized, non-custodial stablecoin backed by Ethereum liquid staking tokens",
+          "stars": 24,
+          "forks": 21,
+          "archived": false,
+          "pushed_at": "2024-01-25T18:07:46Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2024-01-25T18:07:46Z"
+    },
+    {
+      "name": "Request Network",
+      "category": "payments",
+      "website": "https://request.network",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "RequestNetwork/requestNetwork",
+          "url": "https://github.com/RequestNetwork/requestNetwork",
+          "description": "A JavaScript library for interacting with the Request Network protocol",
+          "stars": 386,
+          "forks": 93,
+          "archived": false,
+          "pushed_at": "2026-08-05T15:22:41Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-05T15:22:41Z"
+    },
+    {
+      "name": "Sablier",
+      "category": "payments-streaming",
+      "website": "https://sablier.com",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "sablier-labs/evm-monorepo",
+          "url": "https://github.com/sablier-labs/evm-monorepo",
+          "description": "Monorepo for Sablier's EVM smart contracts including Lockup, Flow, Airdrops, Bob and Utils protocols",
+          "stars": 351,
+          "forks": 82,
+          "archived": false,
+          "pushed_at": "2026-08-01T16:16:39Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "sablier-labs/airdrops",
+          "url": "https://github.com/sablier-labs/airdrops",
+          "description": "🌳 Smart contracts for Merkle-based airdrop distributions",
+          "stars": 18,
+          "forks": 3,
+          "archived": false,
+          "pushed_at": "2026-06-17T12:51:10Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-01T16:16:39Z"
+    },
+    {
+      "name": "Safe",
+      "category": "wallet-dao-infrastructure",
+      "website": "https://safe.global",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "safe-fndn/safe-smart-account",
+          "url": "https://github.com/safe-fndn/safe-smart-account",
+          "description": "Safe allows secure management of blockchain assets. ",
+          "stars": 2171,
+          "forks": 1147,
+          "archived": false,
+          "pushed_at": "2026-06-05T07:02:10Z",
+          "default_branch": "main",
+          "license": "LGPL-3.0"
+        },
+        {
+          "role": "frontend",
+          "name": "safe-global/safe-wallet-monorepo",
+          "url": "https://github.com/safe-global/safe-wallet-monorepo",
+          "description": "Safe{Wallet} – smart account wallet",
+          "stars": 582,
+          "forks": 655,
+          "archived": false,
+          "pushed_at": "2026-08-10T12:52:50Z",
+          "default_branch": "dev",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "backend",
+          "name": "safe-global/safe-transaction-service",
+          "url": "https://github.com/safe-global/safe-transaction-service",
+          "description": "Keeps track of transactions sent via Safe contacts and confirmed transactions. It also keeps track of Ether and ERC20 token transfers to Safe contracts.",
+          "stars": 235,
+          "forks": 336,
+          "archived": false,
+          "pushed_at": "2026-08-10T06:48:57Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T12:52:50Z"
+    },
+    {
+      "name": "Silo Finance",
+      "category": "lending",
+      "website": "https://www.silo.finance",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "silo-finance/silo-contracts-v3",
+          "url": "https://github.com/silo-finance/silo-contracts-v3",
+          "description": "Monorepo for Silo Protocol contracts V3",
+          "stars": 28,
+          "forks": 35,
+          "archived": false,
+          "pushed_at": "2026-08-10T09:40:18Z",
+          "default_branch": "develop",
+          "license": "NOASSERTION"
+        },
+        {
+          "role": "contracts",
+          "name": "silo-finance/silo-contracts-v3",
+          "url": "https://github.com/silo-finance/silo-contracts-v3",
+          "description": "Monorepo for Silo Protocol contracts V3",
+          "stars": 28,
+          "forks": 35,
+          "archived": false,
+          "pushed_at": "2026-08-10T09:40:18Z",
+          "default_branch": "develop",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T09:40:18Z"
+    },
+    {
+      "name": "Snapshot",
+      "category": "governance",
+      "website": "https://snapshot.box",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "frontend",
+          "name": "snapshot-labs/snapshot-v1",
+          "url": "https://github.com/snapshot-labs/snapshot-v1",
+          "description": "V1 interface for Snapshot. Join us on Discord http://discord.snapshot.org",
+          "stars": 9097,
+          "forks": 1233,
+          "archived": false,
+          "pushed_at": "2026-07-06T11:49:02Z",
+          "default_branch": "master",
+          "license": "MIT"
+        },
+        {
+          "role": "backend",
+          "name": "snapshot-labs/snapshot-hub",
+          "url": "https://github.com/snapshot-labs/snapshot-hub",
+          "description": "Moved to https://github.com/snapshot-labs/sx-monorepo",
+          "stars": 103,
+          "forks": 187,
+          "archived": true,
+          "pushed_at": "2026-05-07T16:03:52Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-07-06T11:49:02Z"
+    },
+    {
+      "name": "Stargate",
+      "category": "bridge",
+      "website": "https://stargate.finance",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "stargate-protocol/stargate-v2",
+          "url": "https://github.com/stargate-protocol/stargate-v2",
+          "description": null,
+          "stars": 62,
+          "forks": 61,
+          "archived": false,
+          "pushed_at": "2026-08-07T19:35:53Z",
+          "default_branch": "main",
+          "license": "NOASSERTION"
+        }
+      ],
+      "github_last_push_at": "2026-08-07T19:35:53Z"
+    },
+    {
+      "name": "SuperRare",
+      "category": "nft-marketplace",
+      "website": "https://superrare.com",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "superrare/core",
+          "url": "https://github.com/superrare/core",
+          "description": "Core smart contracts of  Rare Protocol ",
+          "stars": 0,
+          "forks": 0,
+          "archived": false,
+          "pushed_at": "2026-07-17T19:39:23Z",
+          "default_branch": "main",
+          "license": "MIT"
+        },
+        {
+          "role": "sdk",
+          "name": "superrare/rare-sdk",
+          "url": "https://github.com/superrare/rare-sdk",
+          "description": "SuperRare / Rare Protocol TypeScript SDK: marketplace, minting, auctions, offers, releases, and the Rare API client",
+          "stars": 0,
+          "forks": 0,
+          "archived": false,
+          "pushed_at": "2026-08-04T14:14:27Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-04T14:14:27Z"
+    },
+    {
+      "name": "Sushi",
+      "category": "dex",
+      "website": "https://www.sushi.com",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "monorepo",
+          "name": "sushi-labs/sushiswap",
+          "url": "https://github.com/sushi-labs/sushiswap",
+          "description": "Sushi 2.0 🍣",
+          "stars": 1941,
+          "forks": 1482,
+          "archived": false,
+          "pushed_at": "2026-08-10T00:16:57Z",
+          "default_branch": "master",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-08-10T00:16:57Z"
+    },
+    {
+      "name": "Synthetix",
+      "category": "derivatives",
+      "website": "https://synthetix.io",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "Synthetixio/synthetix-v3",
+          "url": "https://github.com/Synthetixio/synthetix-v3",
+          "description": "Monorepo of Synthetix's core smart contracts.",
+          "stars": 140,
+          "forks": 82,
+          "archived": true,
+          "pushed_at": "2025-08-27T04:22:44Z",
+          "default_branch": "main",
+          "license": "MIT"
+        },
+        {
+          "role": "sdk",
+          "name": "Synthetixio/synthetix-sdk",
+          "url": "https://github.com/Synthetixio/synthetix-sdk",
+          "description": "Synthetix Python SDK",
+          "stars": 0,
+          "forks": 1,
+          "archived": false,
+          "pushed_at": "2026-07-30T09:11:25Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-07-30T09:11:25Z"
+    },
+    {
+      "name": "Tally",
+      "category": "governance",
+      "website": "https://www.tally.xyz",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "withtally/tally-zero",
+          "url": "https://github.com/withtally/tally-zero",
+          "description": "A decentralized zero dependency voting client",
+          "stars": 32,
+          "forks": 15,
+          "archived": false,
+          "pushed_at": "2025-12-11T22:47:03Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2025-12-11T22:47:03Z"
+    },
+    {
+      "name": "Zora",
+      "category": "nft-social",
+      "website": "https://zora.co",
+      "ethereum_market": null,
+      "repositories": [
+        {
+          "role": "contracts",
+          "name": "ourzora/zora-protocol",
+          "url": "https://github.com/ourzora/zora-protocol",
+          "description": "Monorepo for Zora Protocol (contracts & sdks)",
+          "stars": 211,
+          "forks": 185,
+          "archived": false,
+          "pushed_at": "2026-07-16T15:26:11Z",
+          "default_branch": "main",
+          "license": "MIT"
+        },
+        {
+          "role": "contracts",
+          "name": "ourzora/zora-protocol",
+          "url": "https://github.com/ourzora/zora-protocol",
+          "description": "Monorepo for Zora Protocol (contracts & sdks)",
+          "stars": 211,
+          "forks": 185,
+          "archived": false,
+          "pushed_at": "2026-07-16T15:26:11Z",
+          "default_branch": "main",
+          "license": "MIT"
+        }
+      ],
+      "github_last_push_at": "2026-07-16T15:26:11Z"
+    }
+  ]
+}

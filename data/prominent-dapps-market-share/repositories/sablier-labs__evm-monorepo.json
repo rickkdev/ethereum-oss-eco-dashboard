@@ -1,0 +1,201 @@
+{
+  "repository": "sablier-labs/evm-monorepo",
+  "url": "https://github.com/sablier-labs/evm-monorepo",
+  "role": "contracts",
+  "protocols": [
+    "Sablier"
+  ],
+  "scannedAt": "2026-08-10T14:21:15.976Z",
+  "directPackages": [
+    "npm:@chainlink/contracts",
+    "npm:@openzeppelin/contracts",
+    "npm:@openzeppelin/contracts-upgradeable",
+    "npm:@openzeppelin/foundry-upgrades",
+    "npm:@prb/math",
+    "npm:@sablier/airdrops",
+    "npm:@sablier/devkit",
+    "npm:@sablier/evm-utils",
+    "npm:@sablier/flow",
+    "npm:@sablier/lockup",
+    "npm:forge-std",
+    "npm:husky",
+    "npm:lint-staged",
+    "npm:murky",
+    "npm:prettier",
+    "npm:solady",
+    "npm:solarray",
+    "npm:solhint"
+  ],
+  "sbomPackages": [
+    "actions/checkout",
+    "chainlink/contracts",
+    "husky",
+    "lint-staged",
+    "openzeppelin/contracts",
+    "openzeppelin/contracts-upgradeable",
+    "openzeppelin/foundry-upgrades",
+    "oven-sh/setup-bun",
+    "prb/math",
+    "prettier",
+    "sablier-labs/evm-monorepo",
+    "sablier-labs/gha-utils/.github/workflows/bulloak-check.yml",
+    "sablier-labs/gha-utils/.github/workflows/cron-stale.yml",
+    "sablier-labs/gha-utils/.github/workflows/forge-build.yml",
+    "sablier-labs/gha-utils/.github/workflows/forge-coverage.yml",
+    "sablier-labs/gha-utils/.github/workflows/forge-test.yml",
+    "sablier-labs/gha-utils/.github/workflows/full-check.yml",
+    "sablier/airdrops",
+    "sablier/devkit",
+    "sablier/evm-utils",
+    "sablier/flow",
+    "sablier/lockup",
+    "solady",
+    "solhint"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/check-deps.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"Check Dependencies\"\nrun-name: \"Check Dependencies\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{github.workflow}}-${{github.ref}}\n\non:\n  schedule:\n    - cron: \"0 3 * * 0\" # at 3:00 AM UTC on Sunday\n  workflow_dispatch:\n\njobs:\n  check-dependencies:\n    runs-on: ubuntu-latest\n    steps:\n      - name: \"Check out the repo\"\n        uses: actions/checkout@v5\n\n      - name: \"Install Bun\"\n        uses: oven-sh/setup-bun@v2\n\n      - name: \"Check dependencies versions for mismatch\"\n        run: bunx syncpack@14.2.1 lint\n"
+    },
+    {
+      "path": ".github/workflows/ci-airdrops.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Airdrops\"\nrun-name: \"CI Airdrops :: ${{ github.event.head_commit.message || github.event.pull_request.title }}\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{github.workflow}}-${{github.ref}}\n\non:\n  workflow_dispatch:\n  push: &path_filters\n    branches: [main, staging]\n    paths:\n      - \".github/workflows/ci-airdrops.yml\"\n      - \".github/workflows/ci-module.yml\"\n      - \"airdrops/**\"\n      - \"foundry.base.toml\"\n      - \"package.json\"\n  pull_request: *path_filters\n\njobs:\n  ci:\n    uses: \"./.github/workflows/ci-module.yml\"\n    secrets: inherit\n    with:\n      module: \"airdrops\"\n"
+    },
+    {
+      "path": ".github/workflows/ci-bob.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Bob\"\nrun-name: \"CI Bob :: ${{ github.event.head_commit.message || github.event.pull_request.title }}\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{github.workflow}}-${{github.ref}}\n\non:\n  workflow_dispatch:\n  push: &path_filters\n    branches: [main, staging]\n    paths:\n      - \".github/workflows/ci-bob.yml\"\n      - \".github/workflows/ci-module.yml\"\n      - \"bob/**\"\n      - \"foundry.base.toml\"\n      - \"package.json\"\n  pull_request: *path_filters\n\njobs:\n  ci:\n    uses: \"./.github/workflows/ci-module.yml\"\n    secrets: inherit\n    with:\n      exclude-unit-tests: true\n      match-path-coverage: \"tests/*/integration/**/*.sol\"\n      match-path-fork: \"tests/*/fork/**/*.sol\"\n      match-path-integration: \"tests/*/integration/**/*.sol\"\n      match-path-invariant: \"tests/*/invariant/**/*.sol\"\n      module: \"bob\"\n"
+    },
+    {
+      "path": ".github/workflows/ci-deep.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Deep\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n    inputs:\n      integrationFuzzRuns:\n        default: \"10000\"\n        description: \"Integration: number of fuzz runs.\"\n        required: false\n      invariantRuns:\n        default: \"1000\"\n        description: \"Invariant runs: number of sequences of function calls generated and run.\"\n        required: false\n      invariantDepth:\n        default: \"200\"\n        description: \"Invariant depth: number of function calls made in a given run.\"\n        required: false\n  schedule:\n    - cron: \"0 3 1 * *\" # at 3:00 AM UTC on the 1st of every month\n\njobs:\n  build:\n    name: \"${{ matrix.module }} / Build\"\n    strategy:\n      matrix:\n        module: [airdrops, bob, flow, lockup, utils]\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-build.yml@main\"\n    with:\n      cache-path: &cache-path |\n        ${{ matrix.module }}/cache\n        ${{ matrix.module }}/node_modules\n        ${{ matrix.module }}/out\n        ${{ matrix.module }}/out-optimized\n      foundry-version: &foundry-version \"v1.5.1\"\n      name: \"Build\"\n      working-directory: ${{ matrix.module }}\n\n  test-fuzz:\n    name: \"${{ matrix.module }} / Fuzz\"\n    needs: [\"build\"]\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - module: airdrops\n            match-path: \"tests/integration/fuzz/**/*.sol\"\n          - module: bob\n            match-path: \"tests/*/integration/fuzz/**/*.sol\"\n          - module: flow\n            match-path: \"tests/integration/fuzz/**/*.sol\"\n          - module: lockup\n            match-path: \"tests/integration/fuzz/**/*.sol\"\n          - module: utils\n            match-path: \"tests/integration/fuzz/**/*.sol\"\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-fuzz-runs: ${{ fromJSON(inputs.integrationFuzzRuns || '10000') }}\n      foundry-profile: \"test-optimized\"\n      foundry-version: *foundry-version\n      match-path: ${{ matrix.match-path }}\n      name: \"Fuzz\"\n      working-directory: ${{ matrix.module }}\n\n  test-invariant:\n    name: \"${{ matrix.module }} / Invariant\"\n    needs: [\"build\"]\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - module: airdrops\n            match-path: \"tests/invariant/**/*.sol\"\n          - module: bob\n            match-path: \"tests/*/invariant/**/*.sol\"\n          - module: flow\n            match-path: \"tests/invariant/**/*.sol\"\n          - module: lockup\n            match-path: \"tests/invariant/**/*.sol\"\n          - module: utils\n            match-path: \"tests/invariant/**/*.sol\"\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-invariant-depth: ${{ fromJSON(inputs.invariantDepth || '200') }}\n      foundry-invariant-runs: ${{ fromJSON(inputs.invariantRuns || '1000') }}\n      foundry-profile: \"test-optimized\"\n      foundry-version: *foundry-version\n      match-path: ${{ matrix.match-path }}\n      name: \"Invariant\"\n      working-directory: ${{ matrix.module }}\n"
+    },
+    {
+      "path": ".github/workflows/ci-flow.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Flow\"\nrun-name: \"CI Flow :: ${{ github.event.head_commit.message || github.event.pull_request.title }}\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{github.workflow}}-${{github.ref}}\n\non:\n  workflow_dispatch:\n  push: &path_filters\n    branches: [main, staging]\n    paths:\n      - \".github/workflows/ci-flow.yml\"\n      - \".github/workflows/ci-module.yml\"\n      - \"flow/**\"\n      - \"foundry.base.toml\"\n      - \"package.json\"\n  pull_request: *path_filters\n\njobs:\n  ci:\n    uses: \"./.github/workflows/ci-module.yml\"\n    secrets: inherit\n    with:\n      exclude-unit-tests: true\n      module: \"flow\"\n"
+    },
+    {
+      "path": ".github/workflows/ci-fork.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Fork\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.ref }}\n\non:\n  workflow_dispatch:\n  schedule:\n    - cron: \"0 3 1 * *\" # at 3:00 AM UTC on the 1st of every month\n\njobs:\n  build:\n    strategy:\n      matrix:\n        module: [airdrops, bob, flow, lockup, utils]\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-build.yml@main\"\n    with:\n      cache-path: &cache-path |\n        ${{ matrix.module }}/cache\n        ${{ matrix.module }}/node_modules\n        ${{ matrix.module }}/out\n        ${{ matrix.module }}/out-optimized\n      foundry-version: &foundry-version \"v1.5.1\"\n      name: \"Build\"\n      working-directory: ${{ matrix.module }}\n\n  test-fork:\n    needs: [\"build\"]\n    secrets:\n      ROUTEMESH_API_KEY: ${{ secrets.ROUTEMESH_API_KEY }}\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - module: airdrops\n            match-path: \"tests/fork/**/*.sol\"\n          - module: bob\n            match-path: \"tests/*/fork/**/*.sol\"\n          - module: flow\n            match-path: \"tests/fork/**/*.sol\"\n          - module: lockup\n            match-path: \"tests/fork/**/*.sol\"\n          - module: utils\n            match-path: \"tests/fork/**/*.sol\"\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-fuzz-runs: 100\n      foundry-profile: \"test-optimized\"\n      foundry-version: *foundry-version\n      fuzz-seed: true\n      match-path: ${{ matrix.match-path }}\n      name: \"Fork tests (${{ matrix.module }})\"\n      retry-attempts: 2\n      working-directory: ${{ matrix.module }}\n"
+    },
+    {
+      "path": ".github/workflows/ci-lockup.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Lockup\"\nrun-name: \"CI Lockup :: ${{ github.event.head_commit.message || github.event.pull_request.title }}\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{github.workflow}}-${{github.ref}}\n\non:\n  workflow_dispatch:\n  push: &path_filters\n    branches: [main, staging]\n    paths:\n      - \".github/workflows/ci-lockup.yml\"\n      - \".github/workflows/ci-module.yml\"\n      - \"lockup/**\"\n      - \"foundry.base.toml\"\n      - \"package.json\"\n  pull_request: *path_filters\n\njobs:\n  ci:\n    uses: \"./.github/workflows/ci-module.yml\"\n    secrets: inherit\n    with:\n      module: \"lockup\"\n"
+    },
+    {
+      "path": ".github/workflows/ci-module.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Module (Reusable)\"\n\non:\n  workflow_call:\n    inputs:\n      exclude-invariant-tests:\n        default: false\n        required: false\n        type: boolean\n      exclude-unit-tests:\n        default: false\n        required: false\n        type: boolean\n      match-path-coverage:\n        default: \"tests/{integration,unit}/**/*.sol\"\n        required: false\n        type: string\n      match-path-fork:\n        default: \"tests/fork/**/*.sol\"\n        required: false\n        type: string\n      match-path-integration:\n        default: \"tests/{integration,utils}/**/*.sol\"\n        required: false\n        type: string\n      match-path-invariant:\n        default: \"tests/invariant/**/*.sol\"\n        required: false\n        type: string\n      match-path-unit:\n        default: \"tests/unit/**/*.sol\"\n        required: false\n        type: string\n      module:\n        description: \"Module name (e.g. flow, lockup)\"\n        required: true\n        type: string\n    secrets:\n      CODECOV_TOKEN:\n        required: false\n      ROUTEMESH_API_KEY:\n        required: false\n\njobs:\n  check:\n    uses: \"sablier-labs/gha-utils/.github/workflows/full-check.yml@main\"\n    with:\n      foundry-version: &foundry-version \"v1.5.1\"\n      name: \"Full check\"\n      working-directory: ${{ inputs.module }}\n\n  build:\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-build.yml@main\"\n    with:\n      cache-path: &cache-path |\n        ${{ inputs.module }}/cache\n        ${{ inputs.module }}/node_modules\n        ${{ inputs.module }}/out\n        ${{ inputs.module }}/out-optimized\n      foundry-version: *foundry-version\n      name: \"Build\"\n      working-directory: ${{ inputs.module }}\n\n  test-bulloak:\n    needs: [\"build\", \"check\"]\n    if: needs.build.outputs.cache-status != 'primary'\n    uses: \"sablier-labs/gha-utils/.github/workflows/bulloak-check.yml@main\"\n    with:\n      name: \"Bulloak check\"\n      skip-modifiers: true\n      test-dir: \"${{ inputs.module }}/tests\"\n      working-directory: ${{ inputs.module }}\n\n  test-fork:\n    needs: [\"build\", \"check\"]\n    if: needs.build.outputs.cache-status != 'primary'\n    secrets:\n      ROUTEMESH_API_KEY: ${{ secrets.ROUTEMESH_API_KEY }}\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-fuzz-runs: 20\n      foundry-profile: \"test-optimized\"\n      foundry-version: *foundry-version\n      match-path: ${{ inputs.match-path-fork }}\n      name: \"Fork tests\"\n      working-directory: ${{ inputs.module }}\n\n  test-integration:\n    needs: [\"build\", \"check\"]\n    if: needs.build.outputs.cache-status != 'primary'\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-profile: \"test-optimized\"\n      foundry-version: *foundry-version\n      match-path: ${{ inputs.match-path-integration }}\n      name: \"Integration tests\"\n      working-directory: ${{ inputs.module }}\n\n  test-invariant:\n    needs: [\"build\", \"check\"]\n    if: needs.build.outputs.cache-status != 'primary' && !inputs.exclude-invariant-tests\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-profile: \"test-optimized\"\n      foundry-version: *foundry-version\n      match-path: ${{ inputs.match-path-invariant }}\n      name: \"Invariant tests\"\n      working-directory: ${{ inputs.module }}\n\n  test-unit:\n    needs: [\"build\", \"check\"]\n    if: needs.build.outputs.cache-status != 'primary' && !inputs.exclude-unit-tests\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-test.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-profile: \"test-optimized\"\n      foundry-version: *foundry-version\n      match-path: ${{ inputs.match-path-unit }}\n      name: \"Unit tests\"\n      working-directory: ${{ inputs.module }}\n\n  coverage:\n    needs: [\"build\", \"check\", \"test-integration\"]\n    if: needs.build.outputs.cache-status != 'primary'\n    secrets:\n      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}\n    uses: \"sablier-labs/gha-utils/.github/workflows/forge-coverage.yml@main\"\n    with:\n      cache-path: *cache-path\n      foundry-version: *foundry-version\n      match-path: ${{ inputs.match-path-coverage }}\n      name: \"Coverage\"\n      via-ir-minimum: false\n      working-directory: ${{ inputs.module }}\n"
+    },
+    {
+      "path": ".github/workflows/ci-utils.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"CI: Utils\"\nrun-name: \"CI Utils :: ${{ github.event.head_commit.message || github.event.pull_request.title }}\"\n\nconcurrency:\n  cancel-in-progress: true\n  group: ${{github.workflow}}-${{github.ref}}\n\non:\n  workflow_dispatch:\n  push: &path_filters\n    branches: [main, staging]\n    paths:\n      - \".github/workflows/ci-utils.yml\"\n      - \".github/workflows/ci-module.yml\"\n      - \"utils/**\"\n      - \"foundry.base.toml\"\n      - \"package.json\"\n  pull_request: *path_filters\n\njobs:\n  ci:\n    uses: \"./.github/workflows/ci-module.yml\"\n    secrets: inherit\n    with:\n      exclude-unit-tests: true\n      module: \"utils\"\n"
+    },
+    {
+      "path": ".github/workflows/cron-stale.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: \"Cron: Close Stale Issues and PRs\"\n\non:\n  workflow_dispatch:\n  schedule:\n    - cron: \"0 3 * * 0\" # at 3:00am UTC every Sunday\n\njobs:\n  cron-stale:\n    uses: \"sablier-labs/gha-utils/.github/workflows/cron-stale.yml@main\"\n"
+    },
+    {
+      "path": "airdrops/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "# ---------------------------------------------------------------------------- #\n#                                AIRDROPS CONFIG                               #\n# ---------------------------------------------------------------------------- #\n\n[profile.default]\n  extends = \"../foundry.base.toml\"\n  optimizer_runs = 100_000_000\n\n[profile.default.fuzz]\n  runs = 200\n\n[profile.default.invariant]\n  depth = 20\n  runs = 20\n\n[profile.lite]\n  extends = \"../foundry.base.toml\"\n\n[profile.lite.fuzz]\n  runs = 50\n\n[profile.optimized]\n  extends = \"../foundry.base.toml\"\n  optimizer_runs = 60_000\n\n[profile.test-optimized]\n  extends = \"../foundry.base.toml\"\n\n[doc]\n  path = \"airdrops\"\n"
+    },
+    {
+      "path": "airdrops/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@sablier/airdrops\",\n  \"description\": \"EVM smart contracts of the Sablier Airdrops protocol\",\n  \"license\": \"SEE LICENSE IN LICENSE\",\n  \"version\": \"3.0.1\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo/issues\"\n  },\n  \"dependencies\": {\n    \"@openzeppelin/contracts\": \"5.3.0\",\n    \"@prb/math\": \"4.1.0\",\n    \"@sablier/evm-utils\": \"file:../utils\",\n    \"@sablier/lockup\": \"4.0.1\"\n  },\n  \"devDependencies\": {\n    \"@sablier/devkit\": \"1\",\n    \"forge-std\": \"github:foundry-rs/forge-std#v1.14.0\",\n    \"lint-staged\": \"16.2.6\",\n    \"murky\": \"github:dmfxyz/murky#6f67641\",\n    \"prettier\": \"3.6.2\",\n    \"solady\": \"0.0.208\",\n    \"solhint\": \"6.0.1\"\n  },\n  \"files\": [\n    \"artifacts\",\n    \"src\",\n    \"tests/utils\",\n    \"CHANGELOG.md\",\n    \"LICENSE.md\",\n    \"LICENSE-BUSL.md\",\n    \"LICENSE-GPL.md\"\n  ],\n  \"homepage\": \"https://github.com/sablier-labs/evm-monorepo#readme\",\n  \"keywords\": [\n    \"airdrops\",\n    \"airstream\",\n    \"blockchain\",\n    \"cryptoasset-streaming\",\n    \"cryptoassets\",\n    \"ethereum\",\n    \"foundry\",\n    \"instant-airdrop\",\n    \"lockup\",\n    \"money-streaming\",\n    \"real-time-finance\",\n    \"sablier\",\n    \"sablier-lockup\",\n    \"smart-contracts\",\n    \"solidity\",\n    \"token-distribution\",\n    \"token-streaming\",\n    \"token-vesting\",\n    \"vested-airdrop\",\n    \"vesting\",\n    \"web3\"\n  ],\n  \"peerDependencies\": {\n    \"@prb/math\": \"4.1.0\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo.git\",\n    \"directory\": \"airdrops\"\n  },\n  \"scripts\": {\n    \"prepack\": \"../scripts/bash/publish-prepack.sh\",\n    \"postpack\": \"../scripts/bash/publish-postpack.sh\"\n  }\n}\n"
+    },
+    {
+      "path": "bob/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "# ---------------------------------------------------------------------------- #\n#                                   BOB CONFIG                                 #\n# ---------------------------------------------------------------------------- #\n\n[profile.default]\n  extends = \"../foundry.base.toml\"\n  optimizer_runs = 1000000\n\n[profile.default.fuzz]\n  runs = 50\n\n[profile.default.invariant]\n  depth = 20\n  runs = 20\n\n[profile.lite]\n  extends = \"../foundry.base.toml\"\n\n[profile.optimized]\n  extends = \"../foundry.base.toml\"\n  test = \"tests/mocks\"\n\n[profile.test-optimized]\n  extends = \"../foundry.base.toml\"\n"
+    },
+    {
+      "path": "bob/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@sablier/bob\",\n  \"description\": \"EVM smart contracts of the Sablier Bob and Sablier Escrow\",\n  \"license\": \"SEE LICENSE IN LICENSE\",\n  \"version\": \"1.0.1\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo/issues\"\n  },\n  \"dependencies\": {\n    \"@chainlink/contracts\": \"1.3.0\",\n    \"@openzeppelin/contracts\": \"5.3.0\",\n    \"@prb/math\": \"4.1.0\",\n    \"@sablier/evm-utils\": \"2.0.1\"\n  },\n  \"overrides\": {\n    \"@openzeppelin/contracts-upgradeable\": \"5.3.0\"\n  },\n  \"devDependencies\": {\n    \"@sablier/devkit\": \"1\",\n    \"forge-std\": \"github:foundry-rs/forge-std#v1.10.0\",\n    \"lint-staged\": \"16.2.6\",\n    \"prettier\": \"3.6.2\",\n    \"solhint\": \"6.0.1\"\n  },\n  \"files\": [\n    \"artifacts\",\n    \"src\",\n    \"tests/utils\",\n    \"CHANGELOG.md\",\n    \"LICENSE.md\",\n    \"LICENSE-BUSL.md\",\n    \"LICENSE-GPL.md\"\n  ],\n  \"homepage\": \"https://github.com/sablier-labs/evm-monorepo#readme\",\n  \"keywords\": [\n    \"blockchain\",\n    \"defi\",\n    \"ethereum\",\n    \"evm\",\n    \"foundry\",\n    \"price-gated\",\n    \"sablier\",\n    \"smart-contracts\",\n    \"solidity\",\n    \"vault\",\n    \"web3\",\n    \"yield\"\n  ],\n  \"peerDependencies\": {\n    \"@prb/math\": \"4.1.0\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo.git\",\n    \"directory\": \"bob\"\n  },\n  \"scripts\": {\n    \"prepack\": \"../scripts/bash/publish-prepack.sh\",\n    \"postpack\": \"../scripts/bash/publish-postpack.sh\"\n  }\n}\n"
+    },
+    {
+      "path": "flow/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "# ---------------------------------------------------------------------------- #\n#                                  FLOW CONFIG                                 #\n# ---------------------------------------------------------------------------- #\n\n[profile.default]\n  extends = \"../foundry.base.toml\"\n  gas_reports = [\"SablierFlow\"]\n  optimizer_runs = 1000\n\n[profile.default.fuzz]\n  runs = 10_000\n\n[profile.default.invariant]\n  depth = 100\n  dictionary_weight = 50\n  runs = 1000\n  shrink_run_limit = 0\n\n[profile.lite]\n  extends = \"../foundry.base.toml\"\n\n[profile.lite.invariant]\n  depth = 50\n  runs = 50\n\n[profile.lite.fuzz]\n  runs = 20\n\n[profile.optimized]\n  extends = \"../foundry.base.toml\"\n  optimizer_runs = 1_000_000\n\n[profile.test-optimized]\n  extends = \"../foundry.base.toml\"\n"
+    },
+    {
+      "path": "flow/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@sablier/flow\",\n  \"description\": \"EVM smart contracts of the Sablier Flow token distribution protocol\",\n  \"license\": \"SEE LICENSE IN LICENSE\",\n  \"version\": \"3.0.1\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo/issues\"\n  },\n  \"dependencies\": {\n    \"@openzeppelin/contracts\": \"5.3.0\",\n    \"@prb/math\": \"4.1.0\",\n    \"@sablier/evm-utils\": \"file:../utils\"\n  },\n  \"devDependencies\": {\n    \"@sablier/devkit\": \"1\",\n    \"forge-std\": \"github:foundry-rs/forge-std#v1.14.0\",\n    \"lint-staged\": \"16.2.6\",\n    \"prettier\": \"3.6.2\",\n    \"solhint\": \"6.0.1\"\n  },\n  \"files\": [\n    \"artifacts\",\n    \"src\",\n    \"tests/utils\",\n    \"LICENSE.md\",\n    \"LICENSE-BUSL.md\",\n    \"LICENSE-GPL.md\"\n  ],\n  \"homepage\": \"https://github.com/sablier-labs/evm-monorepo#readme\",\n  \"keywords\": [\n    \"asset-distribution\",\n    \"asset-streaming\",\n    \"blockchain\",\n    \"crypto\",\n    \"cryptoasset-streaming\",\n    \"ethereum\",\n    \"forge\",\n    \"foundry\",\n    \"money-streaming\",\n    \"real-time-finance\",\n    \"payroll\",\n    \"sablier\",\n    \"smart-contracts\",\n    \"solidity\",\n    \"token-distribution\",\n    \"token-streaming\",\n    \"web3\"\n  ],\n  \"peerDependencies\": {\n    \"@prb/math\": \"4.1.0\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo.git\",\n    \"directory\": \"flow\"\n  },\n  \"scripts\": {\n    \"prepack\": \"../scripts/bash/publish-prepack.sh\",\n    \"postpack\": \"../scripts/bash/publish-postpack.sh\"\n  }\n}\n"
+    },
+    {
+      "path": "lockup/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "# ---------------------------------------------------------------------------- #\n#                                 LOCKUP CONFIG                                #\n# ---------------------------------------------------------------------------- #\n\n[profile.default]\n  extends = \"../foundry.base.toml\"\n  optimizer_runs = 100\n\n[profile.default.fuzz]\n  runs = 50\n\n[profile.default.invariant]\n  depth = 20\n  runs = 20\n\n[profile.lite]\n  extends = \"../foundry.base.toml\"\n\n[profile.optimized]\n  extends = \"../foundry.base.toml\"\n  test = \"tests/mocks\"\n\n[profile.test-optimized]\n  extends = \"../foundry.base.toml\"\n"
+    },
+    {
+      "path": "lockup/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@sablier/lockup\",\n  \"description\": \"EVM smart contracts of the Sablier Lockup token distribution protocol\",\n  \"license\": \"SEE LICENSE IN LICENSE\",\n  \"version\": \"4.0.1\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo/issues\"\n  },\n  \"dependencies\": {\n    \"@openzeppelin/contracts\": \"5.3.0\",\n    \"@prb/math\": \"4.1.0\",\n    \"@sablier/evm-utils\": \"file:../utils\"\n  },\n  \"devDependencies\": {\n    \"@sablier/devkit\": \"1\",\n    \"forge-std\": \"github:foundry-rs/forge-std#v1.14.0\",\n    \"lint-staged\": \"16.2.6\",\n    \"prettier\": \"3.6.2\",\n    \"solady\": \"0.0.208\",\n    \"solarray\": \"github:evmcheb/solarray#a547630\",\n    \"solhint\": \"6.0.1\"\n  },\n  \"files\": [\n    \"artifacts\",\n    \"src\",\n    \"tests/utils\",\n    \"CHANGELOG.md\",\n    \"LICENSE.md\",\n    \"LICENSE-BUSL.md\",\n    \"LICENSE-GPL.md\"\n  ],\n  \"homepage\": \"https://github.com/sablier-labs/evm-monorepo#readme\",\n  \"keywords\": [\n    \"blockchain\",\n    \"cryptoasset-streaming\",\n    \"cryptoassets\",\n    \"ethereum\",\n    \"evm\",\n    \"foundry\",\n    \"lockup\",\n    \"money-streaming\",\n    \"real-time-finance\",\n    \"sablier\",\n    \"sablier-lockup\",\n    \"smart-contracts\",\n    \"solidity\",\n    \"token-distribution\",\n    \"token-streaming\",\n    \"token-vesting\",\n    \"vesting\",\n    \"web3\"\n  ],\n  \"peerDependencies\": {\n    \"@prb/math\": \"4.1.0\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo.git\",\n    \"directory\": \"lockup\"\n  },\n  \"scripts\": {\n    \"prepack\": \"../scripts/bash/publish-prepack.sh\",\n    \"postpack\": \"../scripts/bash/publish-postpack.sh\"\n  }\n}\n"
+    },
+    {
+      "path": "misc/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "# Full reference https://github.com/foundry-rs/foundry/tree/master/config\n\n[profile.default]\n  extends = \"../foundry.base.toml\"\n  fs_permissions = [\n    { access = \"read\", path = \"./out\" },\n    { access = \"read-write\", path = \"benchmarks/results\" },\n  ]\n\n[profile.benchmarks-flow]\n  extends = \"../foundry.base.toml\"\n  src = \"benchmarks/src/flow\"\n  test = \"benchmarks/src/flow\"\n\n[profile.benchmarks-lockup]\n  extends = \"../foundry.base.toml\"\n  src = \"benchmarks/src/lockup\"\n  test = \"benchmarks/src/lockup\"\n\n[profile.examples-airdrops]\n  extends = \"../foundry.base.toml\"\n  src = \"examples/airdrops\"\n  test = \"examples/airdrops\"\n\n[profile.examples-flow]\n  extends = \"../foundry.base.toml\"\n  src = \"examples/flow\"\n  test = \"examples/flow\"\n\n[profile.examples-lockup]\n  extends = \"../foundry.base.toml\"\n  src = \"examples/lockup\"\n  test = \"examples/lockup\"\n"
+    },
+    {
+      "path": "misc/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"Examples And Benchmarks\",\n  \"description\": \"Solidity examples and scripts for generating gas benchmarks for Sablier EVM protocols\",\n  \"license\": \"GPL-3.0-or-later\",\n  \"version\": \"1.0.0\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo/issues\"\n  },\n  \"dependencies\": {\n    \"@openzeppelin/contracts\": \"5.3.0\",\n    \"@prb/math\": \"4.1.0\",\n    \"@sablier/airdrops\": \"3.0.1\",\n    \"@sablier/evm-utils\": \"2.0.1\",\n    \"@sablier/flow\": \"3.0.1\",\n    \"@sablier/lockup\": \"4.0.1\"\n  },\n  \"devDependencies\": {\n    \"@sablier/devkit\": \"github:sablier-labs/devkit\",\n    \"forge-std\": \"github:foundry-rs/forge-std#v1.14.0\",\n    \"lint-staged\": \"16.2.6\",\n    \"prettier\": \"3.6.2\",\n    \"solhint\": \"6.0.1\"\n  },\n  \"homepage\": \"https://github.com/sablier-labs/evm-monorepo/blob/main/misc/README.md\",\n  \"private\": true,\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo.git\",\n    \"directory\": \"misc\"\n  }\n}\n"
+    },
+    {
+      "path": "package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@sablier/evm-monorepo\",\n  \"description\": \"Monorepo for Sablier's EVM smart contracts including Lockup, Flow, Airdrops, Bob and Utils protocols\",\n  \"license\": \"SEE LICENSE IN LICENSE\",\n  \"private\": true,\n  \"version\": \"1.0.1\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"devDependencies\": {\n    \"@sablier/devkit\": \"1\",\n    \"husky\": \"9.1.7\",\n    \"lint-staged\": \"16.2.6\",\n    \"prettier\": \"3.6.2\",\n    \"solhint\": \"6.0.1\"\n  },\n  \"engines\": {\n    \"bun\": \">=1.3\"\n  },\n  \"homepage\": \"https://github.com/sablier-labs/evm-monorepo#readme\",\n  \"keywords\": [\n    \"blockchain\",\n    \"ethereum\",\n    \"evm\",\n    \"foundry\",\n    \"monorepo\",\n    \"sablier\",\n    \"smart-contracts\",\n    \"solidity\",\n    \"token-streaming\",\n    \"web3\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/sablier-labs/evm-monorepo.git\"\n  },\n  \"scripts\": {\n    \"prepare\": \"husky && for dir in airdrops bob flow lockup utils; do (cd \\\"$dir\\\" && ni) || exit 1; done && just setup\"\n  }\n}\n"
+    },
+    {
+      "path": "utils/foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "# ---------------------------------------------------------------------------- #\n#                                 UTILS CONFIG                                 #\n# ---------------------------------------------------------------------------- #\n\n[profile.default]\n  ast = true # Needed for upgrade safety validations by foundry-upgrades\n  build_info = true # Needed for upgrade safety validations by foundry-upgrades\n  extends = \"../foundry.base.toml\"\n  extra_output = [\"storageLayout\"] # Needed for upgrade safety validations by foundry-upgrades\n  ffi = true # Needed for upgrade safety validations by foundry-upgrades\n  gas_reports = [\"*\"]\n  optimizer_runs = 10_000\n  script = \"scripts\"\n\n[profile.default.fuzz]\n  runs = 1000\n\n[profile.default.invariant]\n  depth = 100\n  runs = 200\n\n[profile.lite]\n  extends = \"../foundry.base.toml\"\n\n[profile.optimized]\n  extends = \"../foundry.base.toml\"\n  optimizer_runs = 100_000_000\n\n[profile.test-optimized]\n  extends = \"../foundry.base.toml\"\n"
+    },
+    {
+      "path": "utils/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"@sablier/evm-utils\",\n  \"description\": \"Utilities solidity files used across Sablier's smart contracts\",\n  \"license\": \"SEE LICENSE IN LICENSE\",\n  \"version\": \"2.0.1\",\n  \"author\": {\n    \"name\": \"Sablier Labs Ltd\",\n    \"url\": \"https://sablier.com\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo/issues\"\n  },\n  \"dependencies\": {\n    \"@chainlink/contracts\": \"1.3.0\",\n    \"@openzeppelin/contracts\": \"5.3.0\",\n    \"@openzeppelin/contracts-upgradeable\": \"5.3.0\",\n    \"forge-std\": \"github:foundry-rs/forge-std#v1.14.0\"\n  },\n  \"devDependencies\": {\n    \"@openzeppelin/foundry-upgrades\": \"0.4.0\",\n    \"@sablier/devkit\": \"1\",\n    \"lint-staged\": \"16.2.6\",\n    \"prettier\": \"3.6.2\",\n    \"solhint\": \"6.0.1\"\n  },\n  \"files\": [\n    \"artifacts\",\n    \"src\",\n    \"CHANGELOG.md\",\n    \"LICENSE.md\",\n    \"LICENSE-BUSL.md\",\n    \"LICENSE-GPL.md\"\n  ],\n  \"homepage\": \"https://github.com/sablier-labs/evm-monorepo#readme\",\n  \"keywords\": [\n    \"blockchain\",\n    \"ethereum\",\n    \"foundry\",\n    \"sablier\",\n    \"sablier-v2\",\n    \"smart-contracts\",\n    \"solidity\",\n    \"web3\"\n  ],\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/sablier-labs/evm-monorepo.git\",\n    \"directory\": \"utils\"\n  },\n  \"scripts\": {\n    \"postinstall\": \"cd node_modules/forge-std && ln -sf src/* .\",\n    \"prepack\": \"../scripts/bash/publish-prepack.sh\",\n    \"postpack\": \"../scripts/bash/publish-postpack.sh\"\n  }\n}\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "67774a167a8ff43083ddeea1e6b7e0b4fdfd4e45",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 23,
+  "fileLimitReached": false
+}

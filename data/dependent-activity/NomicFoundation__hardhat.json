@@ -1,0 +1,2692 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": {
+    "owner": "NomicFoundation",
+    "repo": "hardhat",
+    "fullName": "NomicFoundation/hardhat",
+    "url": "https://github.com/NomicFoundation/hardhat"
+  },
+  "collectedAt": "2026-08-03T15:25:28.719Z",
+  "selectedPackage": {
+    "name": "hardhat",
+    "url": "https://github.com/NomicFoundation/hardhat/network/dependents",
+    "repositoryCount": 355821
+  },
+  "discoveredDependentCount": 382,
+  "dependents": [
+    {
+      "fullName": "bshch-seidhe/uni-dao",
+      "url": "https://github.com/bshch-seidhe/uni-dao",
+      "lastCommit": "2026-07-24T21:12:38Z",
+      "lastCommitUrl": "https://github.com/bshch-seidhe/uni-dao/commit/17a7f5b418ba0293a1268f77425acb21fe06124c",
+      "status": "ok"
+    },
+    {
+      "fullName": "TradeTrust/token-registry-community-sandbox",
+      "url": "https://github.com/TradeTrust/token-registry-community-sandbox",
+      "lastCommit": "2026-08-03T08:28:30Z",
+      "lastCommitUrl": "https://github.com/TradeTrust/token-registry-community-sandbox/commit/3400e069c22b1effc0a873faaa33e71b39178491",
+      "status": "ok"
+    },
+    {
+      "fullName": "superform-xyz/stx-contracts",
+      "url": "https://github.com/superform-xyz/stx-contracts",
+      "lastCommit": "2026-05-25T13:02:14Z",
+      "lastCommitUrl": "https://github.com/superform-xyz/stx-contracts/commit/e58ce6f71a1b8f6c08a4291a1fb283f6b1c6f384",
+      "status": "ok"
+    },
+    {
+      "fullName": "thewebevangelist/SHADOW-CRYPTO-MACHINE-BOOK",
+      "url": "https://github.com/thewebevangelist/SHADOW-CRYPTO-MACHINE-BOOK",
+      "lastCommit": "2026-03-20T05:24:30Z",
+      "lastCommitUrl": "https://github.com/thewebevangelist/SHADOW-CRYPTO-MACHINE-BOOK/commit/c60ebf72e0dec598e08931416ff312b3adea6171",
+      "status": "ok"
+    },
+    {
+      "fullName": "thewebevangelist/USDT-flash-software",
+      "url": "https://github.com/thewebevangelist/USDT-flash-software",
+      "lastCommit": "2024-12-05T15:59:57Z",
+      "lastCommitUrl": "https://github.com/thewebevangelist/USDT-flash-software/commit/475283ec81c472921d224598a460e905cd8b209b",
+      "status": "ok"
+    },
+    {
+      "fullName": "mojp-kassel/barz",
+      "url": "https://github.com/mojp-kassel/barz",
+      "lastCommit": "2024-05-27T08:04:46Z",
+      "lastCommitUrl": "https://github.com/mojp-kassel/barz/commit/d509e53196512f6730a3f9bafbf40445beaf68bb",
+      "status": "ok"
+    },
+    {
+      "fullName": "robin-liquidium/yield-server",
+      "url": "https://github.com/robin-liquidium/yield-server",
+      "lastCommit": "2026-05-22T07:58:38Z",
+      "lastCommitUrl": "https://github.com/robin-liquidium/yield-server/commit/fdf728f15443d8cacf24bfeb9a08447ab65cbb0d",
+      "status": "ok"
+    },
+    {
+      "fullName": "kfat77/PhotoCrypt-NFT",
+      "url": "https://github.com/kfat77/PhotoCrypt-NFT",
+      "lastCommit": "2026-07-08T19:09:59Z",
+      "lastCommitUrl": "https://github.com/kfat77/PhotoCrypt-NFT/commit/0e6177f6c49de3f43ee3749d0b76afd1bf6577a2",
+      "status": "ok"
+    },
+    {
+      "fullName": "Thazzbelly/openclaw-skills",
+      "url": "https://github.com/Thazzbelly/openclaw-skills",
+      "lastCommit": "2026-01-30T04:02:37Z",
+      "lastCommitUrl": "https://github.com/Thazzbelly/openclaw-skills/commit/9cdb0a9f3f7af55221980c5ddda472b59a617218",
+      "status": "ok"
+    },
+    {
+      "fullName": "lelisdias230586/joleri-intelligence",
+      "url": "https://github.com/lelisdias230586/joleri-intelligence",
+      "lastCommit": "2026-08-02T03:12:43Z",
+      "lastCommitUrl": "https://github.com/lelisdias230586/joleri-intelligence/commit/e9cf7d2699591be20eecc99c8ad9a9ca939059d1",
+      "status": "ok"
+    },
+    {
+      "fullName": "rudolfstepan/ReistToken-release",
+      "url": "https://github.com/rudolfstepan/ReistToken-release",
+      "lastCommit": "2026-08-02T21:56:11Z",
+      "lastCommitUrl": "https://github.com/rudolfstepan/ReistToken-release/commit/9c66e6beb957bed42c6840f6495ed2dd701981b8",
+      "status": "ok"
+    },
+    {
+      "fullName": "Noe1017/bloom-protocol",
+      "url": "https://github.com/Noe1017/bloom-protocol",
+      "lastCommit": "2026-08-02T07:21:29Z",
+      "lastCommitUrl": "https://github.com/Noe1017/bloom-protocol/commit/3d45e360a918849fb924d5654462f906b348de8a",
+      "status": "ok"
+    },
+    {
+      "fullName": "leodavidsoto/DAO-Ciudadano",
+      "url": "https://github.com/leodavidsoto/DAO-Ciudadano",
+      "lastCommit": "2026-08-01T03:25:03Z",
+      "lastCommitUrl": "https://github.com/leodavidsoto/DAO-Ciudadano/commit/73f29852d02a7c88ea5f80ac203b90dbdf61af81",
+      "status": "ok"
+    },
+    {
+      "fullName": "motanova84/QCAL-BUS",
+      "url": "https://github.com/motanova84/QCAL-BUS",
+      "lastCommit": "2026-08-01T21:37:46Z",
+      "lastCommitUrl": "https://github.com/motanova84/QCAL-BUS/commit/930973c667902acb57c7af12dde87d11f2ded0ec",
+      "status": "ok"
+    },
+    {
+      "fullName": "shahwali-dev/confidential-swap",
+      "url": "https://github.com/shahwali-dev/confidential-swap",
+      "lastCommit": "2026-08-03T10:50:32Z",
+      "lastCommitUrl": "https://github.com/shahwali-dev/confidential-swap/commit/5a8bad57fabe12efa9638e0cf52867927bf5c9ec",
+      "status": "ok"
+    },
+    {
+      "fullName": "Awesome-sanyam/Voting-system-using-Blockchain-and-ZKPs",
+      "url": "https://github.com/Awesome-sanyam/Voting-system-using-Blockchain-and-ZKPs",
+      "lastCommit": "2026-08-03T15:11:20Z",
+      "lastCommitUrl": "https://github.com/Awesome-sanyam/Voting-system-using-Blockchain-and-ZKPs/commit/29c75914be8f1a79bb19b4c8ef16744bb60f5b92",
+      "status": "ok"
+    },
+    {
+      "fullName": "tokenzyme/tokenzyme-contracts",
+      "url": "https://github.com/tokenzyme/tokenzyme-contracts",
+      "lastCommit": "2026-08-01T17:25:51Z",
+      "lastCommitUrl": "https://github.com/tokenzyme/tokenzyme-contracts/commit/3476a797e6789d564813a7c09025e7e30990e23d",
+      "status": "ok"
+    },
+    {
+      "fullName": "shashvat-singham/Blockchain-Aadhar-voting",
+      "url": "https://github.com/shashvat-singham/Blockchain-Aadhar-voting",
+      "lastCommit": "2026-08-01T16:27:30Z",
+      "lastCommitUrl": "https://github.com/shashvat-singham/Blockchain-Aadhar-voting/commit/022f679498824fc16a875e599646f7636bff5a5b",
+      "status": "ok"
+    },
+    {
+      "fullName": "IJack411/arbitrage-flash-profit",
+      "url": "https://github.com/IJack411/arbitrage-flash-profit",
+      "lastCommit": "2026-08-02T14:25:30Z",
+      "lastCommitUrl": "https://github.com/IJack411/arbitrage-flash-profit/commit/340cda680218e2ab911aa88bddc1cf88ee2f526c",
+      "status": "ok"
+    },
+    {
+      "fullName": "TenKeyLabs/dappwright",
+      "url": "https://github.com/TenKeyLabs/dappwright",
+      "lastCommit": "2026-08-01T17:30:36Z",
+      "lastCommitUrl": "https://github.com/TenKeyLabs/dappwright/commit/46f684385be9b0bfecb6e363b0f178d0bec68125",
+      "status": "ok"
+    },
+    {
+      "fullName": "BlossomLabs/Assertions",
+      "url": "https://github.com/BlossomLabs/Assertions",
+      "lastCommit": "2026-08-03T01:49:02Z",
+      "lastCommitUrl": "https://github.com/BlossomLabs/Assertions/commit/db1678860330e488ba398c41433fa97637f8d216",
+      "status": "ok"
+    },
+    {
+      "fullName": "SHalimoosavi/SYJ-LaunchPad",
+      "url": "https://github.com/SHalimoosavi/SYJ-LaunchPad",
+      "lastCommit": "2026-07-31T12:52:43Z",
+      "lastCommitUrl": "https://github.com/SHalimoosavi/SYJ-LaunchPad/commit/91c4c80f6536fdbbe6e37178c1d971536ff4150d",
+      "status": "ok"
+    },
+    {
+      "fullName": "OpenAgentID/openagent-sdk",
+      "url": "https://github.com/OpenAgentID/openagent-sdk",
+      "lastCommit": "2026-08-01T14:46:16Z",
+      "lastCommitUrl": "https://github.com/OpenAgentID/openagent-sdk/commit/06d4768d0966361a3034f750acbf98231e3b0bf1",
+      "status": "ok"
+    },
+    {
+      "fullName": "Shraiyash/Wallet-Share",
+      "url": "https://github.com/Shraiyash/Wallet-Share",
+      "lastCommit": "2026-08-02T22:30:24Z",
+      "lastCommitUrl": "https://github.com/Shraiyash/Wallet-Share/commit/2130890eec80d6644be6c296591a817b36c771b1",
+      "status": "ok"
+    },
+    {
+      "fullName": "roycoprotocol/royco-subgraphs",
+      "url": "https://github.com/roycoprotocol/royco-subgraphs",
+      "lastCommit": "2026-08-01T23:22:20Z",
+      "lastCommitUrl": "https://github.com/roycoprotocol/royco-subgraphs/commit/bea362e5eca8840229f840f39ef9580473261ee3",
+      "status": "ok"
+    },
+    {
+      "fullName": "elanmust-GFLOer/gflo-pie",
+      "url": "https://github.com/elanmust-GFLOer/gflo-pie",
+      "lastCommit": "2026-07-30T17:54:53Z",
+      "lastCommitUrl": "https://github.com/elanmust-GFLOer/gflo-pie/commit/983c357f12be8cf4e7de3ab92f40c08f21a355a6",
+      "status": "ok"
+    },
+    {
+      "fullName": "zohre-parsyna/trc-8004-contracts",
+      "url": "https://github.com/zohre-parsyna/trc-8004-contracts",
+      "lastCommit": "2026-03-20T18:06:59Z",
+      "lastCommitUrl": "https://github.com/zohre-parsyna/trc-8004-contracts/commit/f89fb1905b5afb8d12d2a127557234a69b19d528",
+      "status": "ok"
+    },
+    {
+      "fullName": "Anmulzhao/apoverse",
+      "url": "https://github.com/Anmulzhao/apoverse",
+      "lastCommit": "2026-04-02T02:45:43Z",
+      "lastCommitUrl": "https://github.com/Anmulzhao/apoverse/commit/620a2edc235e71067d9c54f7c00ef92083252e63",
+      "status": "ok"
+    },
+    {
+      "fullName": "yourself23/willstone-nexus",
+      "url": "https://github.com/yourself23/willstone-nexus",
+      "lastCommit": "2026-08-02T04:56:53Z",
+      "lastCommitUrl": "https://github.com/yourself23/willstone-nexus/commit/a2766be3d40db1960759a0a36ecca4146849b45d",
+      "status": "ok"
+    },
+    {
+      "fullName": "Disseveru/dsa-connect",
+      "url": "https://github.com/Disseveru/dsa-connect",
+      "lastCommit": "2026-05-12T10:49:15Z",
+      "lastCommitUrl": "https://github.com/Disseveru/dsa-connect/commit/613be9c238d45db775298e4d5e05e5eb827ce679",
+      "status": "ok"
+    },
+    {
+      "fullName": "syafi-M/medledger",
+      "url": "https://github.com/syafi-M/medledger",
+      "lastCommit": "2026-05-09T13:25:33Z",
+      "lastCommitUrl": "https://github.com/syafi-M/medledger/commit/54d28187ee6757d709ff013d08f104fb4fe0e50e",
+      "status": "ok"
+    },
+    {
+      "fullName": "syafi-M/DAPP",
+      "url": "https://github.com/syafi-M/DAPP",
+      "lastCommit": "2026-07-12T12:51:12Z",
+      "lastCommitUrl": "https://github.com/syafi-M/DAPP/commit/0e05ce3f01100f52452eb24b3ed16cbc4342b2d6",
+      "status": "ok"
+    },
+    {
+      "fullName": "rayeschiller/mint-nft-collection",
+      "url": "https://github.com/rayeschiller/mint-nft-collection",
+      "lastCommit": "2021-12-06T20:10:34Z",
+      "lastCommitUrl": "https://github.com/rayeschiller/mint-nft-collection/commit/7a89c99c66417dc7cace1dd7f41979fcdf63b39d",
+      "status": "ok"
+    },
+    {
+      "fullName": "SpiralCoinOfficial/spiralcoin-monorepo",
+      "url": "https://github.com/SpiralCoinOfficial/spiralcoin-monorepo",
+      "lastCommit": "2026-07-30T02:08:58Z",
+      "lastCommitUrl": "https://github.com/SpiralCoinOfficial/spiralcoin-monorepo/commit/45ea67c6c5b13ba7f5f876642dea82e4b1f8db5d",
+      "status": "ok"
+    },
+    {
+      "fullName": "code-lawyer/SuperGuild-1.0",
+      "url": "https://github.com/code-lawyer/SuperGuild-1.0",
+      "lastCommit": "2026-07-30T00:53:28Z",
+      "lastCommitUrl": "https://github.com/code-lawyer/SuperGuild-1.0/commit/b4c1fc7cc037f5454ca632a5df483f975105eb5d",
+      "status": "ok"
+    },
+    {
+      "fullName": "motanova84/QCAL-Sovereign-Vault",
+      "url": "https://github.com/motanova84/QCAL-Sovereign-Vault",
+      "lastCommit": "2026-07-30T21:39:21Z",
+      "lastCommitUrl": "https://github.com/motanova84/QCAL-Sovereign-Vault/commit/e9282e7eeca8e9def6894ffb20f5404afeec4d66",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/Compose",
+      "url": "https://github.com/dadadave80/Compose",
+      "lastCommit": "2026-03-20T12:25:17Z",
+      "lastCommitUrl": "https://github.com/dadadave80/Compose/commit/edbea125132cc7f630076cdb8f4ce1a3103f63d0",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/openzeppelin-contracts-upgradeable",
+      "url": "https://github.com/dadadave80/openzeppelin-contracts-upgradeable",
+      "lastCommit": "2025-09-19T14:55:31Z",
+      "lastCommitUrl": "https://github.com/dadadave80/openzeppelin-contracts-upgradeable/commit/c8530d7fbfee81df85604d46222542eba3cf0c0e",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/openzeppelin-community-contracts",
+      "url": "https://github.com/dadadave80/openzeppelin-community-contracts",
+      "lastCommit": "2025-09-09T10:07:18Z",
+      "lastCommitUrl": "https://github.com/dadadave80/openzeppelin-community-contracts/commit/2b025341b78797a9370ecb11c5c9138e0dd623dd",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/hedera-smart-contracts",
+      "url": "https://github.com/dadadave80/hedera-smart-contracts",
+      "lastCommit": "2025-08-21T13:44:05Z",
+      "lastCommitUrl": "https://github.com/dadadave80/hedera-smart-contracts/commit/583d5fbc916ef43d533f899eda6566265343f86e",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/oss-directory",
+      "url": "https://github.com/dadadave80/oss-directory",
+      "lastCommit": "2025-02-25T01:15:05Z",
+      "lastCommitUrl": "https://github.com/dadadave80/oss-directory/commit/c8b3b6f18ecbbd8525f25b105a9ccc1df40f3c66",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/10-minutes-tutorial",
+      "url": "https://github.com/dadadave80/10-minutes-tutorial",
+      "lastCommit": "2025-01-29T10:10:55Z",
+      "lastCommitUrl": "https://github.com/dadadave80/10-minutes-tutorial/commit/97f58a9f3d24c0505b713c3230aa3c27dd973d47",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/smart-contract-examples",
+      "url": "https://github.com/dadadave80/smart-contract-examples",
+      "lastCommit": "2024-11-04T17:04:03Z",
+      "lastCommitUrl": "https://github.com/dadadave80/smart-contract-examples/commit/73ae3e1a0400fcf35c560acdf35a8f2ac77eab96",
+      "status": "ok"
+    },
+    {
+      "fullName": "dadadave80/colabX-contract",
+      "url": "https://github.com/dadadave80/colabX-contract",
+      "lastCommit": "2024-11-29T16:15:12Z",
+      "lastCommitUrl": "https://github.com/dadadave80/colabX-contract/commit/53908350c5436f7c800aee513f6ca0ca3273a601",
+      "status": "ok"
+    },
+    {
+      "fullName": "Celo-HT/celoht-smart-contracts",
+      "url": "https://github.com/Celo-HT/celoht-smart-contracts",
+      "lastCommit": "2026-07-29T11:45:33Z",
+      "lastCommitUrl": "https://github.com/Celo-HT/celoht-smart-contracts/commit/f2ca29bf07b0236928e8e261774db70bbbededa9",
+      "status": "ok"
+    },
+    {
+      "fullName": "TheDudeCommits/Mirage",
+      "url": "https://github.com/TheDudeCommits/Mirage",
+      "lastCommit": "2026-07-30T07:51:45Z",
+      "lastCommitUrl": "https://github.com/TheDudeCommits/Mirage/commit/acfa67169288324ae6e85b8b2d781d0fe2902b14",
+      "status": "ok"
+    },
+    {
+      "fullName": "JiahaoAlbus/YNX-Chain",
+      "url": "https://github.com/JiahaoAlbus/YNX-Chain",
+      "lastCommit": "2026-08-03T12:18:52Z",
+      "lastCommitUrl": "https://github.com/JiahaoAlbus/YNX-Chain/commit/926c72c3ada658cea6a82758ddb059ba15c4a07b",
+      "status": "ok"
+    },
+    {
+      "fullName": "FREEDAM-DAO/DAOv.01",
+      "url": "https://github.com/FREEDAM-DAO/DAOv.01",
+      "lastCommit": "2026-08-02T07:36:23Z",
+      "lastCommitUrl": "https://github.com/FREEDAM-DAO/DAOv.01/commit/9e20a971507d6ec87b3ed1bd93d62dd13aa93e0c",
+      "status": "ok"
+    },
+    {
+      "fullName": "celialecat/compute_coin_p",
+      "url": "https://github.com/celialecat/compute_coin_p",
+      "lastCommit": "2026-07-28T23:36:59Z",
+      "lastCommitUrl": "https://github.com/celialecat/compute_coin_p/commit/5f08b76b45db4d8e48cc6a0d5b639709138487bd",
+      "status": "ok"
+    },
+    {
+      "fullName": "cloudsforge-online/hearth",
+      "url": "https://github.com/cloudsforge-online/hearth",
+      "lastCommit": "2026-07-29T20:54:05Z",
+      "lastCommitUrl": "https://github.com/cloudsforge-online/hearth/commit/5774dd885e746d40038cba6cccf13b813aed8707",
+      "status": "ok"
+    },
+    {
+      "fullName": "motanova84/141hz",
+      "url": "https://github.com/motanova84/141hz",
+      "lastCommit": "2026-08-02T03:11:33Z",
+      "lastCommitUrl": "https://github.com/motanova84/141hz/commit/2ee2eae0b4972607b58f305e59c9148d0b054074",
+      "status": "ok"
+    },
+    {
+      "fullName": "heshanr824-alt/remix-project",
+      "url": "https://github.com/heshanr824-alt/remix-project",
+      "lastCommit": "2026-07-21T12:06:05Z",
+      "lastCommitUrl": "https://github.com/heshanr824-alt/remix-project/commit/0b17ba6e547e3a509966fbc5dae0e50ab4602c34",
+      "status": "ok"
+    },
+    {
+      "fullName": "ScapeXYZ/accordpay",
+      "url": "https://github.com/ScapeXYZ/accordpay",
+      "lastCommit": "2026-07-29T07:47:32Z",
+      "lastCommitUrl": "https://github.com/ScapeXYZ/accordpay/commit/4e58950b0708169fd5fa49ea79257a76d78569c3",
+      "status": "ok"
+    },
+    {
+      "fullName": "alan-schramm/Sails-Protocol",
+      "url": "https://github.com/alan-schramm/Sails-Protocol",
+      "lastCommit": "2026-08-03T01:10:52Z",
+      "lastCommitUrl": "https://github.com/alan-schramm/Sails-Protocol/commit/9608202e3ef59ed08a90091aca6e80ed54988a2f",
+      "status": "ok"
+    },
+    {
+      "fullName": "ValidEat-Dipl/valideat-platform",
+      "url": "https://github.com/ValidEat-Dipl/valideat-platform",
+      "lastCommit": "2026-07-29T13:04:42Z",
+      "lastCommitUrl": "https://github.com/ValidEat-Dipl/valideat-platform/commit/2b29cc4a1e11a5fcf73e89637869071c88be330c",
+      "status": "ok"
+    },
+    {
+      "fullName": "Switcheo/evm-cosmos-relayer",
+      "url": "https://github.com/Switcheo/evm-cosmos-relayer",
+      "lastCommit": "2026-07-28T03:06:50Z",
+      "lastCommitUrl": "https://github.com/Switcheo/evm-cosmos-relayer/commit/b7443b7882d5a88f17d75e9f826f6eeb4c7ee5ba",
+      "status": "ok"
+    },
+    {
+      "fullName": "ItsMoist/Moist-Forta-Agents",
+      "url": "https://github.com/ItsMoist/Moist-Forta-Agents",
+      "lastCommit": "2024-10-21T11:32:58Z",
+      "lastCommitUrl": "https://github.com/ItsMoist/Moist-Forta-Agents/commit/1b3d27308f346802da0111015d021e1b5107097c",
+      "status": "ok"
+    },
+    {
+      "fullName": "ItsMoist/safe-smart-account-moist",
+      "url": "https://github.com/ItsMoist/safe-smart-account-moist",
+      "lastCommit": "2026-06-05T07:02:07Z",
+      "lastCommitUrl": "https://github.com/ItsMoist/safe-smart-account-moist/commit/77901a5a1ad835b74ad3b72f73a8412cfe491c57",
+      "status": "ok"
+    },
+    {
+      "fullName": "ItsMoist/moist-dsa-connectors",
+      "url": "https://github.com/ItsMoist/moist-dsa-connectors",
+      "lastCommit": "2026-06-16T07:49:43Z",
+      "lastCommitUrl": "https://github.com/ItsMoist/moist-dsa-connectors/commit/a8e806796064f8012c0896b641e93c14b0c242e1",
+      "status": "ok"
+    },
+    {
+      "fullName": "ItsMoist/safe-singleton-factory-moist",
+      "url": "https://github.com/ItsMoist/safe-singleton-factory-moist",
+      "lastCommit": "2026-06-22T08:15:31Z",
+      "lastCommitUrl": "https://github.com/ItsMoist/safe-singleton-factory-moist/commit/8cc57b468495b37b3f92d4088b120b4be95af423",
+      "status": "ok"
+    },
+    {
+      "fullName": "ItsMoist/moist-lighter-contracts",
+      "url": "https://github.com/ItsMoist/moist-lighter-contracts",
+      "lastCommit": "2026-06-20T18:06:29Z",
+      "lastCommitUrl": "https://github.com/ItsMoist/moist-lighter-contracts/commit/967a9e23ba8de621c1d416e94a8f69dfe23680b5",
+      "status": "ok"
+    },
+    {
+      "fullName": "ItsMoist/layerswap-Moist-bridge",
+      "url": "https://github.com/ItsMoist/layerswap-Moist-bridge",
+      "lastCommit": "2025-01-29T14:48:13Z",
+      "lastCommitUrl": "https://github.com/ItsMoist/layerswap-Moist-bridge/commit/9136fdcab866fc8836a3fb657e72a481f27fb8e1",
+      "status": "ok"
+    },
+    {
+      "fullName": "Julius278/eth-web3j-java",
+      "url": "https://github.com/Julius278/eth-web3j-java",
+      "lastCommit": "2026-07-28T08:01:58Z",
+      "lastCommitUrl": "https://github.com/Julius278/eth-web3j-java/commit/90f86302c8d6dcaeceda4ff51d001f9d0baa0990",
+      "status": "ok"
+    },
+    {
+      "fullName": "LucasLeandro1204/judge-buddy",
+      "url": "https://github.com/LucasLeandro1204/judge-buddy",
+      "lastCommit": "2026-07-28T22:06:46Z",
+      "lastCommitUrl": "https://github.com/LucasLeandro1204/judge-buddy/commit/15f7432b445c44f0f433c3d9ae58b4e24c8ed7cb",
+      "status": "ok"
+    },
+    {
+      "fullName": "datbit77/openzeppelin-contracts",
+      "url": "https://github.com/datbit77/openzeppelin-contracts",
+      "lastCommit": "2026-07-27T13:48:52Z",
+      "lastCommitUrl": "https://github.com/datbit77/openzeppelin-contracts/commit/dd1d7df0c9eea1b8abe15ef2ea940325431ee224",
+      "status": "ok"
+    },
+    {
+      "fullName": "biswal-prem-5677/freelancer-escrow-contracts",
+      "url": "https://github.com/biswal-prem-5677/freelancer-escrow-contracts",
+      "lastCommit": "2026-07-27T15:04:18Z",
+      "lastCommitUrl": "https://github.com/biswal-prem-5677/freelancer-escrow-contracts/commit/6d015034ada900bb94b032495df031945eab0cd8",
+      "status": "ok"
+    },
+    {
+      "fullName": "justv030-cyber/milepact-smartcontract-test-submission",
+      "url": "https://github.com/justv030-cyber/milepact-smartcontract-test-submission",
+      "lastCommit": "2026-07-27T05:04:06Z",
+      "lastCommitUrl": "https://github.com/justv030-cyber/milepact-smartcontract-test-submission/commit/a1dda2f838db54ed9e7f6cbb268b7fe14dfb8828",
+      "status": "ok"
+    },
+    {
+      "fullName": "CoderLogy/Carbon-Credits-Marketplace-Demo",
+      "url": "https://github.com/CoderLogy/Carbon-Credits-Marketplace-Demo",
+      "lastCommit": "2026-07-27T07:10:21Z",
+      "lastCommitUrl": "https://github.com/CoderLogy/Carbon-Credits-Marketplace-Demo/commit/b1cfca08d6dc8e38a37737428400d3ce3e6b006c",
+      "status": "ok"
+    },
+    {
+      "fullName": "JedEatSnax/LINAW",
+      "url": "https://github.com/JedEatSnax/LINAW",
+      "lastCommit": "2026-07-29T08:32:35Z",
+      "lastCommitUrl": "https://github.com/JedEatSnax/LINAW/commit/f8280d94ad0d15a87a0d1cca5a25e493db742917",
+      "status": "ok"
+    },
+    {
+      "fullName": "rodrigofolha/foodchain",
+      "url": "https://github.com/rodrigofolha/foodchain",
+      "lastCommit": "2026-07-26T23:47:15Z",
+      "lastCommitUrl": "https://github.com/rodrigofolha/foodchain/commit/bb6be4ed3b3b9be03f2686efd31df6d541f206e1",
+      "status": "ok"
+    },
+    {
+      "fullName": "Wiii-1/New_LINAW",
+      "url": "https://github.com/Wiii-1/New_LINAW",
+      "lastCommit": "2026-07-26T08:37:16Z",
+      "lastCommitUrl": "https://github.com/Wiii-1/New_LINAW/commit/ea132cc8d64049983280a5080a3b9e2d64bf2736",
+      "status": "ok"
+    },
+    {
+      "fullName": "Sofiia7/ARC",
+      "url": "https://github.com/Sofiia7/ARC",
+      "lastCommit": "2026-07-30T15:48:38Z",
+      "lastCommitUrl": "https://github.com/Sofiia7/ARC/commit/288e371be3c857c4456658be6dbed1dd839602f1",
+      "status": "ok"
+    },
+    {
+      "fullName": "CiviTech-Global/checkker",
+      "url": "https://github.com/CiviTech-Global/checkker",
+      "lastCommit": "2026-07-31T19:35:52Z",
+      "lastCommitUrl": "https://github.com/CiviTech-Global/checkker/commit/681017399178bdad20953750eeb1a3df01c37499",
+      "status": "ok"
+    },
+    {
+      "fullName": "Sniper109-star/Swan",
+      "url": "https://github.com/Sniper109-star/Swan",
+      "lastCommit": "2026-06-01T02:03:27Z",
+      "lastCommitUrl": "https://github.com/Sniper109-star/Swan/commit/602cb50109d2f130a3d4fc79f0ab22b7028a3c27",
+      "status": "ok"
+    },
+    {
+      "fullName": "n1netails-lab/walletwall-vault",
+      "url": "https://github.com/n1netails-lab/walletwall-vault",
+      "lastCommit": "2026-07-19T16:56:34Z",
+      "lastCommitUrl": "https://github.com/n1netails-lab/walletwall-vault/commit/582ac6b35aeb7ff694434648be13e51f98f01bd7",
+      "status": "ok"
+    },
+    {
+      "fullName": "bristinWild/bruh",
+      "url": "https://github.com/bristinWild/bruh",
+      "lastCommit": "2026-07-31T17:57:13Z",
+      "lastCommitUrl": "https://github.com/bristinWild/bruh/commit/3eedbd05d2de44da39cfc2ba91dbf22e1daf6248",
+      "status": "ok"
+    },
+    {
+      "fullName": "Axi-africa/Letlape-house-of-ORA-UNIVERSE-",
+      "url": "https://github.com/Axi-africa/Letlape-house-of-ORA-UNIVERSE-",
+      "lastCommit": "2026-08-03T07:35:27Z",
+      "lastCommitUrl": "https://github.com/Axi-africa/Letlape-house-of-ORA-UNIVERSE-/commit/edf6281e7d8f0a5ebb2dc1c14186180c7cf462a9",
+      "status": "ok"
+    },
+    {
+      "fullName": "CRYPTOROKETTERS26/lista-dao-contracts",
+      "url": "https://github.com/CRYPTOROKETTERS26/lista-dao-contracts",
+      "lastCommit": "2024-11-26T02:58:20Z",
+      "lastCommitUrl": "https://github.com/CRYPTOROKETTERS26/lista-dao-contracts/commit/f7c57fd7c78cc08dcd777b6b31a40ab81abf88c8",
+      "status": "ok"
+    },
+    {
+      "fullName": "Limonata-Blockchain/limonata",
+      "url": "https://github.com/Limonata-Blockchain/limonata",
+      "lastCommit": "2026-07-29T16:19:22Z",
+      "lastCommitUrl": "https://github.com/Limonata-Blockchain/limonata/commit/effa377d673fc6f0fb307a78ca54e037e53060f7",
+      "status": "ok"
+    },
+    {
+      "fullName": "ieatcode/demo-apps",
+      "url": "https://github.com/ieatcode/demo-apps",
+      "lastCommit": "2021-11-29T07:48:23Z",
+      "lastCommitUrl": "https://github.com/ieatcode/demo-apps/commit/d40d9702745c60f9591348b8ff1ba66e6bf7c4de",
+      "status": "ok"
+    },
+    {
+      "fullName": "ieatcode/scaffold-eth",
+      "url": "https://github.com/ieatcode/scaffold-eth",
+      "lastCommit": "2021-05-17T14:50:50Z",
+      "lastCommitUrl": "https://github.com/ieatcode/scaffold-eth/commit/8d459d74f4a08f905f08b9e84310349a3d41aa49",
+      "status": "ok"
+    },
+    {
+      "fullName": "libertalia1724/sunlend-ftrx-contracts",
+      "url": "https://github.com/libertalia1724/sunlend-ftrx-contracts",
+      "lastCommit": "2026-07-28T10:59:11Z",
+      "lastCommitUrl": "https://github.com/libertalia1724/sunlend-ftrx-contracts/commit/b726b50e05101872ec09c678ca53b75d23b7dbe8",
+      "status": "ok"
+    },
+    {
+      "fullName": "diyahir/hyperindex",
+      "url": "https://github.com/diyahir/hyperindex",
+      "lastCommit": "2025-03-07T16:39:27Z",
+      "lastCommitUrl": "https://github.com/diyahir/hyperindex/commit/f8d4a93c83f17fd0cbf1259db78573db66765bde",
+      "status": "ok"
+    },
+    {
+      "fullName": "diyahir/yield-server",
+      "url": "https://github.com/diyahir/yield-server",
+      "lastCommit": "2025-12-08T14:45:27Z",
+      "lastCommitUrl": "https://github.com/diyahir/yield-server/commit/832a0287f30d46649ec230eb389fdd6ecc95f515",
+      "status": "ok"
+    },
+    {
+      "fullName": "diyahir/pyth-crosschain",
+      "url": "https://github.com/diyahir/pyth-crosschain",
+      "lastCommit": "2024-11-12T19:51:35Z",
+      "lastCommitUrl": "https://github.com/diyahir/pyth-crosschain/commit/356b164a32d73e60384f2a711c5ed894d6547d6e",
+      "status": "ok"
+    },
+    {
+      "fullName": "diyahir/ETH-TOKYO-2023-Rate-Limits",
+      "url": "https://github.com/diyahir/ETH-TOKYO-2023-Rate-Limits",
+      "lastCommit": "2023-05-04T11:59:03Z",
+      "lastCommitUrl": "https://github.com/diyahir/ETH-TOKYO-2023-Rate-Limits/commit/bb9df068bbc9cd778dba333d264916099115b9bb",
+      "status": "ok"
+    },
+    {
+      "fullName": "Celo-HT/celoht-dapp",
+      "url": "https://github.com/Celo-HT/celoht-dapp",
+      "lastCommit": "2026-07-28T14:33:29Z",
+      "lastCommitUrl": "https://github.com/Celo-HT/celoht-dapp/commit/0003c20d10507179f9066a3dca98e39e93cc7780",
+      "status": "ok"
+    },
+    {
+      "fullName": "realfractionxyz/realfraction",
+      "url": "https://github.com/realfractionxyz/realfraction",
+      "lastCommit": "2026-05-30T14:02:24Z",
+      "lastCommitUrl": "https://github.com/realfractionxyz/realfraction/commit/181973df9ec927ab384e3ed2b2ae80dfd3686e35",
+      "status": "ok"
+    },
+    {
+      "fullName": "arr00/confidential-contracts-template",
+      "url": "https://github.com/arr00/confidential-contracts-template",
+      "lastCommit": "2026-07-21T12:03:08Z",
+      "lastCommitUrl": "https://github.com/arr00/confidential-contracts-template/commit/6299d2a6e2e6cdda78d7c7f5242a608327fd41cc",
+      "status": "ok"
+    },
+    {
+      "fullName": "rueeggaaron-sudo/prinz-schwurbelhut-coin",
+      "url": "https://github.com/rueeggaaron-sudo/prinz-schwurbelhut-coin",
+      "lastCommit": "2026-02-12T18:23:15Z",
+      "lastCommitUrl": "https://github.com/rueeggaaron-sudo/prinz-schwurbelhut-coin/commit/c1ec3c40686f85c678e040d3c186012b4ee50c30",
+      "status": "ok"
+    },
+    {
+      "fullName": "chainbits13/RealFraction",
+      "url": "https://github.com/chainbits13/RealFraction",
+      "lastCommit": "2026-06-30T08:00:00Z",
+      "lastCommitUrl": "https://github.com/chainbits13/RealFraction/commit/14bd619231d35b1912da75c5fe902ca21934b2e6",
+      "status": "ok"
+    },
+    {
+      "fullName": "devsecops-playground-org/botanary-contract",
+      "url": "https://github.com/devsecops-playground-org/botanary-contract",
+      "lastCommit": "2026-07-24T10:19:29Z",
+      "lastCommitUrl": "https://github.com/devsecops-playground-org/botanary-contract/commit/e213855a0bc3f3cc426d50a708f46e77ca5c7755",
+      "status": "ok"
+    },
+    {
+      "fullName": "4MaticLab/night-shift",
+      "url": "https://github.com/4MaticLab/night-shift",
+      "lastCommit": "2026-07-28T11:33:57Z",
+      "lastCommitUrl": "https://github.com/4MaticLab/night-shift/commit/01197472be11c117188a349a790cbe12e019dea4",
+      "status": "ok"
+    },
+    {
+      "fullName": "alialkhtri3-png/farcaster-ens",
+      "url": "https://github.com/alialkhtri3-png/farcaster-ens",
+      "lastCommit": "2026-07-24T23:03:57Z",
+      "lastCommitUrl": "https://github.com/alialkhtri3-png/farcaster-ens/commit/63e65ab4192ce9e1bbf11e0ea49892da35fa9c8c",
+      "status": "ok"
+    },
+    {
+      "fullName": "VincenzoImp/omnicredit",
+      "url": "https://github.com/VincenzoImp/omnicredit",
+      "lastCommit": "2025-11-26T14:31:25Z",
+      "lastCommitUrl": "https://github.com/VincenzoImp/omnicredit/commit/268fc0e910da7ce2922b714f9b4f4325f585b41b",
+      "status": "ok"
+    },
+    {
+      "fullName": "VincenzoImp/nostr-linkr",
+      "url": "https://github.com/VincenzoImp/nostr-linkr",
+      "lastCommit": "2026-03-11T21:16:44Z",
+      "lastCommitUrl": "https://github.com/VincenzoImp/nostr-linkr/commit/ae21848aedbc4a19d0ccc54f4c11c656398dab70",
+      "status": "ok"
+    },
+    {
+      "fullName": "VincenzoImp/encrypted-local-tally-integrity",
+      "url": "https://github.com/VincenzoImp/encrypted-local-tally-integrity",
+      "lastCommit": "2026-05-02T10:33:00Z",
+      "lastCommitUrl": "https://github.com/VincenzoImp/encrypted-local-tally-integrity/commit/99f9130c6cd9ed8c7bef558874771b5f0cb75fea",
+      "status": "ok"
+    },
+    {
+      "fullName": "VincenzoImp/dot-fusion",
+      "url": "https://github.com/VincenzoImp/dot-fusion",
+      "lastCommit": "2026-07-24T13:19:40Z",
+      "lastCommitUrl": "https://github.com/VincenzoImp/dot-fusion/commit/4448e6365f4fe7e9a54df49a66dbae6c985a2783",
+      "status": "ok"
+    },
+    {
+      "fullName": "T-K-Lien-TRAN/Tokenizer",
+      "url": "https://github.com/T-K-Lien-TRAN/Tokenizer",
+      "lastCommit": "2026-08-03T12:32:00Z",
+      "lastCommitUrl": "https://github.com/T-K-Lien-TRAN/Tokenizer/commit/745f12cd166eff86882aec178db2bd3a03a91cf5",
+      "status": "ok"
+    },
+    {
+      "fullName": "hlevi0648-wq/verse-ai",
+      "url": "https://github.com/hlevi0648-wq/verse-ai",
+      "lastCommit": "2026-07-28T00:58:30Z",
+      "lastCommitUrl": "https://github.com/hlevi0648-wq/verse-ai/commit/82bcb0d73e185ae84392ffb98715fc0bfbebb9cf",
+      "status": "ok"
+    },
+    {
+      "fullName": "futurecxau/fhevm",
+      "url": "https://github.com/futurecxau/fhevm",
+      "lastCommit": "2024-03-15T11:30:49Z",
+      "lastCommitUrl": "https://github.com/futurecxau/fhevm/commit/33b6290aa5e2adfeec421e9d3270961dfc8e4724",
+      "status": "ok"
+    },
+    {
+      "fullName": "futurecxau/fx-portal",
+      "url": "https://github.com/futurecxau/fx-portal",
+      "lastCommit": "2023-12-19T12:03:55Z",
+      "lastCommitUrl": "https://github.com/futurecxau/fx-portal/commit/731959279a77b0779f8a1eccdaea710e0babee19",
+      "status": "ok"
+    },
+    {
+      "fullName": "futurecxau/zkbethel-contracts",
+      "url": "https://github.com/futurecxau/zkbethel-contracts",
+      "lastCommit": "2023-11-21T09:35:40Z",
+      "lastCommitUrl": "https://github.com/futurecxau/zkbethel-contracts/commit/53e95f3a236d8bea87c27cb8714a5d21496a3b20",
+      "status": "ok"
+    },
+    {
+      "fullName": "futurecxau/hardhat-blockscout-verify",
+      "url": "https://github.com/futurecxau/hardhat-blockscout-verify",
+      "lastCommit": "2023-10-24T12:43:32Z",
+      "lastCommitUrl": "https://github.com/futurecxau/hardhat-blockscout-verify/commit/f7e576128d936e78575ea70102d49f5c36fb8ff0",
+      "status": "ok"
+    },
+    {
+      "fullName": "burnt-labs/zkShuffle",
+      "url": "https://github.com/burnt-labs/zkShuffle",
+      "lastCommit": "2025-12-17T18:07:47Z",
+      "lastCommitUrl": "https://github.com/burnt-labs/zkShuffle/commit/f69399e9489524ca08d42eb457a64181a4093285",
+      "status": "ok"
+    },
+    {
+      "fullName": "Reya-Labs/cannon",
+      "url": "https://github.com/Reya-Labs/cannon",
+      "lastCommit": "2026-07-31T13:39:52Z",
+      "lastCommitUrl": "https://github.com/Reya-Labs/cannon/commit/a7a7063f954f0076c39fa5b400e2811d069504a5",
+      "status": "ok"
+    },
+    {
+      "fullName": "JeanRiffel/lottery-smart-contract",
+      "url": "https://github.com/JeanRiffel/lottery-smart-contract",
+      "lastCommit": "2026-07-22T14:58:20Z",
+      "lastCommitUrl": "https://github.com/JeanRiffel/lottery-smart-contract/commit/4fa91bee35da3b344ec7b3ee081aaf4f46418410",
+      "status": "ok"
+    },
+    {
+      "fullName": "LFDT-Paladin/railgun",
+      "url": "https://github.com/LFDT-Paladin/railgun",
+      "lastCommit": "2026-07-21T16:08:33Z",
+      "lastCommitUrl": "https://github.com/LFDT-Paladin/railgun/commit/574dad063159dbbdbefccd76561a324679612382",
+      "status": "ok"
+    },
+    {
+      "fullName": "sachi-satan/ethereum-digital-identity-contract",
+      "url": "https://github.com/sachi-satan/ethereum-digital-identity-contract",
+      "lastCommit": "2025-02-23T02:05:17Z",
+      "lastCommitUrl": "https://github.com/sachi-satan/ethereum-digital-identity-contract/commit/bb54e8b3639fc9df7cd9f0c89131235f9bf732c5",
+      "status": "ok"
+    },
+    {
+      "fullName": "erebuz-privacy/monorepo",
+      "url": "https://github.com/erebuz-privacy/monorepo",
+      "lastCommit": "2026-07-25T13:40:25Z",
+      "lastCommitUrl": "https://github.com/erebuz-privacy/monorepo/commit/d0da8e36cbfe9fd29673e39cf9e5b3578437d422",
+      "status": "ok"
+    },
+    {
+      "fullName": "Dustin4444/fuchsia-barnac",
+      "url": "https://github.com/Dustin4444/fuchsia-barnac",
+      "lastCommit": "2026-07-22T03:14:59Z",
+      "lastCommitUrl": "https://github.com/Dustin4444/fuchsia-barnac/commit/ec5d3a4907aa73f15187c44d4bc779fcd9439c9f",
+      "status": "ok"
+    },
+    {
+      "fullName": "creatingfire2026/Cf-",
+      "url": "https://github.com/creatingfire2026/Cf-",
+      "lastCommit": "2026-07-20T04:03:09Z",
+      "lastCommitUrl": "https://github.com/creatingfire2026/Cf-/commit/aa618dee7249d37606d81d5dc6bf2e5ca1dafcc9",
+      "status": "ok"
+    },
+    {
+      "fullName": "MalesForFemalesLLC22/B21BLOCK-65e5d9ce",
+      "url": "https://github.com/MalesForFemalesLLC22/B21BLOCK-65e5d9ce",
+      "lastCommit": "2026-07-21T22:45:43Z",
+      "lastCommitUrl": "https://github.com/MalesForFemalesLLC22/B21BLOCK-65e5d9ce/commit/2ba90a05a08fd8b16c8d4e89a3a6b57f0072c669",
+      "status": "ok"
+    },
+    {
+      "fullName": "Bsh54/aegisflow",
+      "url": "https://github.com/Bsh54/aegisflow",
+      "lastCommit": "2026-07-22T03:33:44Z",
+      "lastCommitUrl": "https://github.com/Bsh54/aegisflow/commit/a7c0f5cc8f93a597849b3e11c5517e693139e34b",
+      "status": "ok"
+    },
+    {
+      "fullName": "danialzivehdadr/lineaattestationregistry",
+      "url": "https://github.com/danialzivehdadr/lineaattestationregistry",
+      "lastCommit": "2026-07-21T19:14:48Z",
+      "lastCommitUrl": "https://github.com/danialzivehdadr/lineaattestationregistry/commit/fa508729f01336b0a5f52aec7dfc74427302dede",
+      "status": "ok"
+    },
+    {
+      "fullName": "Center-for-AI-Services-Computing/ORACLE",
+      "url": "https://github.com/Center-for-AI-Services-Computing/ORACLE",
+      "lastCommit": "2026-07-24T16:29:20Z",
+      "lastCommitUrl": "https://github.com/Center-for-AI-Services-Computing/ORACLE/commit/5b771d2b520402232947d3993f3b17aeeaeb6702",
+      "status": "ok"
+    },
+    {
+      "fullName": "AgenticHood/AgenticHood",
+      "url": "https://github.com/AgenticHood/AgenticHood",
+      "lastCommit": "2026-07-21T13:46:28Z",
+      "lastCommitUrl": "https://github.com/AgenticHood/AgenticHood/commit/198e6cf930c448b0c6a3f0d929e7a5535e1d6a86",
+      "status": "ok"
+    },
+    {
+      "fullName": "captain-corgi/agent",
+      "url": "https://github.com/captain-corgi/agent",
+      "lastCommit": "2024-11-30T08:42:49Z",
+      "lastCommitUrl": "https://github.com/captain-corgi/agent/commit/99c6832960290a479eab149e152c44bf1d64b820",
+      "status": "ok"
+    },
+    {
+      "fullName": "JedEatSnax/CattleyaHR",
+      "url": "https://github.com/JedEatSnax/CattleyaHR",
+      "lastCommit": "2026-07-23T14:47:22Z",
+      "lastCommitUrl": "https://github.com/JedEatSnax/CattleyaHR/commit/ce7d11550d47633aa8d13fcff777c60c30686a9a",
+      "status": "ok"
+    },
+    {
+      "fullName": "Compound-Foundation/comet",
+      "url": "https://github.com/Compound-Foundation/comet",
+      "lastCommit": "2026-06-23T21:24:14Z",
+      "lastCommitUrl": "https://github.com/Compound-Foundation/comet/commit/f766f51583c23acc33b2a7824654ef2029a96804",
+      "status": "ok"
+    },
+    {
+      "fullName": "Proof-Of-Humanity/reward-distributor",
+      "url": "https://github.com/Proof-Of-Humanity/reward-distributor",
+      "lastCommit": "2026-07-20T18:05:05Z",
+      "lastCommitUrl": "https://github.com/Proof-Of-Humanity/reward-distributor/commit/1ec49f4d37292ff8b206d3447e41a4b8f0057695",
+      "status": "ok"
+    },
+    {
+      "fullName": "StankySpence/eternal-ai",
+      "url": "https://github.com/StankySpence/eternal-ai",
+      "lastCommit": "2026-07-04T12:55:36Z",
+      "lastCommitUrl": "https://github.com/StankySpence/eternal-ai/commit/06673326a4c7f55e8f78f58d6f767dea4470ea45",
+      "status": "ok"
+    },
+    {
+      "fullName": "StankySpence/remix-project",
+      "url": "https://github.com/StankySpence/remix-project",
+      "lastCommit": "2026-04-03T08:56:35Z",
+      "lastCommitUrl": "https://github.com/StankySpence/remix-project/commit/43bb9302ed36e23c0288266ba704f13febbf2e8d",
+      "status": "ok"
+    },
+    {
+      "fullName": "Gami-Protocol/gami",
+      "url": "https://github.com/Gami-Protocol/gami",
+      "lastCommit": "2026-07-27T10:14:22Z",
+      "lastCommitUrl": "https://github.com/Gami-Protocol/gami/commit/ffbf0aa14da74c528f699a13f2ccbafdbe357ed3",
+      "status": "ok"
+    },
+    {
+      "fullName": "Sexysexy0/Public-Matters",
+      "url": "https://github.com/Sexysexy0/Public-Matters",
+      "lastCommit": "2026-08-03T15:21:58Z",
+      "lastCommitUrl": "https://github.com/Sexysexy0/Public-Matters/commit/346003b8612cc85afd641346be15c468ce8681cd",
+      "status": "ok"
+    },
+    {
+      "fullName": "JasperChan-24/rwa-token-project",
+      "url": "https://github.com/JasperChan-24/rwa-token-project",
+      "lastCommit": "2026-07-21T03:10:43Z",
+      "lastCommitUrl": "https://github.com/JasperChan-24/rwa-token-project/commit/3a105c378ef4d30a8c296f0f4e7b300a52ffcc4a",
+      "status": "ok"
+    },
+    {
+      "fullName": "mpantiru51-del/RIXTM",
+      "url": "https://github.com/mpantiru51-del/RIXTM",
+      "lastCommit": "2026-07-21T20:10:06Z",
+      "lastCommitUrl": "https://github.com/mpantiru51-del/RIXTM/commit/a2dfc4ad9e23221694f9a5a818d61d8c3455880c",
+      "status": "ok"
+    },
+    {
+      "fullName": "fileboin/Linkom",
+      "url": "https://github.com/fileboin/Linkom",
+      "lastCommit": "2026-07-19T18:57:16Z",
+      "lastCommitUrl": "https://github.com/fileboin/Linkom/commit/4290a081807f5a48089a68f95c1db60061703b76",
+      "status": "ok"
+    },
+    {
+      "fullName": "Theroid00/-nexacred-metamask-enhanced",
+      "url": "https://github.com/Theroid00/-nexacred-metamask-enhanced",
+      "lastCommit": "2026-07-19T21:05:08Z",
+      "lastCommitUrl": "https://github.com/Theroid00/-nexacred-metamask-enhanced/commit/399f696e916e2d7ca2eb6775accb5756060a2da8",
+      "status": "ok"
+    },
+    {
+      "fullName": "MetalBlockchain/subnet-evm",
+      "url": "https://github.com/MetalBlockchain/subnet-evm",
+      "lastCommit": "2026-07-19T13:31:50Z",
+      "lastCommitUrl": "https://github.com/MetalBlockchain/subnet-evm/commit/6461342cbdfff40369b19c89506c4cb5cf4ab64e",
+      "status": "ok"
+    },
+    {
+      "fullName": "LendsProtocol/contracts",
+      "url": "https://github.com/LendsProtocol/contracts",
+      "lastCommit": "2026-07-21T01:23:46Z",
+      "lastCommitUrl": "https://github.com/LendsProtocol/contracts/commit/f2c39434b178a550b67d9614320faea760cdd1ba",
+      "status": "ok"
+    },
+    {
+      "fullName": "Abbagigo13/opn-escrow-dapp",
+      "url": "https://github.com/Abbagigo13/opn-escrow-dapp",
+      "lastCommit": "2026-07-18T21:10:57Z",
+      "lastCommitUrl": "https://github.com/Abbagigo13/opn-escrow-dapp/commit/f996ae00ff32fce3073294604bd5929bb3b953cd",
+      "status": "ok"
+    },
+    {
+      "fullName": "ARKITEKTENXxREAL/RI_GIFT_PORTAL",
+      "url": "https://github.com/ARKITEKTENXxREAL/RI_GIFT_PORTAL",
+      "lastCommit": "2026-08-03T07:17:43Z",
+      "lastCommitUrl": "https://github.com/ARKITEKTENXxREAL/RI_GIFT_PORTAL/commit/11fd042628c0b714361ac3438a608e0d5e6c9fc5",
+      "status": "ok"
+    },
+    {
+      "fullName": "N0tDeb/trail-escrow",
+      "url": "https://github.com/N0tDeb/trail-escrow",
+      "lastCommit": "2026-07-18T15:28:59Z",
+      "lastCommitUrl": "https://github.com/N0tDeb/trail-escrow/commit/c74fe90e06fb1690618e7876c6f932c71ad3f9c2",
+      "status": "ok"
+    },
+    {
+      "fullName": "rome-protocol/rome-aave-v3",
+      "url": "https://github.com/rome-protocol/rome-aave-v3",
+      "lastCommit": "2026-07-24T14:10:25Z",
+      "lastCommitUrl": "https://github.com/rome-protocol/rome-aave-v3/commit/97e545fe22856535e65e9ede3e82477b25a82e41",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/hardhat-tutorial",
+      "url": "https://github.com/Jonathancombs782/hardhat-tutorial",
+      "lastCommit": "2026-07-05T10:59:01Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/hardhat-tutorial/commit/8545f2c4c0770a464ff3d7f618f8f5bfd97e32f0",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/Coinlander",
+      "url": "https://github.com/Jonathancombs782/Coinlander",
+      "lastCommit": "2022-07-15T22:06:13Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/Coinlander/commit/bb978d82951d047f8566763f5b1b1a69d607f91d",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/easctl",
+      "url": "https://github.com/Jonathancombs782/easctl",
+      "lastCommit": "2026-03-27T14:53:07Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/easctl/commit/75a4633da0922b5c78ceb6ffa7a70c93b273d593",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/smartcontracts",
+      "url": "https://github.com/Jonathancombs782/smartcontracts",
+      "lastCommit": "2025-09-29T12:31:23Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/smartcontracts/commit/07f6032fde968ba95948e53681762105d6440b27",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/lp-strategy-factory",
+      "url": "https://github.com/Jonathancombs782/lp-strategy-factory",
+      "lastCommit": "2026-03-29T07:14:29Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/lp-strategy-factory/commit/f2b0fb3e67125a4a8c91c9d914ee55c10fa130c8",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/remix-project",
+      "url": "https://github.com/Jonathancombs782/remix-project",
+      "lastCommit": "2026-03-27T22:06:03Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/remix-project/commit/6ef705bdd8d50c6717573d5bc81f4d9399ac85ba",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/sdks",
+      "url": "https://github.com/Jonathancombs782/sdks",
+      "lastCommit": "2025-12-08T17:26:53Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/sdks/commit/edeb133e04a65e6d565b12c429f69996d1f392f9",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/morpho-blue",
+      "url": "https://github.com/Jonathancombs782/morpho-blue",
+      "lastCommit": "2026-02-28T02:43:57Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/morpho-blue/commit/3fb1bcba3ee9f7e5cafb25df5ebba94d8b3c9941",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jonathancombs782/ercs",
+      "url": "https://github.com/Jonathancombs782/ercs",
+      "lastCommit": "2026-02-18T07:06:24Z",
+      "lastCommitUrl": "https://github.com/Jonathancombs782/ercs/commit/ad059fdcfd0360b6c2960b0df63f20c8ea105d0d",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/circlefin___arc-prediction-markets",
+      "url": "https://github.com/fork-the-planet/circlefin___arc-prediction-markets",
+      "lastCommit": "2026-05-26T16:42:23Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/circlefin___arc-prediction-markets/commit/0f401952b3b49cb7dfed4b78a0bb7f31ca5b333e",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/circlefin___arc-defi-lend-borrow",
+      "url": "https://github.com/fork-the-planet/circlefin___arc-defi-lend-borrow",
+      "lastCommit": "2026-06-29T18:19:53Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/circlefin___arc-defi-lend-borrow/commit/d621644e29ddac521fefb55dd923adba5c797d0d",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/circlefin___arc-node",
+      "url": "https://github.com/fork-the-planet/circlefin___arc-node",
+      "lastCommit": "2026-07-17T13:47:22Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/circlefin___arc-node/commit/745ba4eac61a553560a77c8b384c75aa6342da3f",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/circlefin___stablecoin-evm",
+      "url": "https://github.com/fork-the-planet/circlefin___stablecoin-evm",
+      "lastCommit": "2026-06-26T17:09:33Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/circlefin___stablecoin-evm/commit/7acbe662898945f1a989ad74e28cfbc8897f4a4b",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/BitGo___eth-multisig-v4",
+      "url": "https://github.com/fork-the-planet/BitGo___eth-multisig-v4",
+      "lastCommit": "2026-07-15T09:59:54Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/BitGo___eth-multisig-v4/commit/447f7139fead72cb63bafd49398b36acf1348c18",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/jpmorganchase___Kinexys-ssi-sdk-examples",
+      "url": "https://github.com/fork-the-planet/jpmorganchase___Kinexys-ssi-sdk-examples",
+      "lastCommit": "2023-09-12T19:27:38Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/jpmorganchase___Kinexys-ssi-sdk-examples/commit/72bde284aea58901bf24fb8286a6b63702170d38",
+      "status": "ok"
+    },
+    {
+      "fullName": "Data-Driven-Disaster-Resilience/D3R-AC",
+      "url": "https://github.com/Data-Driven-Disaster-Resilience/D3R-AC",
+      "lastCommit": "2026-08-02T15:08:00Z",
+      "lastCommitUrl": "https://github.com/Data-Driven-Disaster-Resilience/D3R-AC/commit/3607d3a42a93cd20bfd6cda5c769d1b82682ac0f",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/Acto",
+      "url": "https://github.com/albertoblue87-netizen/Acto",
+      "lastCommit": "2026-06-20T06:44:39Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/Acto/commit/ab0145b5c3a3d904ee264b674d367d7b3651bb2e",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/Official-Documentation-for-the-Binance-Spot-APIs-and-Streams",
+      "url": "https://github.com/albertoblue87-netizen/Official-Documentation-for-the-Binance-Spot-APIs-and-Streams",
+      "lastCommit": "2026-06-20T06:36:04Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/Official-Documentation-for-the-Binance-Spot-APIs-and-Streams/commit/1307bbe5f033d1c11abc0d61cacabacdb202256f",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/unlock",
+      "url": "https://github.com/albertoblue87-netizen/unlock",
+      "lastCommit": "2026-05-11T00:26:06Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/unlock/commit/6e681fa5c4c793560e018382c8001cc00927f8b0",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/scaffold-eth-2",
+      "url": "https://github.com/albertoblue87-netizen/scaffold-eth-2",
+      "lastCommit": "2026-06-09T12:57:34Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/scaffold-eth-2/commit/92a67b9cb84bf5b73b175a0fd591d3514ba81707",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/core",
+      "url": "https://github.com/albertoblue87-netizen/core",
+      "lastCommit": "2026-04-28T16:20:40Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/core/commit/eb4ff801ddbaa728397bc249ba6884500024d490",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/swap-vm",
+      "url": "https://github.com/albertoblue87-netizen/swap-vm",
+      "lastCommit": "2026-04-22T11:23:57Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/swap-vm/commit/ac06e1bac021cd1983dc7c44d1f69b4b8861a945",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/remix-project",
+      "url": "https://github.com/albertoblue87-netizen/remix-project",
+      "lastCommit": "2026-05-27T20:47:43Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/remix-project/commit/29908f0deb256873efe63cc3d99b6bc5a62aacce",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/nft-minting-dapp-starter",
+      "url": "https://github.com/albertoblue87-netizen/nft-minting-dapp-starter",
+      "lastCommit": "2021-10-22T14:48:00Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/nft-minting-dapp-starter/commit/3ee9f07a74bc29f664c41971aa29fbeccedcd67f",
+      "status": "ok"
+    },
+    {
+      "fullName": "albertoblue87-netizen/redstone-oracles-monorepo",
+      "url": "https://github.com/albertoblue87-netizen/redstone-oracles-monorepo",
+      "lastCommit": "2026-05-08T16:56:51Z",
+      "lastCommitUrl": "https://github.com/albertoblue87-netizen/redstone-oracles-monorepo/commit/fce959ba1b2eda15d955a7fc4d2c21de4753632a",
+      "status": "ok"
+    },
+    {
+      "fullName": "lx-production/prana-stats-revamp",
+      "url": "https://github.com/lx-production/prana-stats-revamp",
+      "lastCommit": "2026-08-03T11:42:22Z",
+      "lastCommitUrl": "https://github.com/lx-production/prana-stats-revamp/commit/8dbda07d46ebc31e656513022e9716a233499df4",
+      "status": "ok"
+    },
+    {
+      "fullName": "samuelchimmy/minipay-template",
+      "url": "https://github.com/samuelchimmy/minipay-template",
+      "lastCommit": "2024-11-10T16:06:26Z",
+      "lastCommitUrl": "https://github.com/samuelchimmy/minipay-template/commit/3ebd068b1ead021a1957463da691fe2212762ca1",
+      "status": "ok"
+    },
+    {
+      "fullName": "samuelchimmy/SPACEDRIFT",
+      "url": "https://github.com/samuelchimmy/SPACEDRIFT",
+      "lastCommit": "2026-08-02T00:16:53Z",
+      "lastCommitUrl": "https://github.com/samuelchimmy/SPACEDRIFT/commit/f0bf3d20bee0f4db07345026bd90d08e3f9462c4",
+      "status": "ok"
+    },
+    {
+      "fullName": "cherishwins/outlier-clothiers",
+      "url": "https://github.com/cherishwins/outlier-clothiers",
+      "lastCommit": "2026-01-05T05:18:18Z",
+      "lastCommitUrl": "https://github.com/cherishwins/outlier-clothiers/commit/0123e5636bca62ae7bd80f2568ed18b857fdac04",
+      "status": "ok"
+    },
+    {
+      "fullName": "atoiiayaa-design/contracts",
+      "url": "https://github.com/atoiiayaa-design/contracts",
+      "lastCommit": "2026-06-16T09:31:18Z",
+      "lastCommitUrl": "https://github.com/atoiiayaa-design/contracts/commit/a2bae93ccec8e2612322eac2ed99150cbf2059a2",
+      "status": "ok"
+    },
+    {
+      "fullName": "0xsarawut-eth/ens-contracts",
+      "url": "https://github.com/0xsarawut-eth/ens-contracts",
+      "lastCommit": "2026-05-19T18:55:01Z",
+      "lastCommitUrl": "https://github.com/0xsarawut-eth/ens-contracts/commit/5787a5fd9eaff6cdba3d9d23d3ce4ec2b50d4e4d",
+      "status": "ok"
+    },
+    {
+      "fullName": "munisp/nexcomm",
+      "url": "https://github.com/munisp/nexcomm",
+      "lastCommit": "2026-08-01T16:13:12Z",
+      "lastCommitUrl": "https://github.com/munisp/nexcomm/commit/22e21321564f868f5e920a48db950b18e873b1aa",
+      "status": "ok"
+    },
+    {
+      "fullName": "JohnDaWalka/Zao-Poker",
+      "url": "https://github.com/JohnDaWalka/Zao-Poker",
+      "lastCommit": "2026-07-26T20:43:53Z",
+      "lastCommitUrl": "https://github.com/JohnDaWalka/Zao-Poker/commit/8eeff23c207a93f0c663ab4a95b1c59bd3922790",
+      "status": "ok"
+    },
+    {
+      "fullName": "Blixtleod/ens-contracts-42d9a68f",
+      "url": "https://github.com/Blixtleod/ens-contracts-42d9a68f",
+      "lastCommit": "2026-06-11T15:02:42Z",
+      "lastCommitUrl": "https://github.com/Blixtleod/ens-contracts-42d9a68f/commit/3b1cc225ccdf64581d5fdc81db574f51ba5c8c09",
+      "status": "ok"
+    },
+    {
+      "fullName": "Blixtleod/stablecoin-evm",
+      "url": "https://github.com/Blixtleod/stablecoin-evm",
+      "lastCommit": "2026-07-11T07:19:37Z",
+      "lastCommitUrl": "https://github.com/Blixtleod/stablecoin-evm/commit/695d50d90a09e08192e5dd08108ab45009e26444",
+      "status": "ok"
+    },
+    {
+      "fullName": "Blixtleod/ens-contracts",
+      "url": "https://github.com/Blixtleod/ens-contracts",
+      "lastCommit": "2026-06-11T15:02:42Z",
+      "lastCommitUrl": "https://github.com/Blixtleod/ens-contracts/commit/3b1cc225ccdf64581d5fdc81db574f51ba5c8c09",
+      "status": "ok"
+    },
+    {
+      "fullName": "Brale-xyz/usdglo",
+      "url": "https://github.com/Brale-xyz/usdglo",
+      "lastCommit": "2024-05-24T09:03:29Z",
+      "lastCommitUrl": "https://github.com/Brale-xyz/usdglo/commit/4226cfe3ea4c2c372a2012c3a4a330119f6ff6ae",
+      "status": "ok"
+    },
+    {
+      "fullName": "RahulPanchal-15/bidding-chess",
+      "url": "https://github.com/RahulPanchal-15/bidding-chess",
+      "lastCommit": "2026-07-16T14:30:42Z",
+      "lastCommitUrl": "https://github.com/RahulPanchal-15/bidding-chess/commit/3c4e26adf070352bf10edae140370e71fc91aeb8",
+      "status": "ok"
+    },
+    {
+      "fullName": "Kanasjnr/giftdrop",
+      "url": "https://github.com/Kanasjnr/giftdrop",
+      "lastCommit": "2026-07-17T19:31:14Z",
+      "lastCommitUrl": "https://github.com/Kanasjnr/giftdrop/commit/969700a5a8fc6125274a8dc58bc6f8b20e522842",
+      "status": "ok"
+    },
+    {
+      "fullName": "technoplato/DREI-3ff",
+      "url": "https://github.com/technoplato/DREI-3ff",
+      "lastCommit": "2026-07-16T12:51:50Z",
+      "lastCommitUrl": "https://github.com/technoplato/DREI-3ff/commit/46addd3020ef6dee66098e8f0d6d75df0fbf4db2",
+      "status": "ok"
+    },
+    {
+      "fullName": "NXDigita/TalentForge-POC",
+      "url": "https://github.com/NXDigita/TalentForge-POC",
+      "lastCommit": "2026-07-30T09:24:33Z",
+      "lastCommitUrl": "https://github.com/NXDigita/TalentForge-POC/commit/3726766ce02af9422dab307312c2f304dcb4cf9d",
+      "status": "ok"
+    },
+    {
+      "fullName": "LusterSourav/Bank",
+      "url": "https://github.com/LusterSourav/Bank",
+      "lastCommit": "2026-07-17T15:03:57Z",
+      "lastCommitUrl": "https://github.com/LusterSourav/Bank/commit/baa0c6b068d8bf22e7ce93748c1b65bbcc2f166b",
+      "status": "ok"
+    },
+    {
+      "fullName": "openasset/stablecoin-contract",
+      "url": "https://github.com/openasset/stablecoin-contract",
+      "lastCommit": "2026-02-11T05:20:09Z",
+      "lastCommitUrl": "https://github.com/openasset/stablecoin-contract/commit/87c9ff62a17b8e924b76f76c69736256f38ef14a",
+      "status": "ok"
+    },
+    {
+      "fullName": "AxiaDigitalSolutions/SmartContractsAudit",
+      "url": "https://github.com/AxiaDigitalSolutions/SmartContractsAudit",
+      "lastCommit": "2026-07-27T12:25:18Z",
+      "lastCommitUrl": "https://github.com/AxiaDigitalSolutions/SmartContractsAudit/commit/60c713baf40900cb86fca20e7ee5d87b11bf6228",
+      "status": "ok"
+    },
+    {
+      "fullName": "Kumaraguru-AiEngineer/lulit",
+      "url": "https://github.com/Kumaraguru-AiEngineer/lulit",
+      "lastCommit": "2026-07-15T17:02:44Z",
+      "lastCommitUrl": "https://github.com/Kumaraguru-AiEngineer/lulit/commit/710f6c47976f6b4588b6edac64776523c2ac0f99",
+      "status": "ok"
+    },
+    {
+      "fullName": "shivasingh9/learning",
+      "url": "https://github.com/shivasingh9/learning",
+      "lastCommit": "2026-05-24T15:39:47Z",
+      "lastCommitUrl": "https://github.com/shivasingh9/learning/commit/2c2e5194bbb710b4e6be62b7f2ea77da5bd54fbb",
+      "status": "ok"
+    },
+    {
+      "fullName": "nourcardorder-hash/NourBridge",
+      "url": "https://github.com/nourcardorder-hash/NourBridge",
+      "lastCommit": "2026-07-21T07:51:25Z",
+      "lastCommitUrl": "https://github.com/nourcardorder-hash/NourBridge/commit/4992f4f629e2f1b74fe6baed98db3fc08cb31fba",
+      "status": "ok"
+    },
+    {
+      "fullName": "trustvault-k/trustvault-backend",
+      "url": "https://github.com/trustvault-k/trustvault-backend",
+      "lastCommit": "2026-07-23T18:22:31Z",
+      "lastCommitUrl": "https://github.com/trustvault-k/trustvault-backend/commit/54bb3b336432984a91bf3cb67292774b9cfa3daf",
+      "status": "ok"
+    },
+    {
+      "fullName": "VitarLaeda/blockchain-testing-framework",
+      "url": "https://github.com/VitarLaeda/blockchain-testing-framework",
+      "lastCommit": "2026-08-03T12:43:14Z",
+      "lastCommitUrl": "https://github.com/VitarLaeda/blockchain-testing-framework/commit/0a31d3ecb9d20d0996ae0874dd44fa96ea0ba0ce",
+      "status": "ok"
+    },
+    {
+      "fullName": "phiphat2535/ks-elastic-sc-legacy",
+      "url": "https://github.com/phiphat2535/ks-elastic-sc-legacy",
+      "lastCommit": "2023-01-03T06:43:09Z",
+      "lastCommitUrl": "https://github.com/phiphat2535/ks-elastic-sc-legacy/commit/362d9b6a726bcb286cc47c082c46f6259a5ae82d",
+      "status": "ok"
+    },
+    {
+      "fullName": "phiphat2535/ToeySuKhothai_Pull1",
+      "url": "https://github.com/phiphat2535/ToeySuKhothai_Pull1",
+      "lastCommit": "2025-07-07T10:29:19Z",
+      "lastCommitUrl": "https://github.com/phiphat2535/ToeySuKhothai_Pull1/commit/106ff6a890551a175e1d0cf0ba97cc4a9d45df03",
+      "status": "ok"
+    },
+    {
+      "fullName": "phiphat2535/ks-elastic-sc",
+      "url": "https://github.com/phiphat2535/ks-elastic-sc",
+      "lastCommit": "2023-07-29T09:45:06Z",
+      "lastCommitUrl": "https://github.com/phiphat2535/ks-elastic-sc/commit/4ab08c0a60f74809f731bdd333076e32d05f1d17",
+      "status": "ok"
+    },
+    {
+      "fullName": "phiphat2535/dao_sc",
+      "url": "https://github.com/phiphat2535/dao_sc",
+      "lastCommit": "2023-06-14T15:24:27Z",
+      "lastCommitUrl": "https://github.com/phiphat2535/dao_sc/commit/8917e1cbda029eb5a997a9c66825f9429c86b8b4",
+      "status": "ok"
+    },
+    {
+      "fullName": "phiphat2535/scaffold-eth-2",
+      "url": "https://github.com/phiphat2535/scaffold-eth-2",
+      "lastCommit": "2026-04-22T05:11:02Z",
+      "lastCommitUrl": "https://github.com/phiphat2535/scaffold-eth-2/commit/140742e77f43041741ff66e03ca0cf776dbf7005",
+      "status": "ok"
+    },
+    {
+      "fullName": "CHIRAYU-365/OXIDEX",
+      "url": "https://github.com/CHIRAYU-365/OXIDEX",
+      "lastCommit": "2026-07-24T09:59:01Z",
+      "lastCommitUrl": "https://github.com/CHIRAYU-365/OXIDEX/commit/b772b44a64caf17d5c9b42929a8969dc68080897",
+      "status": "ok"
+    },
+    {
+      "fullName": "apokaliptium/dethcrypto___TypeChain",
+      "url": "https://github.com/apokaliptium/dethcrypto___TypeChain",
+      "lastCommit": "2023-10-22T13:56:49Z",
+      "lastCommitUrl": "https://github.com/apokaliptium/dethcrypto___TypeChain/commit/4c9773403a2aa66bf6f5fa066e8ef1b00769c71b",
+      "status": "ok"
+    },
+    {
+      "fullName": "apokaliptium/multiversx___mx-bridge-eth-sc-sol",
+      "url": "https://github.com/apokaliptium/multiversx___mx-bridge-eth-sc-sol",
+      "lastCommit": "2024-11-14T07:28:25Z",
+      "lastCommitUrl": "https://github.com/apokaliptium/multiversx___mx-bridge-eth-sc-sol/commit/dc390d49bf89b2c2e966518c80db6ce530a23a08",
+      "status": "ok"
+    },
+    {
+      "fullName": "Yoii-Inc/semaphore",
+      "url": "https://github.com/Yoii-Inc/semaphore",
+      "lastCommit": "2022-12-20T10:40:32Z",
+      "lastCommitUrl": "https://github.com/Yoii-Inc/semaphore/commit/01cfdc9443378038b04ad9e433f0694f968ba112",
+      "status": "ok"
+    },
+    {
+      "fullName": "tomasmachuca/pfi-historial-vehicular",
+      "url": "https://github.com/tomasmachuca/pfi-historial-vehicular",
+      "lastCommit": "2026-07-20T23:31:32Z",
+      "lastCommitUrl": "https://github.com/tomasmachuca/pfi-historial-vehicular/commit/b7930c27ee812beef49acaff1fd7cbf81b1effaa",
+      "status": "ok"
+    },
+    {
+      "fullName": "deep60/Verdyx",
+      "url": "https://github.com/deep60/Verdyx",
+      "lastCommit": "2026-08-03T14:50:51Z",
+      "lastCommitUrl": "https://github.com/deep60/Verdyx/commit/e9e32301c6b3aa38f137b2e5c14a2547071ee2f1",
+      "status": "ok"
+    },
+    {
+      "fullName": "alchemyplatform/polygon-smart-contract-tutorial",
+      "url": "https://github.com/alchemyplatform/polygon-smart-contract-tutorial",
+      "lastCommit": "2022-04-11T05:35:03Z",
+      "lastCommitUrl": "https://github.com/alchemyplatform/polygon-smart-contract-tutorial/commit/702fcc1cca0c11b3429bf0da37afb11f4a35fc28",
+      "status": "ok"
+    },
+    {
+      "fullName": "alchemyplatform/cw3d-donation-dapp",
+      "url": "https://github.com/alchemyplatform/cw3d-donation-dapp",
+      "lastCommit": "2023-02-13T18:48:09Z",
+      "lastCommitUrl": "https://github.com/alchemyplatform/cw3d-donation-dapp/commit/75a6f86dd5251814742fabf091902ab13a320400",
+      "status": "ok"
+    },
+    {
+      "fullName": "alchemyplatform/scaffold-alchemy",
+      "url": "https://github.com/alchemyplatform/scaffold-alchemy",
+      "lastCommit": "2025-07-07T15:31:06Z",
+      "lastCommitUrl": "https://github.com/alchemyplatform/scaffold-alchemy/commit/bf9229aabecaeb0e2da9b7f9367e45a8bfb2af86",
+      "status": "ok"
+    },
+    {
+      "fullName": "poh-kit/poh-kit",
+      "url": "https://github.com/poh-kit/poh-kit",
+      "lastCommit": "2026-07-16T14:59:48Z",
+      "lastCommitUrl": "https://github.com/poh-kit/poh-kit/commit/01c8185fc1feba333abfeaefc6f95e8faa35e231",
+      "status": "ok"
+    },
+    {
+      "fullName": "BrownFi/uniswap-v3-core",
+      "url": "https://github.com/BrownFi/uniswap-v3-core",
+      "lastCommit": "2026-04-30T16:18:48Z",
+      "lastCommitUrl": "https://github.com/BrownFi/uniswap-v3-core/commit/d0831dc6b8a318df3872b6d68f6de135c9f3ec29",
+      "status": "ok"
+    },
+    {
+      "fullName": "BrownFi/uniswap-v3-periphery",
+      "url": "https://github.com/BrownFi/uniswap-v3-periphery",
+      "lastCommit": "2024-07-25T21:29:47Z",
+      "lastCommitUrl": "https://github.com/BrownFi/uniswap-v3-periphery/commit/0682387198a24c7cd63566a2c58398533860a5d1",
+      "status": "ok"
+    },
+    {
+      "fullName": "alphadevking/tirios_challenge",
+      "url": "https://github.com/alphadevking/tirios_challenge",
+      "lastCommit": "2026-07-14T16:10:15Z",
+      "lastCommitUrl": "https://github.com/alphadevking/tirios_challenge/commit/1b88aec17f79e38b6efcf86b1f09673fdae32bce",
+      "status": "ok"
+    },
+    {
+      "fullName": "cdw3lch/Flashloan",
+      "url": "https://github.com/cdw3lch/Flashloan",
+      "lastCommit": "2026-07-13T07:33:12Z",
+      "lastCommitUrl": "https://github.com/cdw3lch/Flashloan/commit/f661d851e78ae5268a1bc3c3938883a99bf1e0f5",
+      "status": "ok"
+    },
+    {
+      "fullName": "Sin-Estres-dev/web3.js",
+      "url": "https://github.com/Sin-Estres-dev/web3.js",
+      "lastCommit": "2025-01-17T13:24:32Z",
+      "lastCommitUrl": "https://github.com/Sin-Estres-dev/web3.js/commit/bf1691765bd9d4b0f7a4479e915207707d69226d",
+      "status": "ok"
+    },
+    {
+      "fullName": "Botanary/botanary-contracts",
+      "url": "https://github.com/Botanary/botanary-contracts",
+      "lastCommit": "2026-07-12T02:26:13Z",
+      "lastCommitUrl": "https://github.com/Botanary/botanary-contracts/commit/2d8c262d0a2780b03eb0a06f71e9801c9450eaea",
+      "status": "ok"
+    },
+    {
+      "fullName": "NUMEN1156/nexus11",
+      "url": "https://github.com/NUMEN1156/nexus11",
+      "lastCommit": "2026-07-20T17:01:03Z",
+      "lastCommitUrl": "https://github.com/NUMEN1156/nexus11/commit/2e4a80db11d0a2e22fd098a3b4399808bd43375e",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___docs-cct-hardhat",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___docs-cct-hardhat",
+      "lastCommit": "2026-06-23T21:10:32Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___docs-cct-hardhat/commit/b9447984abbd2f6808f7bb1edf93ca2f5e080884",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___docs-ccip",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___docs-ccip",
+      "lastCommit": "2026-06-05T14:01:29Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___docs-ccip/commit/ce16057a6c7b2e0e430fdd64b7ed5dcb74cf2094",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-sdk-examples",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-sdk-examples",
+      "lastCommit": "2026-03-25T09:14:11Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-sdk-examples/commit/683900950d45fd1b74ab764d7bb16447757133f3",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-starter-kit-ton",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-starter-kit-ton",
+      "lastCommit": "2026-04-10T11:48:14Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-starter-kit-ton/commit/d4c2667f56b87437292d6d66135124165349aaab",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___devrel-testing-with-hardhat",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___devrel-testing-with-hardhat",
+      "lastCommit": "2023-03-01T15:47:32Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___devrel-testing-with-hardhat/commit/b98348400291479ea19a84cdb6e5213193042773",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-bigquery-weather",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-bigquery-weather",
+      "lastCommit": "2023-09-29T21:37:51Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-bigquery-weather/commit/4370a45f826f6ed5ad76051ba9cc51c21667e5e7",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___hardhat-chainlink-example",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___hardhat-chainlink-example",
+      "lastCommit": "2023-01-17T13:46:13Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___hardhat-chainlink-example/commit/ca4489acad73c4d73b4d4971cdfe37d73b777258",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___stablecoin-workshop-evm",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___stablecoin-workshop-evm",
+      "lastCommit": "2025-10-16T11:49:30Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___stablecoin-workshop-evm/commit/fa983b8bf0827e6b0cf7aa6ec8e208767a9ee19b",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-meta-giveaway",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-meta-giveaway",
+      "lastCommit": "2023-10-01T17:41:09Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-meta-giveaway/commit/32397a7cab89099898c2cb73944c9a246f9f8413",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___vrf-experiences",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___vrf-experiences",
+      "lastCommit": "2024-04-16T20:36:13Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___vrf-experiences/commit/239ccd8655cc15e46c31dd0ca838a2fb3996782e",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-aws-currency-data",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-aws-currency-data",
+      "lastCommit": "2023-10-01T17:44:13Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-aws-currency-data/commit/5b5fe38874572d17ad750da6430d3b66eeafa51e",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___staking-v0.1",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___staking-v0.1",
+      "lastCommit": "2026-01-02T22:49:57Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___staking-v0.1/commit/17bfd441b349e9813fe6b63037bc52ba990ca793",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-chainalysis",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-chainalysis",
+      "lastCommit": "2023-10-13T02:22:39Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-chainalysis/commit/8e616af7f172e44e32c39fbc82f3ed9c2df8cde6",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___por-demo-contracts",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___por-demo-contracts",
+      "lastCommit": "2022-07-19T17:20:27Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___por-demo-contracts/commit/60e49e62dadf5ad42fd9a7bb4ce9ef00f91a12d9",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___quickstarts-lootbox",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___quickstarts-lootbox",
+      "lastCommit": "2023-09-20T16:01:22Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___quickstarts-lootbox/commit/93ab2d84f18dc2dd3783067d22e02db8a3b638f7",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___quickstarts-mysterybox",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___quickstarts-mysterybox",
+      "lastCommit": "2024-06-06T19:00:34Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___quickstarts-mysterybox/commit/01136a954130fc5491db4d636287bde4c87927fb",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-google-bigquery",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-google-bigquery",
+      "lastCommit": "2023-10-01T17:46:05Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-google-bigquery/commit/9a620d6a014af2c4b3b4f0780ff4948fc98b9ba0",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___devrel-merkle-tree",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___devrel-merkle-tree",
+      "lastCommit": "2023-01-17T19:14:05Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___devrel-merkle-tree/commit/86cbae3608c45bd37515beb4d1cca96aacffda46",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___keeper",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___keeper",
+      "lastCommit": "2021-09-14T15:58:55Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___keeper/commit/0b62c97684b25954a30ac4c25d6d6e81d3e8a02a",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___feed-registry-example",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___feed-registry-example",
+      "lastCommit": "2021-07-28T05:03:14Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___feed-registry-example/commit/3253d01923d77b3012ba39f789281d3128a7ea16",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___feed-registry",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___feed-registry",
+      "lastCommit": "2021-07-15T14:09:47Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___feed-registry/commit/347e5135c6198d215f5e43df4cd0355abf20499b",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-insurance",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-insurance",
+      "lastCommit": "2023-10-01T17:47:41Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-insurance/commit/58dcc4d1a8dce8c15a1964416a96286fefc9d857",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-the-graph-uniswap",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-the-graph-uniswap",
+      "lastCommit": "2023-11-21T06:14:28Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-the-graph-uniswap/commit/17fb6f3340848625093484103273a986129ededf",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___cairo-starter-kit",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___cairo-starter-kit",
+      "lastCommit": "2023-04-29T23:54:17Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___cairo-starter-kit/commit/85b54d33ad96eda222ac0ff4318c494ed2a57862",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-liquidation-protector",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-liquidation-protector",
+      "lastCommit": "2023-07-20T10:06:57Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-liquidation-protector/commit/f0e71131a6171ffe04deeec653b5d5efe9f3713f",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___datastreams-demo",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___datastreams-demo",
+      "lastCommit": "2024-09-10T14:25:10Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___datastreams-demo/commit/16761e9fd4c944534544e4e53fe6dbcf27b20590",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-tic-tac-toe",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-tic-tac-toe",
+      "lastCommit": "2024-06-05T14:52:36Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-tic-tac-toe/commit/d11606fc860cf13e3404d586e35bc7d69949c725",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___chainlink-functions-demo-app",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___chainlink-functions-demo-app",
+      "lastCommit": "2024-01-15T15:30:03Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___chainlink-functions-demo-app/commit/91af26b24c9dee0a879660b5b178c5cb9d44a42c",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___rwa-tokenization",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___rwa-tokenization",
+      "lastCommit": "2025-12-15T20:03:33Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___rwa-tokenization/commit/43cda154b7780e640b2c454c25420936bab947f2",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-deepdive-constellation2023",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-deepdive-constellation2023",
+      "lastCommit": "2023-11-15T00:56:42Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-deepdive-constellation2023/commit/8fe2427d8c283531870324673fadcfbe570a9c0b",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___run-functions-dapp",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___run-functions-dapp",
+      "lastCommit": "2025-12-12T20:28:36Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___run-functions-dapp/commit/c6f7b26de4a278537b467cadedcff0379945ce9b",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-cross-chain-name-service",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-cross-chain-name-service",
+      "lastCommit": "2024-05-29T23:58:46Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-cross-chain-name-service/commit/ec1adda8e425356f1cedeb80ef451f485abcedba",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___chainlink-automation-templates",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___chainlink-automation-templates",
+      "lastCommit": "2023-06-06T15:45:21Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___chainlink-automation-templates/commit/9ff99639e1a8e661cfff0e43b8b6a794ec0a8a76",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___chainlink-starknet",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___chainlink-starknet",
+      "lastCommit": "2026-06-18T23:32:55Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___chainlink-starknet/commit/0532369b490871f8f0daa2428668ade20d5a5e77",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___chainlink-evm",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___chainlink-evm",
+      "lastCommit": "2026-07-17T09:30:38Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___chainlink-evm/commit/7a535ccf3fa0e585a70e21ca41ceb1d5c44e6f8b",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-defi-lending",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-defi-lending",
+      "lastCommit": "2023-12-04T06:05:30Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-defi-lending/commit/55c5440db040f2a36edc84b6845296965975f43a",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___chainlink-fullstack",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___chainlink-fullstack",
+      "lastCommit": "2023-03-08T14:16:53Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___chainlink-fullstack/commit/e060cda28468833c36fac5a12acb7912552a8c13",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-read",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-read",
+      "lastCommit": "2024-02-21T16:20:23Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-read/commit/5300b1ee449bdfb7d849cec3942337e5b0a12682",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___ccip-starter-kit-hardhat",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___ccip-starter-kit-hardhat",
+      "lastCommit": "2025-11-04T09:03:13Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___ccip-starter-kit-hardhat/commit/c97b16adb628c2c37725694b012d5b4a10a86714",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___hardhat-chainlink",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___hardhat-chainlink",
+      "lastCommit": "2024-02-09T19:20:03Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___hardhat-chainlink/commit/f181816637778064fc2bde3c373a5ffc9a4a0790",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___solidity-cborutils",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___solidity-cborutils",
+      "lastCommit": "2022-03-30T14:15:30Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___solidity-cborutils/commit/85c4254acd81d855c953090111931ca811853bec",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___chainlink-local",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___chainlink-local",
+      "lastCommit": "2026-05-19T19:24:48Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___chainlink-local/commit/f8c0efe8685660dac07e08f4558f1b578ae991aa",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___smart-contract-examples",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___smart-contract-examples",
+      "lastCommit": "2026-04-08T10:18:14Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___smart-contract-examples/commit/8bf475b54af4630af9d30707529619b767d74d19",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___functions-hardhat-starter-kit",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___functions-hardhat-starter-kit",
+      "lastCommit": "2025-08-29T17:08:15Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___functions-hardhat-starter-kit/commit/109ad74735db633b716d93fedd4b454f22696c0f",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___external-adapters-js",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___external-adapters-js",
+      "lastCommit": "2026-07-17T19:41:46Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___external-adapters-js/commit/8ce9820f7043b5ea503b7e9dec88c3cc917c05e1",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___LinkToken",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___LinkToken",
+      "lastCommit": "2021-08-25T11:25:03Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___LinkToken/commit/8fd6d624d981e39e6e3f55a72732deb9f2f832d9",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___Web3_tutorial_Chinese",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___Web3_tutorial_Chinese",
+      "lastCommit": "2025-09-04T21:43:17Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___Web3_tutorial_Chinese/commit/de13663bb92bf31c03549e76e4db610e8e303b92",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___defi-minimal",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___defi-minimal",
+      "lastCommit": "2022-10-18T22:32:57Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___defi-minimal/commit/d25b2b4fa4fbc0968162aab4fe0808fd2f75452f",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/smartcontractkit___hardhat-starter-kit",
+      "url": "https://github.com/fork-the-planet/smartcontractkit___hardhat-starter-kit",
+      "lastCommit": "2026-01-10T12:21:15Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/smartcontractkit___hardhat-starter-kit/commit/6db19a5b8056aa2be3e403c2c4af054fbbe1d645",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/MetaMask___delegation-framework-sample",
+      "url": "https://github.com/fork-the-planet/MetaMask___delegation-framework-sample",
+      "lastCommit": "2024-07-24T13:18:09Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/MetaMask___delegation-framework-sample/commit/c7d1ea2fd944eb81548e613f48e7f6eb72724595",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/MetaMask___scaffold-eth-modal-example",
+      "url": "https://github.com/fork-the-planet/MetaMask___scaffold-eth-modal-example",
+      "lastCommit": "2024-08-31T22:11:51Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/MetaMask___scaffold-eth-modal-example/commit/f64f8f3ca38bf6f570fd3ea22709eb32db2dad86",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/MetaMask___eth-key-store",
+      "url": "https://github.com/fork-the-planet/MetaMask___eth-key-store",
+      "lastCommit": "2023-08-22T07:16:17Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/MetaMask___eth-key-store/commit/ed06492eaa799daffd5c0918a23420adf1840242",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/MetaMask___snap-account-abstraction-keyring",
+      "url": "https://github.com/fork-the-planet/MetaMask___snap-account-abstraction-keyring",
+      "lastCommit": "2026-03-06T09:23:47Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/MetaMask___snap-account-abstraction-keyring/commit/97ba0027ac863d0db05a914605854733e7e4a72f",
+      "status": "ok"
+    },
+    {
+      "fullName": "drdeeks/frame-breaker-85",
+      "url": "https://github.com/drdeeks/frame-breaker-85",
+      "lastCommit": "2026-07-18T03:56:23Z",
+      "lastCommitUrl": "https://github.com/drdeeks/frame-breaker-85/commit/adf5e44a995b316ec1962fdf0a29735bc3693d4a",
+      "status": "ok"
+    },
+    {
+      "fullName": "drdeeks/journey-through-time",
+      "url": "https://github.com/drdeeks/journey-through-time",
+      "lastCommit": "2026-07-18T03:55:06Z",
+      "lastCommitUrl": "https://github.com/drdeeks/journey-through-time/commit/93aafc81eeef87506b878ed376897b50954955b3",
+      "status": "ok"
+    },
+    {
+      "fullName": "TheSupermanish/hashera",
+      "url": "https://github.com/TheSupermanish/hashera",
+      "lastCommit": "2026-07-12T16:33:14Z",
+      "lastCommitUrl": "https://github.com/TheSupermanish/hashera/commit/11e9bc43ca0497f941462d0b3263f0eeeafc2faa",
+      "status": "ok"
+    },
+    {
+      "fullName": "johnnyleevn85/barz",
+      "url": "https://github.com/johnnyleevn85/barz",
+      "lastCommit": "2026-02-12T14:02:43Z",
+      "lastCommitUrl": "https://github.com/johnnyleevn85/barz/commit/86bc46378f5055561d841ca0880c4f4cb1cef988",
+      "status": "ok"
+    },
+    {
+      "fullName": "johnnyleevn85/scw-contracts",
+      "url": "https://github.com/johnnyleevn85/scw-contracts",
+      "lastCommit": "2023-10-26T16:01:39Z",
+      "lastCommitUrl": "https://github.com/johnnyleevn85/scw-contracts/commit/b5be5399ef0e411b62b4342e12a15e34c35bb83c",
+      "status": "ok"
+    },
+    {
+      "fullName": "johnnyleevn85/evm-smart-contracts",
+      "url": "https://github.com/johnnyleevn85/evm-smart-contracts",
+      "lastCommit": "2025-11-04T17:16:02Z",
+      "lastCommitUrl": "https://github.com/johnnyleevn85/evm-smart-contracts/commit/deafcdcf9c30e3b7f9f580b796a623a2b104febe",
+      "status": "ok"
+    },
+    {
+      "fullName": "johnnyleevn85/ercs",
+      "url": "https://github.com/johnnyleevn85/ercs",
+      "lastCommit": "2025-12-19T00:09:34Z",
+      "lastCommitUrl": "https://github.com/johnnyleevn85/ercs/commit/447dbed692e8421c73e26849d6147f3f93dec987",
+      "status": "ok"
+    },
+    {
+      "fullName": "johnnyleevn85/bitcore",
+      "url": "https://github.com/johnnyleevn85/bitcore",
+      "lastCommit": "2025-12-04T20:01:54Z",
+      "lastCommitUrl": "https://github.com/johnnyleevn85/bitcore/commit/1c30f611438ef5fe76406c8d039d515ad4e517da",
+      "status": "ok"
+    },
+    {
+      "fullName": "johnnyleevn85/aave-v3-core",
+      "url": "https://github.com/johnnyleevn85/aave-v3-core",
+      "lastCommit": "2024-09-03T13:56:19Z",
+      "lastCommitUrl": "https://github.com/johnnyleevn85/aave-v3-core/commit/782f51917056a53a2c228701058a6c3fb233684a",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/crypto-com___wrapped-tokens-os",
+      "url": "https://github.com/fork-the-planet/crypto-com___wrapped-tokens-os",
+      "lastCommit": "2024-10-09T11:10:54Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/crypto-com___wrapped-tokens-os/commit/bf69767366a3fd67f52986332099f858800c8b03",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/crypto-com___developer-platform-sdk-examples",
+      "url": "https://github.com/fork-the-planet/crypto-com___developer-platform-sdk-examples",
+      "lastCommit": "2025-11-19T08:32:32Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/crypto-com___developer-platform-sdk-examples/commit/27b8936150764dca9c2610e1353360e4261b7ab9",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/crypto-com___defi-wallet-core-rs",
+      "url": "https://github.com/fork-the-planet/crypto-com___defi-wallet-core-rs",
+      "lastCommit": "2025-09-16T05:11:11Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/crypto-com___defi-wallet-core-rs/commit/aca1558f14c61c4d70447c8a03fe24e88e814334",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/coinbase___eip-token-upgrade",
+      "url": "https://github.com/fork-the-planet/coinbase___eip-token-upgrade",
+      "lastCommit": "2022-03-21T22:24:14Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/coinbase___eip-token-upgrade/commit/1f3f49325d42407c239d865ee64b7f6f8859f450",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/coinbase___extended-optimism-mintable-token",
+      "url": "https://github.com/fork-the-planet/coinbase___extended-optimism-mintable-token",
+      "lastCommit": "2023-10-18T14:42:24Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/coinbase___extended-optimism-mintable-token/commit/fbc8ef18342a6c5ef5ad5e44561314744478a4ca",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/coinbase___wrapped-tokens-os",
+      "url": "https://github.com/fork-the-planet/coinbase___wrapped-tokens-os",
+      "lastCommit": "2023-05-12T19:35:25Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/coinbase___wrapped-tokens-os/commit/5697a90f4c47e8d801cedce81444a8464019fe08",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/coinbase___cdp-sdk-sample-apps",
+      "url": "https://github.com/fork-the-planet/coinbase___cdp-sdk-sample-apps",
+      "lastCommit": "2025-08-07T02:23:00Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/coinbase___cdp-sdk-sample-apps/commit/27fdca9e2e55ad9af07f5d57a5a1a812dd7c6e9b",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/coinbase___nft-dapp-starter-kit",
+      "url": "https://github.com/fork-the-planet/coinbase___nft-dapp-starter-kit",
+      "lastCommit": "2022-11-22T18:36:36Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/coinbase___nft-dapp-starter-kit/commit/1510766f576e9e03f6a9bdc4c9237e05a8736319",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/cloudflare___cfweb3",
+      "url": "https://github.com/fork-the-planet/cloudflare___cfweb3",
+      "lastCommit": "2024-09-20T01:55:39Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/cloudflare___cfweb3/commit/13fc234168ac21d7112168e7fc385e57f2442fd8",
+      "status": "ok"
+    },
+    {
+      "fullName": "Abbagigo13/arc-guess-game",
+      "url": "https://github.com/Abbagigo13/arc-guess-game",
+      "lastCommit": "2026-07-12T16:29:16Z",
+      "lastCommitUrl": "https://github.com/Abbagigo13/arc-guess-game/commit/e666812d3187c57233525d017c323a4494e492bd",
+      "status": "ok"
+    },
+    {
+      "fullName": "alsaecas/cuptreasury",
+      "url": "https://github.com/alsaecas/cuptreasury",
+      "lastCommit": "2026-07-11T15:58:43Z",
+      "lastCommitUrl": "https://github.com/alsaecas/cuptreasury/commit/46ba62825e197d9397e72c562849053267d33c7f",
+      "status": "ok"
+    },
+    {
+      "fullName": "Bsh54/payvault",
+      "url": "https://github.com/Bsh54/payvault",
+      "lastCommit": "2026-07-18T16:01:46Z",
+      "lastCommitUrl": "https://github.com/Bsh54/payvault/commit/9b32c6c7ac0a410c30fe6a377fa5ba0d524684c5",
+      "status": "ok"
+    },
+    {
+      "fullName": "yehiahossain190-source/uniswap-v3-smart-vault",
+      "url": "https://github.com/yehiahossain190-source/uniswap-v3-smart-vault",
+      "lastCommit": "2023-12-13T08:08:26Z",
+      "lastCommitUrl": "https://github.com/yehiahossain190-source/uniswap-v3-smart-vault/commit/a816ef6f82b61a244f49300f09cfce456f53721d",
+      "status": "ok"
+    },
+    {
+      "fullName": "akshat333-debug/ConsentChain",
+      "url": "https://github.com/akshat333-debug/ConsentChain",
+      "lastCommit": "2026-03-20T12:30:18Z",
+      "lastCommitUrl": "https://github.com/akshat333-debug/ConsentChain/commit/a9e3c76440bc6b1a2ab1a8b925f952d4b63cf430",
+      "status": "ok"
+    },
+    {
+      "fullName": "JaclynCodes/stablecoin-evm",
+      "url": "https://github.com/JaclynCodes/stablecoin-evm",
+      "lastCommit": "2025-10-17T21:49:02Z",
+      "lastCommitUrl": "https://github.com/JaclynCodes/stablecoin-evm/commit/f2f8b3bb1659e3f1cf23ead72d5cdf58a2f4ebfe",
+      "status": "ok"
+    },
+    {
+      "fullName": "JaclynCodes/sdks",
+      "url": "https://github.com/JaclynCodes/sdks",
+      "lastCommit": "2025-12-08T17:26:53Z",
+      "lastCommitUrl": "https://github.com/JaclynCodes/sdks/commit/edeb133e04a65e6d565b12c429f69996d1f392f9",
+      "status": "ok"
+    },
+    {
+      "fullName": "JaclynCodes/ens-contracts",
+      "url": "https://github.com/JaclynCodes/ens-contracts",
+      "lastCommit": "2025-10-29T03:49:06Z",
+      "lastCommitUrl": "https://github.com/JaclynCodes/ens-contracts/commit/b6cb0e26f4039edab95cc465dc19f4b805ef95ba",
+      "status": "ok"
+    },
+    {
+      "fullName": "JaclynCodes/barz",
+      "url": "https://github.com/JaclynCodes/barz",
+      "lastCommit": "2024-05-27T08:04:46Z",
+      "lastCommitUrl": "https://github.com/JaclynCodes/barz/commit/d509e53196512f6730a3f9bafbf40445beaf68bb",
+      "status": "ok"
+    },
+    {
+      "fullName": "BeamNawapat/nft-marketplace",
+      "url": "https://github.com/BeamNawapat/nft-marketplace",
+      "lastCommit": "2022-01-31T23:28:30Z",
+      "lastCommitUrl": "https://github.com/BeamNawapat/nft-marketplace/commit/ddf2c34de57f1f463de52c3b6b7911c5a4651a74",
+      "status": "ok"
+    },
+    {
+      "fullName": "BeamNawapat/hardhat-nft-marketplace-fcc",
+      "url": "https://github.com/BeamNawapat/hardhat-nft-marketplace-fcc",
+      "lastCommit": "2023-05-09T01:14:58Z",
+      "lastCommitUrl": "https://github.com/BeamNawapat/hardhat-nft-marketplace-fcc/commit/1a7e27a9e7a9a22c0045b05f4fb2d49552a7e185",
+      "status": "ok"
+    },
+    {
+      "fullName": "BeamNawapat/solidstate-solidity",
+      "url": "https://github.com/BeamNawapat/solidstate-solidity",
+      "lastCommit": "2023-01-13T20:51:14Z",
+      "lastCommitUrl": "https://github.com/BeamNawapat/solidstate-solidity/commit/ce9f6083b7f810d602dc89f4a0a006b957709f60",
+      "status": "ok"
+    },
+    {
+      "fullName": "BeamNawapat/NagaKidsContract",
+      "url": "https://github.com/BeamNawapat/NagaKidsContract",
+      "lastCommit": "2022-06-25T15:00:56Z",
+      "lastCommitUrl": "https://github.com/BeamNawapat/NagaKidsContract/commit/09bfabfe4b409bf719ba6acd29da93500ba808ef",
+      "status": "ok"
+    },
+    {
+      "fullName": "AUDD-Digital/peggedassets-server",
+      "url": "https://github.com/AUDD-Digital/peggedassets-server",
+      "lastCommit": "2024-03-06T13:15:20Z",
+      "lastCommitUrl": "https://github.com/AUDD-Digital/peggedassets-server/commit/67225d9524d95df13edbaa5139e083cedf43be9d",
+      "status": "ok"
+    },
+    {
+      "fullName": "hapizddcr/Time-Locked-Personal-Vault",
+      "url": "https://github.com/hapizddcr/Time-Locked-Personal-Vault",
+      "lastCommit": "2026-07-10T12:05:43Z",
+      "lastCommitUrl": "https://github.com/hapizddcr/Time-Locked-Personal-Vault/commit/78cdb26fdee8c124a02e208da1cb9cf1c0e32e51",
+      "status": "ok"
+    },
+    {
+      "fullName": "youngnationagenda/OpusAIMobility",
+      "url": "https://github.com/youngnationagenda/OpusAIMobility",
+      "lastCommit": "2026-07-14T19:14:23Z",
+      "lastCommitUrl": "https://github.com/youngnationagenda/OpusAIMobility/commit/b51d21f4092b9878e0fac0a9faf7cf3f5079cb2b",
+      "status": "ok"
+    },
+    {
+      "fullName": "andyYuanFZM/btyswap",
+      "url": "https://github.com/andyYuanFZM/btyswap",
+      "lastCommit": "2026-07-03T07:40:05Z",
+      "lastCommitUrl": "https://github.com/andyYuanFZM/btyswap/commit/9a83dccfcdef47080a1f3703ee4ccc264c7a2a3b",
+      "status": "ok"
+    },
+    {
+      "fullName": "bityuan/btyswap",
+      "url": "https://github.com/bityuan/btyswap",
+      "lastCommit": "2026-07-03T07:43:34Z",
+      "lastCommitUrl": "https://github.com/bityuan/btyswap/commit/f8c9ba11d6343193db39ea380c59e02b5b6fe5ef",
+      "status": "ok"
+    },
+    {
+      "fullName": "titan-ecosystem/Titan-Locker-Contracts",
+      "url": "https://github.com/titan-ecosystem/Titan-Locker-Contracts",
+      "lastCommit": "2026-07-23T15:24:33Z",
+      "lastCommitUrl": "https://github.com/titan-ecosystem/Titan-Locker-Contracts/commit/d880ce0f8e7ffd723ec845b182bebdcf3fc379c5",
+      "status": "ok"
+    },
+    {
+      "fullName": "Exalt24/Miniworld",
+      "url": "https://github.com/Exalt24/Miniworld",
+      "lastCommit": "2026-07-09T19:39:51Z",
+      "lastCommitUrl": "https://github.com/Exalt24/Miniworld/commit/296ecd4bff21a73e6c6894b9d289d9d901cff008",
+      "status": "ok"
+    },
+    {
+      "fullName": "Exalt24/Blockchain-Explorer",
+      "url": "https://github.com/Exalt24/Blockchain-Explorer",
+      "lastCommit": "2026-07-10T09:55:04Z",
+      "lastCommitUrl": "https://github.com/Exalt24/Blockchain-Explorer/commit/6483ffe1fc3b51af57e67f49fdc9b1a164472a0b",
+      "status": "ok"
+    },
+    {
+      "fullName": "Exalt24/NFT-Trading",
+      "url": "https://github.com/Exalt24/NFT-Trading",
+      "lastCommit": "2026-07-09T19:40:06Z",
+      "lastCommitUrl": "https://github.com/Exalt24/NFT-Trading/commit/1158849069791c8778874551d77da4d74cfeba36",
+      "status": "ok"
+    },
+    {
+      "fullName": "lackx741-tech/Oh",
+      "url": "https://github.com/lackx741-tech/Oh",
+      "lastCommit": "2026-07-10T03:31:46Z",
+      "lastCommitUrl": "https://github.com/lackx741-tech/Oh/commit/4508c8fcf90a84ec0e5706674e56386c1b9cfaed",
+      "status": "ok"
+    },
+    {
+      "fullName": "DeezDevelopes/aqua",
+      "url": "https://github.com/DeezDevelopes/aqua",
+      "lastCommit": "2026-01-19T13:28:14Z",
+      "lastCommitUrl": "https://github.com/DeezDevelopes/aqua/commit/8db9037bdacdb71a8a2dcfa8d166896aa77cb509",
+      "status": "ok"
+    },
+    {
+      "fullName": "DeezDevelopes/sdks",
+      "url": "https://github.com/DeezDevelopes/sdks",
+      "lastCommit": "2025-12-08T17:26:53Z",
+      "lastCommitUrl": "https://github.com/DeezDevelopes/sdks/commit/edeb133e04a65e6d565b12c429f69996d1f392f9",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/0xPolygon___zkevm-testvectors",
+      "url": "https://github.com/fork-the-planet/0xPolygon___zkevm-testvectors",
+      "lastCommit": "2025-05-20T09:33:48Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/0xPolygon___zkevm-testvectors/commit/b3d9f8efc28bdc7133d156a887522d6735832d05",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/0xPolygon___pos-contracts",
+      "url": "https://github.com/fork-the-planet/0xPolygon___pos-contracts",
+      "lastCommit": "2026-06-09T14:22:00Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/0xPolygon___pos-contracts/commit/e2b3620b92ec2db288ae18142351bb07c61e1611",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/0xPolygon___fx-portal",
+      "url": "https://github.com/fork-the-planet/0xPolygon___fx-portal",
+      "lastCommit": "2023-12-19T12:03:55Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/0xPolygon___fx-portal/commit/731959279a77b0779f8a1eccdaea710e0babee19",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/0xPolygon___edge-contracts",
+      "url": "https://github.com/fork-the-planet/0xPolygon___edge-contracts",
+      "lastCommit": "2023-12-01T16:05:48Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/0xPolygon___edge-contracts/commit/6ac06118284d63ae8cf6d0dc775c6af2437170b7",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/0xPolygon___Cross-Chain-Position-Transfer",
+      "url": "https://github.com/fork-the-planet/0xPolygon___Cross-Chain-Position-Transfer",
+      "lastCommit": "2025-08-26T06:24:01Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/0xPolygon___Cross-Chain-Position-Transfer/commit/936107ff14172185591bc9920577fc24cd9bbf85",
+      "status": "ok"
+    },
+    {
+      "fullName": "fork-the-planet/0xPolygon___account-abstraction-invoker",
+      "url": "https://github.com/fork-the-planet/0xPolygon___account-abstraction-invoker",
+      "lastCommit": "2023-05-18T07:58:11Z",
+      "lastCommitUrl": "https://github.com/fork-the-planet/0xPolygon___account-abstraction-invoker/commit/74bdd4b441be157a0580187f8c0fbf8c888ed0e2",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/moltlaunch",
+      "url": "https://github.com/felipetruman/moltlaunch",
+      "lastCommit": "2026-02-05T03:37:30Z",
+      "lastCommitUrl": "https://github.com/felipetruman/moltlaunch/commit/bdfbe177284e9dc65b2b723b81f71670252596a0",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/hardhat-solidity-setup",
+      "url": "https://github.com/felipetruman/hardhat-solidity-setup",
+      "lastCommit": "2022-04-18T07:01:36Z",
+      "lastCommitUrl": "https://github.com/felipetruman/hardhat-solidity-setup/commit/4ecc3514656682fff7283e56f57d9823af44f0e1",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/solidity-tutorial",
+      "url": "https://github.com/felipetruman/solidity-tutorial",
+      "lastCommit": "2022-02-03T11:48:06Z",
+      "lastCommitUrl": "https://github.com/felipetruman/solidity-tutorial/commit/e33e2a8b962b148a9ef0b1b0a0a83a48b1aace69",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/community-challenges",
+      "url": "https://github.com/felipetruman/community-challenges",
+      "lastCommit": "2022-03-30T23:47:28Z",
+      "lastCommitUrl": "https://github.com/felipetruman/community-challenges/commit/374100905fae750fbb8fecbf0b96ad9e2b9f2397",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/chainsub",
+      "url": "https://github.com/felipetruman/chainsub",
+      "lastCommit": "2023-02-05T08:53:10Z",
+      "lastCommitUrl": "https://github.com/felipetruman/chainsub/commit/f58af5769fafa070785381ce3d3ed5553bae1371",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/safock",
+      "url": "https://github.com/felipetruman/safock",
+      "lastCommit": "2023-07-28T14:06:57Z",
+      "lastCommitUrl": "https://github.com/felipetruman/safock/commit/08a781c00199b0ace955cd195a7cb799789cc020",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/stark-protocol",
+      "url": "https://github.com/felipetruman/stark-protocol",
+      "lastCommit": "2023-08-26T08:02:55Z",
+      "lastCommitUrl": "https://github.com/felipetruman/stark-protocol/commit/ce8bdaabf9e9255851049c5f83d46d58e025f2f9",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/dex",
+      "url": "https://github.com/felipetruman/dex",
+      "lastCommit": "2022-10-15T16:12:14Z",
+      "lastCommitUrl": "https://github.com/felipetruman/dex/commit/68f2f4ed9986786f76ec0f4ae91581bfd6226376",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/nft-marketplace",
+      "url": "https://github.com/felipetruman/nft-marketplace",
+      "lastCommit": "2023-01-12T16:16:25Z",
+      "lastCommitUrl": "https://github.com/felipetruman/nft-marketplace/commit/4b4cae66a973b372d9eefb20e3b0d5ac287f65e7",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/Polygon-Name-Service",
+      "url": "https://github.com/felipetruman/Polygon-Name-Service",
+      "lastCommit": "2022-06-28T08:04:29Z",
+      "lastCommitUrl": "https://github.com/felipetruman/Polygon-Name-Service/commit/84306ca6c8dcdaa15d7dc62ccb759437a36ca050",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/fellowswap",
+      "url": "https://github.com/felipetruman/fellowswap",
+      "lastCommit": "2022-12-19T11:59:53Z",
+      "lastCommitUrl": "https://github.com/felipetruman/fellowswap/commit/a9ca0957f17da490bdc569178737b243639db361",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/easy-pe",
+      "url": "https://github.com/felipetruman/easy-pe",
+      "lastCommit": "2022-10-26T05:25:15Z",
+      "lastCommitUrl": "https://github.com/felipetruman/easy-pe/commit/7ec3a4506b94c8ce6a3b11ef9cd19eed5d890d47",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/anonim",
+      "url": "https://github.com/felipetruman/anonim",
+      "lastCommit": "2022-11-13T17:45:24Z",
+      "lastCommitUrl": "https://github.com/felipetruman/anonim/commit/de753fa6db8a97a47d775cf8ae68e72e7c466983",
+      "status": "ok"
+    },
+    {
+      "fullName": "felipetruman/decentralized-lottery",
+      "url": "https://github.com/felipetruman/decentralized-lottery",
+      "lastCommit": "2022-11-13T17:44:24Z",
+      "lastCommitUrl": "https://github.com/felipetruman/decentralized-lottery/commit/cf05300409f9590c9f5161a0e2818912e096a41d",
+      "status": "ok"
+    },
+    {
+      "fullName": "ASSYKAMISS/projet_memoire_master",
+      "url": "https://github.com/ASSYKAMISS/projet_memoire_master",
+      "lastCommit": "2026-07-15T20:38:53Z",
+      "lastCommitUrl": "https://github.com/ASSYKAMISS/projet_memoire_master/commit/b2dbdb0b4257413556b523fcd2164a07c696c6ac",
+      "status": "ok"
+    },
+    {
+      "fullName": "ENZOMOTIVE/MediCare-2.O",
+      "url": "https://github.com/ENZOMOTIVE/MediCare-2.O",
+      "lastCommit": "2026-07-08T16:27:18Z",
+      "lastCommitUrl": "https://github.com/ENZOMOTIVE/MediCare-2.O/commit/4afa15fb6a83bf08bd9c83c24a6cbb60cee0c7af",
+      "status": "ok"
+    },
+    {
+      "fullName": "ENZOMOTIVE/Decentralized-Voting-Application",
+      "url": "https://github.com/ENZOMOTIVE/Decentralized-Voting-Application",
+      "lastCommit": "2026-07-08T16:26:31Z",
+      "lastCommitUrl": "https://github.com/ENZOMOTIVE/Decentralized-Voting-Application/commit/a97b1d6feb3c8df615b7a323b04b0cb45541bdf6",
+      "status": "ok"
+    },
+    {
+      "fullName": "p2p-org/curated-vault-fee-collector",
+      "url": "https://github.com/p2p-org/curated-vault-fee-collector",
+      "lastCommit": "2026-07-20T19:56:34Z",
+      "lastCommitUrl": "https://github.com/p2p-org/curated-vault-fee-collector/commit/e4b479199a5008030bdafd28a2d2df75189e5331",
+      "status": "ok"
+    },
+    {
+      "fullName": "GreenPill-TO/Genero",
+      "url": "https://github.com/GreenPill-TO/Genero",
+      "lastCommit": "2026-07-08T05:50:11Z",
+      "lastCommitUrl": "https://github.com/GreenPill-TO/Genero/commit/3b01037c4dc03cb4a8bb84737832fa189ebe412a",
+      "status": "ok"
+    },
+    {
+      "fullName": "lackx741-tech/DappTemplate",
+      "url": "https://github.com/lackx741-tech/DappTemplate",
+      "lastCommit": "2026-07-08T02:14:47Z",
+      "lastCommitUrl": "https://github.com/lackx741-tech/DappTemplate/commit/870a23f90472dcd70458f024e84a7836c1277bf2",
+      "status": "ok"
+    },
+    {
+      "fullName": "ctol3r/vitalcv",
+      "url": "https://github.com/ctol3r/vitalcv",
+      "lastCommit": "2026-08-03T03:34:56Z",
+      "lastCommitUrl": "https://github.com/ctol3r/vitalcv/commit/1e378cfde8edd6d25cdee241caa299144375afa3",
+      "status": "ok"
+    },
+    {
+      "fullName": "jweezy119/Pabandi",
+      "url": "https://github.com/jweezy119/Pabandi",
+      "lastCommit": "2026-08-01T17:45:57Z",
+      "lastCommitUrl": "https://github.com/jweezy119/Pabandi/commit/c3a95ae993934a3f0366e6284433ce7dde168e1e",
+      "status": "ok"
+    },
+    {
+      "fullName": "qFloppa/Splitsy",
+      "url": "https://github.com/qFloppa/Splitsy",
+      "lastCommit": "2026-08-03T14:57:27Z",
+      "lastCommitUrl": "https://github.com/qFloppa/Splitsy/commit/6315286e96d91930c5b61636b450b7ecaf15be7c",
+      "status": "ok"
+    },
+    {
+      "fullName": "bleu/confidential-buybacks",
+      "url": "https://github.com/bleu/confidential-buybacks",
+      "lastCommit": "2026-07-07T19:53:32Z",
+      "lastCommitUrl": "https://github.com/bleu/confidential-buybacks/commit/32d14ae18eb80209220953eebbfa8ef334728b8c",
+      "status": "ok"
+    },
+    {
+      "fullName": "Jayram2204/Monad-Agent-Pay",
+      "url": "https://github.com/Jayram2204/Monad-Agent-Pay",
+      "lastCommit": "2026-02-28T14:33:53Z",
+      "lastCommitUrl": "https://github.com/Jayram2204/Monad-Agent-Pay/commit/e1aeff1971ea08635cbce8eac1a84c7fc00d29b2",
+      "status": "ok"
+    },
+    {
+      "fullName": "mdimran29/Real-Estate",
+      "url": "https://github.com/mdimran29/Real-Estate",
+      "lastCommit": "2026-07-15T10:54:30Z",
+      "lastCommitUrl": "https://github.com/mdimran29/Real-Estate/commit/3a34b79e2c506ab60d1da0e08d55530569772d20",
+      "status": "ok"
+    },
+    {
+      "fullName": "aggnhutquachcdc-roam/sdks",
+      "url": "https://github.com/aggnhutquachcdc-roam/sdks",
+      "lastCommit": "2025-11-26T14:56:08Z",
+      "lastCommitUrl": "https://github.com/aggnhutquachcdc-roam/sdks/commit/9a6517a6d149b1792933948ea06811ac98d4776f",
+      "status": "ok"
+    },
+    {
+      "fullName": "reprewindai-dev/Veklom-RealTerminal",
+      "url": "https://github.com/reprewindai-dev/Veklom-RealTerminal",
+      "lastCommit": "2026-07-07T01:35:12Z",
+      "lastCommitUrl": "https://github.com/reprewindai-dev/Veklom-RealTerminal/commit/707d420e402ecdcb996f143b0c2a98b1b7100910",
+      "status": "ok"
+    },
+    {
+      "fullName": "spaja86/AI-IQ-SUPER-PLATFORMA",
+      "url": "https://github.com/spaja86/AI-IQ-SUPER-PLATFORMA",
+      "lastCommit": "2026-08-02T05:47:36Z",
+      "lastCommitUrl": "https://github.com/spaja86/AI-IQ-SUPER-PLATFORMA/commit/14bf7061a2f0ae95641435b2df649bc18ed2e769",
+      "status": "ok"
+    },
+    {
+      "fullName": "nftkingiii/ritual-chain-workshop",
+      "url": "https://github.com/nftkingiii/ritual-chain-workshop",
+      "lastCommit": "2026-06-30T12:24:38Z",
+      "lastCommitUrl": "https://github.com/nftkingiii/ritual-chain-workshop/commit/b7485d2a64fe80ee9671077021299caf036e1675",
+      "status": "ok"
+    },
+    {
+      "fullName": "rfikki/ENSPLUS",
+      "url": "https://github.com/rfikki/ENSPLUS",
+      "lastCommit": "2026-07-09T19:51:35Z",
+      "lastCommitUrl": "https://github.com/rfikki/ENSPLUS/commit/19f7222fd725e129aa7580cf72212525c0d3ed32",
+      "status": "ok"
+    },
+    {
+      "fullName": "fy23-ssvhankade-star/blockchain-CleanIndia",
+      "url": "https://github.com/fy23-ssvhankade-star/blockchain-CleanIndia",
+      "lastCommit": "2026-07-06T16:26:36Z",
+      "lastCommitUrl": "https://github.com/fy23-ssvhankade-star/blockchain-CleanIndia/commit/f8db732df163876686b65bd5372bddeb87e1a112",
+      "status": "ok"
+    },
+    {
+      "fullName": "AreteDriver/chainlog",
+      "url": "https://github.com/AreteDriver/chainlog",
+      "lastCommit": "2026-07-22T20:59:15Z",
+      "lastCommitUrl": "https://github.com/AreteDriver/chainlog/commit/c84eda369fb86c5eaad5b1164790506cecdd7b29",
+      "status": "ok"
+    },
+    {
+      "fullName": "TheSupermanish/mimic-tg",
+      "url": "https://github.com/TheSupermanish/mimic-tg",
+      "lastCommit": "2026-07-13T08:04:48Z",
+      "lastCommitUrl": "https://github.com/TheSupermanish/mimic-tg/commit/028d442db72d09e79b11146f4e053d3bcf2acbd5",
+      "status": "ok"
+    },
+    {
+      "fullName": "Consensys/besu-dev-quickstart",
+      "url": "https://github.com/Consensys/besu-dev-quickstart",
+      "lastCommit": "2026-07-07T12:11:21Z",
+      "lastCommitUrl": "https://github.com/Consensys/besu-dev-quickstart/commit/79c41046aea789011eea62d3440ee84074d4cde4",
+      "status": "ok"
+    },
+    {
+      "fullName": "samuelchimmy/conditional-payment-engine",
+      "url": "https://github.com/samuelchimmy/conditional-payment-engine",
+      "lastCommit": "2026-07-09T20:27:47Z",
+      "lastCommitUrl": "https://github.com/samuelchimmy/conditional-payment-engine/commit/8fe991738745c90cd46d3e1c1c84e4836e55ee1c",
+      "status": "ok"
+    },
+    {
+      "fullName": "RogerioAguilera/biblioteca-de-animes",
+      "url": "https://github.com/RogerioAguilera/biblioteca-de-animes",
+      "lastCommit": "2026-07-05T17:06:22Z",
+      "lastCommitUrl": "https://github.com/RogerioAguilera/biblioteca-de-animes/commit/daa6f3f314e57f9c869bd2b201568fff18051fe8",
+      "status": "ok"
+    },
+    {
+      "fullName": "rzazadebilal7/pancake-frontend",
+      "url": "https://github.com/rzazadebilal7/pancake-frontend",
+      "lastCommit": "2025-06-16T02:03:05Z",
+      "lastCommitUrl": "https://github.com/rzazadebilal7/pancake-frontend/commit/1c76597a772b5b2b26db7a200e66e248fe3a53f7",
+      "status": "ok"
+    },
+    {
+      "fullName": "rzazadebilal7/bnb-chain-tutorial",
+      "url": "https://github.com/rzazadebilal7/bnb-chain-tutorial",
+      "lastCommit": "2025-08-22T11:49:28Z",
+      "lastCommitUrl": "https://github.com/rzazadebilal7/bnb-chain-tutorial/commit/4771ccb817ad1597e86399406dba2592862c8342",
+      "status": "ok"
+    },
+    {
+      "fullName": "mrheyday/guides",
+      "url": "https://github.com/mrheyday/guides",
+      "lastCommit": "2026-06-18T19:36:55Z",
+      "lastCommitUrl": "https://github.com/mrheyday/guides/commit/a91bb42c99bf129ef8b30e8bc4c8c23bffc51c35",
+      "status": "ok"
+    },
+    {
+      "fullName": "mrheyday/Uniswap-V3-Arbitrage-Bot-on-Arbitrum",
+      "url": "https://github.com/mrheyday/Uniswap-V3-Arbitrage-Bot-on-Arbitrum",
+      "lastCommit": "2025-10-17T22:33:43Z",
+      "lastCommitUrl": "https://github.com/mrheyday/Uniswap-V3-Arbitrage-Bot-on-Arbitrum/commit/ac93ac1c46c8db74c3d1a271f405e81a2c17ae6e",
+      "status": "ok"
+    },
+    {
+      "fullName": "mrheyday/futarchy-arbitrage",
+      "url": "https://github.com/mrheyday/futarchy-arbitrage",
+      "lastCommit": "2026-01-17T00:10:45Z",
+      "lastCommitUrl": "https://github.com/mrheyday/futarchy-arbitrage/commit/22f1b588101685088d71e2c4a48453bf880554ed",
+      "status": "ok"
+    },
+    {
+      "fullName": "hakuramasam/trends-miner",
+      "url": "https://github.com/hakuramasam/trends-miner",
+      "lastCommit": "2026-07-04T01:02:16Z",
+      "lastCommitUrl": "https://github.com/hakuramasam/trends-miner/commit/80670442199cf6feded066f0f82b9c861d6a3c48",
+      "status": "ok"
+    },
+    {
+      "fullName": "coti-io/coti-sdk-pod",
+      "url": "https://github.com/coti-io/coti-sdk-pod",
+      "lastCommit": "2026-07-27T19:42:23Z",
+      "lastCommitUrl": "https://github.com/coti-io/coti-sdk-pod/commit/4af7a4790a0e867f1030c630d8e980b3c95a3cad",
+      "status": "ok"
+    },
+    {
+      "fullName": "moonrager13/execution-apis",
+      "url": "https://github.com/moonrager13/execution-apis",
+      "lastCommit": "2026-08-02T16:45:26Z",
+      "lastCommitUrl": "https://github.com/moonrager13/execution-apis/commit/ea641521dda4a77d1d4ec2decc4c1a79f37b0d30",
+      "status": "ok"
+    },
+    {
+      "fullName": "FlipsideCrypto/user_metrics",
+      "url": "https://github.com/FlipsideCrypto/user_metrics",
+      "lastCommit": "2023-11-28T02:07:07Z",
+      "lastCommitUrl": "https://github.com/FlipsideCrypto/user_metrics/commit/511b7a86b6f374b95790288e962b599952826bee",
+      "status": "ok"
+    },
+    {
+      "fullName": "paritytech/firefly-community",
+      "url": "https://github.com/paritytech/firefly-community",
+      "lastCommit": "2026-07-03T17:38:42Z",
+      "lastCommitUrl": "https://github.com/paritytech/firefly-community/commit/d33d2895d70a40255abfa6fe49169cf374c9d560",
+      "status": "ok"
+    },
+    {
+      "fullName": "atomsbaza/payo",
+      "url": "https://github.com/atomsbaza/payo",
+      "lastCommit": "2026-06-30T17:17:02Z",
+      "lastCommitUrl": "https://github.com/atomsbaza/payo/commit/0f6c34fe61cffe33fac9c05823143ffc073e7de8",
+      "status": "ok"
+    },
+    {
+      "fullName": "RWAHubAssetsdotcom/Solidity-Test",
+      "url": "https://github.com/RWAHubAssetsdotcom/Solidity-Test",
+      "lastCommit": "2026-08-01T16:46:27Z",
+      "lastCommitUrl": "https://github.com/RWAHubAssetsdotcom/Solidity-Test/commit/cdfaca8ba2861a961d73f76859ad6a56e3383aa2",
+      "status": "ok"
+    },
+    {
+      "fullName": "availproject/nexus-sdk",
+      "url": "https://github.com/availproject/nexus-sdk",
+      "lastCommit": "2026-08-03T13:14:06Z",
+      "lastCommitUrl": "https://github.com/availproject/nexus-sdk/commit/c176b9832536c90240efbdb5a20c98c9fca276e2",
+      "status": "ok"
+    },
+    {
+      "fullName": "danialzivehdadr/enscontracts",
+      "url": "https://github.com/danialzivehdadr/enscontracts",
+      "lastCommit": "2026-07-19T15:55:02Z",
+      "lastCommitUrl": "https://github.com/danialzivehdadr/enscontracts/commit/c1b8ef2edbf149d4deedbf2b3aa54102a72b8fa8",
+      "status": "ok"
+    },
+    {
+      "fullName": "Demandable-Web/demandable-web",
+      "url": "https://github.com/Demandable-Web/demandable-web",
+      "lastCommit": "2026-06-17T01:57:42Z",
+      "lastCommitUrl": "https://github.com/Demandable-Web/demandable-web/commit/4eb26ae1aa2877708961440f57a1b8d05898a040",
+      "status": "ok"
+    },
+    {
+      "fullName": "Scottcjn/Rustchain",
+      "url": "https://github.com/Scottcjn/Rustchain",
+      "lastCommit": "2026-07-28T19:22:42Z",
+      "lastCommitUrl": "https://github.com/Scottcjn/Rustchain/commit/b634ab01e60907ce5ad52cb047310667cef6efd6",
+      "status": "ok"
+    },
+    {
+      "fullName": "sqqihao/crypto-cat-nft",
+      "url": "https://github.com/sqqihao/crypto-cat-nft",
+      "lastCommit": "2026-07-01T14:32:59Z",
+      "lastCommitUrl": "https://github.com/sqqihao/crypto-cat-nft/commit/28afa0e1f4ca6512d52fbb6911ef14f2b772c098",
+      "status": "ok"
+    },
+    {
+      "fullName": "hclivess/bismuth",
+      "url": "https://github.com/hclivess/bismuth",
+      "lastCommit": "2026-07-10T02:55:43Z",
+      "lastCommitUrl": "https://github.com/hclivess/bismuth/commit/846b6a254917fe6923ddb5a17ea940a14c0bdeec",
+      "status": "ok"
+    },
+    {
+      "fullName": "jgphilpott/bitgov",
+      "url": "https://github.com/jgphilpott/bitgov",
+      "lastCommit": "2026-07-23T10:03:57Z",
+      "lastCommitUrl": "https://github.com/jgphilpott/bitgov/commit/0765fef7baae1ef2404a8d5997bc0e7de9b0ead4",
+      "status": "ok"
+    },
+    {
+      "fullName": "fo22Alfaro/AOTS6-ZK-Core",
+      "url": "https://github.com/fo22Alfaro/AOTS6-ZK-Core",
+      "lastCommit": "2026-07-01T02:20:47Z",
+      "lastCommitUrl": "https://github.com/fo22Alfaro/AOTS6-ZK-Core/commit/2cec2dc2651b1b483b9ca23b0ca9c0bcbc4dccfe",
+      "status": "ok"
+    },
+    {
+      "fullName": "rigocrypto/AuthorChain",
+      "url": "https://github.com/rigocrypto/AuthorChain",
+      "lastCommit": "2026-07-11T07:51:36Z",
+      "lastCommitUrl": "https://github.com/rigocrypto/AuthorChain/commit/6f8efd74e218bc158a7a683fd256f4a70f792588",
+      "status": "ok"
+    },
+    {
+      "fullName": "RoboMemo/robomemo-core",
+      "url": "https://github.com/RoboMemo/robomemo-core",
+      "lastCommit": "2026-07-27T14:08:46Z",
+      "lastCommitUrl": "https://github.com/RoboMemo/robomemo-core/commit/229b52c4be4513248a26902dd297e93283d0e153",
+      "status": "ok"
+    },
+    {
+      "fullName": "NomadDigita/mantle-agentic-core",
+      "url": "https://github.com/NomadDigita/mantle-agentic-core",
+      "lastCommit": "2026-07-21T15:07:58Z",
+      "lastCommitUrl": "https://github.com/NomadDigita/mantle-agentic-core/commit/75367db3c729b34d0e3988b7af0bad9fd3c32f28",
+      "status": "ok"
+    },
+    {
+      "fullName": "Kentuckyballistics/v4-core",
+      "url": "https://github.com/Kentuckyballistics/v4-core",
+      "lastCommit": "2025-02-10T19:47:51Z",
+      "lastCommitUrl": "https://github.com/Kentuckyballistics/v4-core/commit/80311e34080fee64b6fc6c916e9a51a437d0e482",
+      "status": "ok"
+    },
+    {
+      "fullName": "PhotonBounce/Nft_Staking_System",
+      "url": "https://github.com/PhotonBounce/Nft_Staking_System",
+      "lastCommit": "2022-04-25T03:40:26Z",
+      "lastCommitUrl": "https://github.com/PhotonBounce/Nft_Staking_System/commit/61e75d9f4089eb075ff506089227b98ee2210d6d",
+      "status": "ok"
+    },
+    {
+      "fullName": "PhotonBounce/nft-erc721-collection",
+      "url": "https://github.com/PhotonBounce/nft-erc721-collection",
+      "lastCommit": "2022-03-19T11:23:46Z",
+      "lastCommitUrl": "https://github.com/PhotonBounce/nft-erc721-collection/commit/de0177bc76d4c0478470091a6a9d7ce56d7b2f2c",
+      "status": "ok"
+    },
+    {
+      "fullName": "PhotonBounce/nft-collection-template-backend-js",
+      "url": "https://github.com/PhotonBounce/nft-collection-template-backend-js",
+      "lastCommit": "2021-12-24T09:37:26Z",
+      "lastCommitUrl": "https://github.com/PhotonBounce/nft-collection-template-backend-js/commit/0c2d2b2cd58a3628d3c15f329a7c94b48c6c4f44",
+      "status": "ok"
+    },
+    {
+      "fullName": "PhotonBounce/govdao",
+      "url": "https://github.com/PhotonBounce/govdao",
+      "lastCommit": "2026-06-29T21:55:34Z",
+      "lastCommitUrl": "https://github.com/PhotonBounce/govdao/commit/8d8ab5667536535807d17ee1ba1a729a0f8f0529",
+      "status": "ok"
+    },
+    {
+      "fullName": "PhotonBounce/antisuruscist",
+      "url": "https://github.com/PhotonBounce/antisuruscist",
+      "lastCommit": "2026-08-02T01:17:17Z",
+      "lastCommitUrl": "https://github.com/PhotonBounce/antisuruscist/commit/4e57aaa784ac7a36103d1514fd18e878e603f0c4",
+      "status": "ok"
+    },
+    {
+      "fullName": "circlefin/arc-defi-lend-borrow",
+      "url": "https://github.com/circlefin/arc-defi-lend-borrow",
+      "lastCommit": "2026-06-29T18:19:53Z",
+      "lastCommitUrl": "https://github.com/circlefin/arc-defi-lend-borrow/commit/d621644e29ddac521fefb55dd923adba5c797d0d",
+      "status": "ok"
+    },
+    {
+      "fullName": "vietnt2810/local-trading-web",
+      "url": "https://github.com/vietnt2810/local-trading-web",
+      "lastCommit": "2026-07-02T15:45:13Z",
+      "lastCommitUrl": "https://github.com/vietnt2810/local-trading-web/commit/02b2fc80732065ac1d58baf8321f8ee8fd02becb",
+      "status": "ok"
+    },
+    {
+      "fullName": "defi-wonderland/kohaku-commons",
+      "url": "https://github.com/defi-wonderland/kohaku-commons",
+      "lastCommit": "2026-03-30T13:09:30Z",
+      "lastCommitUrl": "https://github.com/defi-wonderland/kohaku-commons/commit/4fc9a7d666b76120e66aadccfa9cb2b1aceb639c",
+      "status": "ok"
+    },
+    {
+      "fullName": "DecentraLabsCom/Smart-Contracts",
+      "url": "https://github.com/DecentraLabsCom/Smart-Contracts",
+      "lastCommit": "2026-08-03T09:37:14Z",
+      "lastCommitUrl": "https://github.com/DecentraLabsCom/Smart-Contracts/commit/bcb417804ee55b3f65558fd21b66005c6f81abf2",
+      "status": "ok"
+    },
+    {
+      "fullName": "mistershah-numl/Affdiblock_Vercel",
+      "url": "https://github.com/mistershah-numl/Affdiblock_Vercel",
+      "lastCommit": "2026-06-29T09:32:56Z",
+      "lastCommitUrl": "https://github.com/mistershah-numl/Affdiblock_Vercel/commit/9963cb91714f1553293fb2083115770f49dd407e",
+      "status": "ok"
+    },
+    {
+      "fullName": "Varun-ai07/COVENANT",
+      "url": "https://github.com/Varun-ai07/COVENANT",
+      "lastCommit": "2026-06-29T08:35:00Z",
+      "lastCommitUrl": "https://github.com/Varun-ai07/COVENANT/commit/d3c08f9cdc93000525f163df00f3929537e189c1",
+      "status": "ok"
+    },
+    {
+      "fullName": "vedangdate/chainfund",
+      "url": "https://github.com/vedangdate/chainfund",
+      "lastCommit": "2026-06-29T11:39:47Z",
+      "lastCommitUrl": "https://github.com/vedangdate/chainfund/commit/44c0599b9a001ad0dfe8010c526b314113650ea1",
+      "status": "ok"
+    },
+    {
+      "fullName": "Nikhil-Kandesar/AgentX",
+      "url": "https://github.com/Nikhil-Kandesar/AgentX",
+      "lastCommit": "2026-06-29T06:55:57Z",
+      "lastCommitUrl": "https://github.com/Nikhil-Kandesar/AgentX/commit/49d60ec002befabe615dc4878e5f604c70870218",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "repository": "Synthetixio/synthetix-sdk",
+  "url": "https://github.com/Synthetixio/synthetix-sdk",
+  "role": "sdk",
+  "protocols": [
+    "Synthetix"
+  ],
+  "scannedAt": "2026-08-10T14:21:23.759Z",
+  "directPackages": [
+    "pypi:authors",
+    "pypi:build-backend",
+    "pypi:changelog",
+    "pypi:classifiers",
+    "pypi:dependencies",
+    "pypi:description",
+    "pypi:dev",
+    "pypi:documentation",
+    "pypi:exclude-newer",
+    "pypi:homepage",
+    "pypi:license",
+    "pypi:line-length",
+    "pypi:markers",
+    "pypi:name",
+    "pypi:packages",
+    "pypi:readme",
+    "pypi:repository",
+    "pypi:requires",
+    "pypi:requires-python",
+    "pypi:security",
+    "pypi:select",
+    "pypi:target-version",
+    "pypi:testpaths",
+    "pypi:timeout",
+    "pypi:version"
+  ],
+  "sbomPackages": [],
+  "evidenceFiles": [
+    {
+      "path": "pyproject.toml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[build-system]\nrequires = [\"hatchling==1.29.0\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"synthetix-sdk\"\nversion = \"0.6.0\"\ndescription = \"Official Python client for the Synthetix V4 perpetual futures exchange — REST + WebSocket, EIP-712 signing built in\"\nlicense = \"MIT\"\nreadme = \"README.md\"\nrequires-python = \">=3.10,<4.0\"\nauthors = [{ name = \"synthetix-team\", email = \"team@synthetix.io\" }]\nclassifiers = [\n    \"Development Status :: 5 - Production/Stable\",\n    \"Intended Audience :: Developers\",\n    \"License :: OSI Approved :: MIT License\",\n    \"Operating System :: OS Independent\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Topic :: Office/Business :: Financial :: Investment\",\n]\ndependencies = [\n    \"requests>=2.31.0,<3.0.0\",\n    \"eth-account>=0.10.0,<0.14.0\",\n    \"websockets>=12.0\",\n]\n\n[project.urls]\n# URLs point at the public repo (synthetix-sdk), not the dev repo, since\n# integrators can't access the dev repo. Sync workflow's sed rename is a\n# no-op on these lines.\nHomepage = \"https://github.com/Synthetixio/synthetix-sdk\"\nRepository = \"https://github.com/Synthetixio/synthetix-sdk\"\nDocumentation = \"https://developers.synthetix.io/\"\nChangelog = \"https://github.com/Synthetixio/synthetix-sdk/blob/main/CHANGELOG.md\"\n\"Bug Tracker\" = \"https://github.com/Synthetixio/synthetix-sdk/issues\"\nSecurity = \"https://github.com/Synthetixio/synthetix-sdk/security/policy\"\n\n[dependency-groups]\ndev = [\n    \"pytest>=8,<10\",\n    \"pytest-asyncio>=0.23\",\n    \"pytest-timeout>=2.0,<3.0\",\n    \"python-dotenv>=1.0,<2.0\",\n    \"ruff>=0.4\",\n]\n\n[tool.hatch.build.targets.wheel]\npackages = [\"synthetix\"]\n\n[tool.uv]\nexclude-newer = \"7 days\"\n\n[tool.ruff]\ntarget-version = \"py310\"\nline-length = 120\n\n[tool.ruff.lint]\nselect = [\"E\", \"F\", \"I\", \"W\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\ntimeout = 30\nmarkers = [\n    \"xfail: known SDK or server bug\",\n    \"integration: requires network access to API endpoints\",\n]\n"
+    }
+  ],
+  "errors": [
+    "sbom: 404 Not Found: https://api.github.com/repos/Synthetixio/synthetix-sdk/dependency-graph/sbom"
+  ],
+  "commitSha": "22cdb3500668eed0c68dada6f5866bf5c3311d46",
+  "treeTruncated": false,
+  "vendorPaths": [],
+  "matchedFileCount": 1,
+  "fileLimitReached": false
+}

@@ -1,0 +1,79 @@
+{
+  "repository": "enzymefinance/protocol",
+  "url": "https://github.com/enzymefinance/protocol",
+  "role": "contracts",
+  "protocols": [
+    "Enzyme"
+  ],
+  "scannedAt": "2026-08-10T14:20:55.788Z",
+  "directPackages": [],
+  "sbomPackages": [
+    "actions/checkout",
+    "actions/create-github-app-token",
+    "actions/github-script",
+    "enzymefinance/protocol",
+    "foundry-rs/foundry-toolchain",
+    "oven-sh/setup-bun"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/ci.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: CI\non:\n  push:\n    branches:\n      - v[1-9]*\n      - audit/*\n      - dev\n  pull_request:\n    branches:\n      - v[1-9]*\n      - audit/*\n      - dev\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  verify:\n    name: Verify\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    environment: staging\n    env:\n      ETHEREUM_NODE_MAINNET: ${{ secrets.ETHEREUM_NODE_MAINNET }}\n      ETHEREUM_NODE_POLYGON: ${{ secrets.ETHEREUM_NODE_POLYGON }}\n      ETHEREUM_NODE_ARBITRUM: ${{ secrets.ETHEREUM_NODE_ARBITRUM }}\n      ETHEREUM_NODE_BASE: ${{ secrets.ETHEREUM_NODE_BASE }}\n\n    steps:\n      - uses: actions/checkout@v3\n        with:\n          submodules: recursive\n\n      - name: Set up bun\n        uses: oven-sh/setup-bun@v1\n        with:\n          bun-version: latest\n\n      - name: Install foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: stable\n\n      - name: Display config\n        run: forge config\n\n      - name: Compile contracts\n        run: make artifacts\n\n      - name: Generate interfaces\n        run: make interfaces\n\n      - name: Run tests\n        id: run_tests\n        run: make test\n        continue-on-error: true\n\n      - name: Rerun tests on failure\n        if: steps.run_tests.outcome == 'failure'\n        run: forge test --rerun\n\n      - name: Check linting & formatting\n        run: make lint\n"
+    },
+    {
+      "path": ".github/workflows/gate-pull-requests.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Gate PRs to collaborators\n\non:\n  pull_request_target:\n    types: [opened, reopened]\n\npermissions:\n  pull-requests: write\n  issues: write\n\njobs:\n  close:\n    if: ${{ !contains('OWNER,MEMBER,COLLABORATOR', github.event.pull_request.author_association) }}\n    runs-on: ubuntu-latest\n    steps:\n      - name: Comment\n        uses: actions/github-script@v7\n        with:\n          script: |\n            const pr = context.payload.pull_request;\n            await github.rest.issues.createComment({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              issue_number: pr.number,\n              body: `This repo doesn't accept PRs from non-collaborators. Open an issue instead or contact the team. Auto-closing.`\n            });\n\n      - name: Close PR\n        uses: actions/github-script@v7\n        with:\n          script: |\n            const pr = context.payload.pull_request;\n            await github.rest.pulls.update({\n              owner: context.repo.owner,\n              repo: context.repo.repo,\n              pull_number: pr.number,\n              state: 'closed'\n            });\n"
+    },
+    {
+      "path": ".github/workflows/publish.yaml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "on: workflow_dispatch\n\nconcurrency:\n  group: prod\n  cancel-in-progress: false\n\npermissions: {}\n\nname: Publish protocol to public repo\n\njobs:\n  promote:\n    name: Publish\n    if: github.ref == 'refs/heads/dev'\n    runs-on: ubuntu-large\n    environment: prod\n    permissions:\n      contents: read\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n\n      - name: Temp Auth Token\n        id: app-token\n        uses: actions/create-github-app-token@v3\n        with:\n          client-id: ${{ secrets.PUBLIC_REPO_SYNC_APP_CLIENT_ID }}\n          private-key: ${{ secrets.PUBLIC_REPO_SYNC_APP_KEY }}\n          owner: ${{ github.repository_owner }}\n          repositories: protocol\n\n      - name: Publish\n        env:\n          GH_TOKEN: ${{ steps.app-token.outputs.token }}\n        run: |\n          git fetch https://x-access-token:${GH_TOKEN}@github.com/enzymefinance/protocol.git \\\n            refs/heads/dev:refs/remotes/public/dev\n          git push https://x-access-token:${GH_TOKEN}@github.com/enzymefinance/protocol.git \\\n            HEAD:dev \\\n            --force-with-lease=refs/heads/dev:refs/remotes/public/dev\n\n      - name: Revoke Auth Token\n        if: always()\n        env:\n          GH_TOKEN: ${{ steps.app-token.outputs.token }}\n        run: gh api --method DELETE /installation/token\n"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/foundry-rs/forge-std\n[submodule \"lib/morpho-blue\"]\n\tpath = lib/morpho-blue\n\turl = https://github.com/morpho-org/morpho-blue\n[submodule \"lib/openzeppelin-solc-0.6\"]\n\tpath = lib/openzeppelin-solc-0.6\n\turl = https://github.com/openzeppelin/openzeppelin-contracts\n[submodule \"lib/openzeppelin-solc-0.7\"]\n\tpath = lib/openzeppelin-solc-0.7\n\turl = https://github.com/openzeppelin/openzeppelin-contracts\n[submodule \"lib/openzeppelin-solc-0.8\"]\n\tpath = lib/openzeppelin-solc-0.8\n\turl = https://github.com/openzeppelin/openzeppelin-contracts\n[submodule \"lib/uniswap-v3-periphery\"]\n\tpath = lib/uniswap-v3-periphery\n\turl = https://github.com/uniswap/v3-periphery\n[submodule \"lib/uniswap-v3-core\"]\n\tpath = lib/uniswap-v3-core\n\turl = https://github.com/uniswap/v3-core\n[submodule \"lib/uniswap-v3-core-0.8\"]\n\tpath = lib/uniswap-v3-core-0.8\n\turl = https://github.com/Uniswap/v3-core.git\n\tbranch = 0.8\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nauto_detect_remappings = false\nlibs = [\"lib\"]\nsrc = \"contracts\"\ntest = \"tests\"\nout = \"artifacts\"\ncache_path = \"cache\"\nbytecode_hash = \"none\"\ncbor_metadata = false\nverbosity = 3\nfs_permissions = [{ access = \"read\", path = \"./artifacts\"}]\noptimizer = true\noptimizer_runs = 200\n\n# Ignore compiler warnings that should be intentionally-skipped\nignored_warnings_from = [\n    \"contracts/release/extensions/integration-manager/integrations/utils/0.8.19/bases/GenericWrappingAdapterBase.sol\",\n    \"contracts/templates/\"\n]\n\n# NOTE: Specifying shanghai as the evm_version seems required for the Goerli tests to pass\nevm_version = \"cancun\"\n\n[profile.default.optimizer_details]\nyul = false\n\n[profile.dev]\noptimizer=false\n\n[rpc_endpoints]\nmainnet = \"${ETHEREUM_NODE_MAINNET}\"\npolygon = \"${ETHEREUM_NODE_POLYGON}\"\narbitrum = \"${ETHEREUM_NODE_ARBITRUM}\"\nbase = \"${ETHEREUM_NODE_BASE}\"\n\n[etherscan]\nmainnet = { key = \"${ETHERSCAN_API_KEY_MAINNET}\", chain = \"mainnet\" }\npolygon = { key = \"${ETHERSCAN_API_KEY_POLYGON}\", chain = \"polygon\" }\n\n[lint]\n# Several lints fail on acronyms like \"ERC\" instead of \"Erc\", so we exclude those.\n# Some other lints are helpful but there are many violations in the codebase already. We could inline-exclude those.\nexclude_lints = [\n    \"pascal-case-struct\",\n    \"mixed-case-function\",\n    \"mixed-case-variable\",\n    \"unaliased-plain-import\",\n    \"asm-keccak256\",\n    \"unwrapped-modifier-logic\",\n    \"unsafe-typecast\"\n]\nignore = [\n    \"contracts/external-interfaces/**/*.sol\",\n    \"tests/**/*.sol\"\n]\n"
+    },
+    {
+      "path": "remappings.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "@openzeppelin/contracts/=lib/openzeppelin-solc-0.6/contracts/\n@uniswap/v3-core/=lib/uniswap-v3-core/\nds-test/=lib/forge-std/lib/ds-test/src/\nforge-std/=lib/forge-std/src/\nmorpho-blue/=lib/morpho-blue/src/libraries\nopenzeppelin-solc-0.6/=lib/openzeppelin-solc-0.6/contracts/\nopenzeppelin-solc-0.7/=lib/openzeppelin-solc-0.7/contracts/\nopenzeppelin-solc-0.8/=lib/openzeppelin-solc-0.8/contracts/\nuniswap-v3-core/=lib/uniswap-v3-core/\nuniswap-v3-core-0.8/=lib/uniswap-v3-core-0.8/\nuniswap-v3-periphery/=lib/uniswap-v3-periphery/contracts/\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "da3b870f4d9619e082cb599b172b8b108a62298d",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "contracts/release/extensions/external-position-manager/external-positions/arbitrary-loan/modules/ArbitraryLoanTotalNominalDeltaOracleModule.sol",
+    "contracts/release/extensions/external-position-manager/external-positions/arbitrary-loan/modules/IArbitraryLoanAccountingModule.sol",
+    "lib/forge-std",
+    "lib/morpho-blue",
+    "lib/openzeppelin-solc-0.6",
+    "lib/openzeppelin-solc-0.7",
+    "lib/openzeppelin-solc-0.8",
+    "lib/uniswap-v3-core",
+    "lib/uniswap-v3-core-0.8",
+    "lib/uniswap-v3-periphery",
+    "tests/utils/libs/AddressArrayLib.sol",
+    "tests/utils/libs/AddressLib.sol",
+    "tests/utils/libs/Bytes32Lib.sol",
+    "tests/utils/libs/BytesArrayLib.sol",
+    "tests/utils/libs/GasLib.sol",
+    "tests/utils/libs/Uint256ArrayLib.sol"
+  ],
+  "matchedFileCount": 6,
+  "fileLimitReached": false
+}

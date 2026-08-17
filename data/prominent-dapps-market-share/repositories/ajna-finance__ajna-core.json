@@ -1,0 +1,91 @@
+{
+  "repository": "ajna-finance/ajna-core",
+  "url": "https://github.com/ajna-finance/ajna-core",
+  "role": "contracts",
+  "protocols": [
+    "Ajna"
+  ],
+  "scannedAt": "2026-08-10T14:20:43.315Z",
+  "directPackages": [
+    "npm:dotenv",
+    "npm:web3",
+    "pypi:eth-brownie"
+  ],
+  "sbomPackages": [
+    "actions/cache",
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/setup-python",
+    "ajna-finance/ajna-core",
+    "foundry-rs/foundry-toolchain",
+    "onbjerg/foundry-toolchain"
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".github/workflows/forge-test.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Run Tests\n\non: [push]\n\nenv:\n  FOUNDRY_PROFILE: ci\n  ETH_RPC_URL: ${{secrets.ETH_RPC_URL}} ## Loads environment from secrets\n  L2_ETH_RPC_URL: ${{secrets.L2_ETH_RPC_URL}}\n\njobs:\n  check:\n    strategy:\n      fail-fast: true\n\n    name: Forge tests\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Run Forge build\n        run: |\n          forge --version\n          forge build --sizes\n        id: build\n\n      - name: Run tests\n        run: |\n          make test-with-gas-report && make test-regression-all\n        id: test"
+    },
+    {
+      "path": ".github/workflows/size-check.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Size Check\non: [push]\njobs:\n  analyze:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n        with:\n          submodules: recursive\n\n      - name: Cache compiler installations\n        id: cache-compiler\n        uses: actions/cache@v3\n        with:\n          path: |\n            ~/.solcx\n            ~/.vvm\n          key: ${{ runner.os }}-compiler-cache\n\n      - name: Setup node.js\n        uses: actions/setup-node@v1\n        with:\n          node-version: \"12.x\"\n\n      - name: Install ganache\n        run: npm install -g ganache-cli@6.12.1\n\n      - name: Set up python 3.8\n        uses: actions/setup-python@v2\n        with:\n          python-version: 3.8\n\n      - name: Set pip cache directory path\n        id: pip-cache-dir-path\n        run: |\n            echo \"PIP_CACHE_DIR=$(pip cache dir)\" >> $GITHUB_ENV\n      - name: Restore pip cache\n        uses: actions/cache@v3\n        id: pip-cache\n        with:\n            path: |\n                ${PIP_CACHE_DIR}\n            key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements-dev.txt') }}\n            restore-keys: |\n                ${{ runner.os }}-pip-${{ hashFiles('**/requirements-dev.txt') }}\n                ${{ runner.os }}-pip-\n      - name: Install python dependencies\n        run: pip install -r requirements-dev.txt\n\n      - name: Run check-size script\n        id: check-size\n        run: |\n          mkdir -p size-reports-${{ github.run_id }}\n          ./check-size.sh | tee size-reports-${{github.run_id}}/size-report\n          echo \"SIZE_REPORT=$(echo $(cat size-reports-${{github.run_id}}/size-report|tail -1))\" >> $GITHUB_OUTPUT\n\n      - name: Send size report to Discord\n        uses: appleboy/discord-action@master\n        with:\n          webhook_id: ${{ secrets.DISCORD_ID }}\n          webhook_token: ${{ secrets.DISCORD_TOKEN }}\n          username: \"Contract Size Reporter\"\n          message: Largest contract size for `${{ github.ref }}`  ```${{ steps.check-size.outputs.SIZE_REPORT }}```\n    timeout-minutes: 3"
+    },
+    {
+      "path": ".github/workflows/slither.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "name: Slither Analysis\non: [push]\njobs:\n  analyze:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n        with:\n          submodules: recursive\n\n      - name: Install Foundry\n        uses: foundry-rs/foundry-toolchain@v1\n        with:\n          version: nightly\n\n      - name: Install and set solc version\n        run: |\n          pip install solc-select && solc-select install 0.8.18 && solc-select use 0.8.18\n        id: solc\n\n      - name: Install Slither\n        run: |\n          pip install slither-analyzer\n        id: slither\n\n      - name: Analyze ERC20Pool Contracts\n        run: |\n          slither src/ERC20Pool.sol\n          slither src/ERC20PoolFactory.sol\n        continue-on-error: true\n        id: erc20-analyzer\n\n      - name: Analyze ERC721Pool Contracts\n        run: |\n          slither src/ERC721Pool.sol\n          slither src/ERC721PoolFactory.sol\n        continue-on-error: true\n        id: erc721-analyzer\n\n      - name: Analyze PositionManager Contract\n        run: |\n          slither src/PositionManager.sol\n        continue-on-error: true\n        id: position-analyzer\n\n      - name: Analyze PoolInfoUtils Contract\n        run: |\n          slither src/PoolInfoUtils.sol\n        continue-on-error: true\n        id: info-analyzer\n\n      - name: Analyze Libraries\n        run: |\n          slither src/libraries/external/\n        continue-on-error: true\n        id: libraries-analyzer\n\n    timeout-minutes: 5"
+    },
+    {
+      "path": ".gitmodules",
+      "foundry": false,
+      "hardhat": false,
+      "text": "[submodule \"lib/forge-std\"]\n\tpath = lib/forge-std\n\turl = https://github.com/brockelmore/forge-std\n[submodule \"lib/openzeppelin-contracts\"]\n\tpath = lib/openzeppelin-contracts\n\turl = https://github.com/openzeppelin/openzeppelin-contracts\n[submodule \"lib/prb-math\"]\n\tpath = lib/prb-math\n\turl = https://github.com/paulrberg/prb-math\n[submodule \"base64\"]\n\tpath = base64\n\turl = https://github.com/Brechtpd/base64\n[submodule \"lib/base64\"]\n\tpath = lib/base64\n\turl = https://github.com/Brechtpd/base64\n[submodule \"lib/clones-with-immutable-args\"]\n\tpath = lib/clones-with-immutable-args\n\turl = https://github.com/wighawag/clones-with-immutable-args.git\n"
+    },
+    {
+      "path": "brownie-config.yml",
+      "foundry": false,
+      "hardhat": false,
+      "text": "project_structure:\n    build: brownie_out\n    contracts: src\n    tests: tests/brownie\n\n# use Ganache's forked mainnet mode as the default network\n# NOTE: You don't *have* to do this, but it is often helpful for testing\nnetworks:\n  default: mainnet-fork\n\n# automatically fetch contract sources from Etherscan\nautofetch_sources: True\n\n# path remapping to support imports from GitHub/NPM\ncompiler:\n  solc:\n    version: 0.8.18\n    optimizer:\n      enabled: true\n      runs: 0\n    remappings:\n      - \"@ds-math=lib/ds-math/src/\"\n      - \"@openzeppelin/contracts=lib/openzeppelin-contracts/contracts\"\n      - \"@std=lib/forge-std/src/\"\n      - \"@solmate=lib/solmate/src/\"\n      - \"@prb-math=lib/prb-math/\"\n      - \"@clones=lib/clones-with-immutable-args/src/\"\n      - \"@base64-sol=lib/base64/\"\n\n"
+    },
+    {
+      "path": "foundry.toml",
+      "foundry": true,
+      "hardhat": false,
+      "text": "[profile.default]\nsrc  = 'src'\ntest = 'tests/forge'\nout  = 'forge_out'\nlibs = ['lib']\nremappings = [\n    '@solmate=lib/solmate/src/',\n    '@std=lib/forge-std/src/',\n    '@clones=lib/clones-with-immutable-args/src/',\n    '@openzeppelin/contracts=lib/openzeppelin-contracts/contracts',\n    '@prb-math=lib/prb-math/',\n    '@base64-sol=lib/base64/',\n    'src/=src/'\n]\nverbosity           = 2\nblock_timestamp     = 1_672_372_127\nblock_number        = 16_295_000\nfork_block_number   = 16_295_000\nrpc_storage_caching = { chains = [\"mainnet\"], endpoints = \"all\" }\noptimizer           = true\noptimizer_runs      = 0\nfs_permissions      = [{ access = \"read-write\", path = \"./\"}]\n\n[fuzz]\nruns = 300\n\n[invariant]\nruns           = 1000   # Number of times that a sequence of function calls is generated and run\ndepth          = 20     # Number of function calls made in a given run.\ncall_override  = false  # Override calls\nfail_on_revert = true   # Fail the test if the contract reverts"
+    },
+    {
+      "path": "hardhat.config.js",
+      "foundry": false,
+      "hardhat": true,
+      "text": "\n// autogenerated by brownie\n// do not modify the existing settings\nmodule.exports = {\n    networks: {\n        hardhat: {\n            hardfork: \"london\",\n            // base fee of 0 allows use of 0 gas price when testing\n            initialBaseFeePerGas: 0,\n            // brownie expects calls and transactions to throw on revert\n            throwOnTransactionFailures: true,\n            throwOnCallFailures: true\n       }\n    }\n}\n"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "foundry": false,
+      "hardhat": false,
+      "text": "eth-brownie>=1.16.0,<2.0.0"
+    },
+    {
+      "path": "scripts/package.json",
+      "foundry": false,
+      "hardhat": false,
+      "text": "{\n  \"name\": \"sdk\",\n  \"version\": \"0.1.0\",\n  \"dependencies\": {\n    \"dotenv\": \"^8.2.0\",\n    \"web3\": \"^1.2.11\"\n  }\n}\n"
+    }
+  ],
+  "errors": [],
+  "commitSha": "0f59e78031af76d62ad575c18405eb325b28849f",
+  "treeTruncated": false,
+  "vendorPaths": [
+    "lib/base64",
+    "lib/clones-with-immutable-args",
+    "lib/forge-std",
+    "lib/openzeppelin-contracts",
+    "lib/prb-math"
+  ],
+  "matchedFileCount": 9,
+  "fileLimitReached": false
+}
